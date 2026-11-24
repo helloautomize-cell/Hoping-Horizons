@@ -168,13 +168,13 @@ export const HUBS: Hub[] = [
   },
 ];
 
-export type TopItem = { href: string; label: string; mega?: HubKey };
+export type TopItem = { href: string; label: string; mega?: HubKey | "doctors" };
 
 export const TOP_NAV: TopItem[] = [
   { href: "/psychiatry/", label: "Psychiatry", mega: "psychiatry" },
   { href: "/pulmonology/", label: "Pulmonology", mega: "pulmonology" },
   { href: "/where-to-start/", label: "Where to start" },
-  { href: "/doctors/", label: "Doctors" },
+  { href: "/doctors/", label: "Doctors", mega: "doctors" },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
 ];
