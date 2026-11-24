@@ -17,7 +17,7 @@ Patients are welcome from everywhere. Many people travel to see Dr. Pallavi or D
 
 ## Getting here
 - **Address:** Doctors Plaza, F39, East of Kailash, New Delhi 110065, near Kailash Colony Metro Station.
-- **By metro:** Kailash Colony Metro Station is the nearest; the clinic is a short walk from the station.
+- **By metro:** Kailash Colony Metro Station is the nearest; the clinic is about a 2-minute walk from the station.
 - **From the airport or railway stations:** a cab or auto to East of Kailash.
 - **Parking:** available at the building.
 

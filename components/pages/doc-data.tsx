@@ -497,6 +497,7 @@ export const PALLAVI: DocData = {
             Balint Award
             <span>Indian Association for Social Psychiatry (IASP), 2023</span>
           </li>
+          <li>Bharat Gaurav Puraskar</li>
           <li>
             &quot;A Battle in the Shadows: The Transformative Power of Empathy
             and a Student’s Journey of Rediscovery&quot;

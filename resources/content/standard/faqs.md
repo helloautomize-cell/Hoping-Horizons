@@ -51,7 +51,7 @@ No. We do not offer insurance or cashless facilities. We can provide bills and p
 Yes, though we prefer to meet in person, especially for a first visit. Follow-ups often work well online. See Online consultation.
 
 ### Can I see both doctors on the same day?
-Ask when you book and we will try to arrange it. If breathlessness, sleep or worry are part of your story, mention it when you book.
+Yes. Ask when you book and we will arrange it. If breathlessness, sleep or worry are part of your story, mention it when you book.
 
 ## Privacy
 

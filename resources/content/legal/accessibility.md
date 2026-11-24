@@ -32,7 +32,7 @@ This website aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at
 We are not aware of any barriers on this website at the moment.
 
 ## At the clinic
-The building has a lift and parking. If you need help to reach us or during your visit, tell us when you book and we will plan for it. A family member or carer is welcome to accompany you.
+The building has a lift, step-free access and wheelchair access, and parking. If you need help to reach us or during your visit, tell us when you book and we will plan for it. A family member or carer is welcome to accompany you.
 
 ## Tell us about a barrier
 If something on this website does not work for you, please tell us: info@hopinghorizonsclinic.com or 93106 31121. Include the page and what happened. We aim to reply as quickly as we can and to fix problems promptly.
