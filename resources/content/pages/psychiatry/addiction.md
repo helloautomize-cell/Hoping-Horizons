@@ -11,7 +11,7 @@ eyebrow: "Psychiatry · Service"
 alsoKnownAs: ["Substance use disorder", "Alcohol use disorder", "Alcohol dependence", "Drug addiction", "Nasha mukti (नशा मुक्ति)"]
 quickFacts:
   - { label: Substances, value: Alcohol, tobacco and others }
-  - { label: Care, value: "Outpatient [CONFIRM]" }
+  - { label: Care, value: "Outpatient" }
   - { label: Training, value: AIIMS, including NDDTC }
 heroImage: hero-addiction
 helperCard: { label: "Private check", title: "How much is too much?", text: "Three questions about alcohol.", action: check }
@@ -49,7 +49,7 @@ Three questions from the WHO AUDIT-C, used worldwide to check alcohol use. Your 
 - Band 0 to 2: Lower risk | Your answers suggest lower-risk drinking. If you are worried about someone else, a visit can still help.
 - Band 3 to 4: Worth a closer look | Your answers suggest drinking may be affecting your health. A conversation with a doctor can help you decide what to do. (book)
 - Band 5 to 12: Higher risk | Your answers suggest drinking is likely harming your health. Please book a visit. Do not stop suddenly if you drink daily: withdrawal can be dangerous without medical advice. (book)
-- Source: AUDIT-C, World Health Organization. A screening tool, not a diagnosis. [CONFIRM: doctor approves this screener]
+- Source: AUDIT-C, World Health Organization. A screening tool, not a diagnosis.
 
 ## Kinds
 What we help with
@@ -84,7 +84,7 @@ Your visit, step by step
 Good to know
 - **Privacy**: visits and what you share are confidential under the Mental Healthcare Act, 2017. Family is involved only with your consent, and nothing is shared with an employer.
 - **On the day of your visit**: please do not drink or use before you come, but do not stop suddenly the day before if you drink daily. Tell us honestly when you last used.
-- **Outpatient care**: Hoping Horizons is an outpatient clinic. When admission for withdrawal is safer, Dr. Pallavi explains why and helps arrange it. [CONFIRM: referral approach for admissions]
+- **Outpatient care**: Hoping Horizons is an outpatient clinic. When admission for withdrawal is safer, Dr. Pallavi explains why and helps arrange it.
 - **Fees**: shared when you book. Ask on WhatsApp or call 93106 31121. Insurance is not accepted at the clinic.
 - **Languages**: English and Hindi.
 
@@ -130,7 +130,7 @@ Shaking hands, sweating, anxiety, nausea, a fast heartbeat and poor sleep, usual
 ### Will my family or employer find out?
 No. Your visit and what you share are confidential. We involve family only with your consent, and nothing is shared with an employer. The only exception is a serious risk of harm, as the law requires.
 ### Do you offer admission for detox?
-Hoping Horizons is an outpatient clinic. Many people can stop safely as outpatients with the right plan. When admission is safer, Dr. Pallavi explains why and helps arrange it. [CONFIRM: wording on admissions]
+Hoping Horizons is an outpatient clinic. Many people can stop safely as outpatients with the right plan. When admission is safer, Dr. Pallavi explains why and helps arrange it.
 ### My family member refuses help. Can I come alone?
 Yes. Families can come alone to understand the problem, learn how to respond and plan the next step. This often helps the person accept help later.
 ### What if I slip after stopping?

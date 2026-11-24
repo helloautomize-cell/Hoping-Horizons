@@ -59,7 +59,7 @@ Answer yes or no. Your answers stay on this page.
 - Band 0 to 2: Lower likelihood | Sleep apnoea is less likely. If you are still very tired, it is worth a check.
 - Band 3 to 4: Possible sleep apnoea | A sleep assessment can help. (book)
 - Band 5 to 6: Likely sleep apnoea | Please book a visit. Avoid driving if you feel sleepy. (book)
-- Source: A simple checklist based on common risk factors. Not a diagnosis. [CONFIRM: doctor approves this checklist]
+- Source: A simple checklist based on common risk factors. Not a diagnosis.
 
 ## Understand
 How sleep apnoea is diagnosed and treated

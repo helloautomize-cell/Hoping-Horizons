@@ -48,7 +48,7 @@ Two questions doctors use worldwide as a first screen (the PHQ-2). Your answers 
 - Q: Over the last 2 weeks, how often have you felt down, depressed or hopeless? | Not at all (0) · Several days (1) · More than half the days (2) · Nearly every day (3)
 - Band 0 to 2: Fewer signs of depression | Your answers do not suggest depression right now. If something still feels wrong, it is worth talking to someone.
 - Band 3 to 6: Worth talking to a doctor | Your answers suggest depression may be present. A full assessment can tell you what is going on and what can help. (book)
-- Source: PHQ-2. A screening question, not a diagnosis. If you are in crisis, call Tele-MANAS 14416. [CONFIRM: doctor approves this screener]
+- Source: PHQ-2. A screening question, not a diagnosis. If you are in crisis, call Tele-MANAS 14416.
 
 ## Kinds
 Depression has several shapes

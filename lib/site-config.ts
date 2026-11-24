@@ -84,7 +84,7 @@ export const siteConfig = {
       speciality: "Pulmonology",
       credentials: "MBBS, DNB (Respiratory Medicine), NITRD New Delhi",
       alumni: "NITRD New Delhi",
-      registration: "CONFIRM",
+      registration: { council: "Delhi Medical Council", number: "61237" },
       languages: "English, Hindi",
       experience: "more than 11 years",
       days: "All clinic days", // confirmed: same timings for both doctors
@@ -94,7 +94,7 @@ export const siteConfig = {
   // Clinical psychologists are not doctors: kept in a separate block so one
   // can never be rendered as a doctor or as a Physician in JSON-LD. They do
   // not prescribe medicine. Photos are AI-enhanced versions of photos they
-  // supplied [CONFIRM: each psychologist approves her enhanced photo].
+  // supplied (each psychologist approved her enhanced photo, Nov 2026).
   psychologists: {
     khushi: {
       slug: "khushi-dua",

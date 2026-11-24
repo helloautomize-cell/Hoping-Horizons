@@ -14,5 +14,5 @@ Monday and Friday 4 pm to 7 pm; Tuesday, Wednesday and Thursday 1 pm to 4 pm; Sa
 
 ## Getting here
 - **Floor and landmark:** F39, Doctors Plaza, near Kailash Colony Metro Station.
-- **Nearest metro:** Kailash Colony, a short walk away.
+- **Nearest metro:** Kailash Colony, about a 2-minute walk.
 - **Parking:** available at the building.
