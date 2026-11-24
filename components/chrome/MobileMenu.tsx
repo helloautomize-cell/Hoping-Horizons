@@ -50,7 +50,7 @@ export function MobileMenu({
   }, [open, onClose]);
 
   const toggle = (k: string) => setGrps((g) => ({ ...g, [k]: !g[k] }));
-  const plain = TOP_NAV.filter((i) => !i.mega);
+  const plain = TOP_NAV.filter((i) => !i.mega || i.mega === "doctors");
 
   return (
     <div className={`sheet${open ? "open" : ""}`} aria-hidden={!open}>

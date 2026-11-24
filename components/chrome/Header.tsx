@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/brand/Icon";
 import { Button } from "@/components/ui/Button";
-import { TOP_NAV, HUBS, type Hub } from "@/lib/nav";
+import { TOP_NAV, HUBS, type Hub, type HubKey } from "@/lib/nav";
 import { siteConfig } from "@/lib/site-config";
 import { MobileMenu } from "./MobileMenu";
 
@@ -21,6 +21,85 @@ const CHEV = (
     />
   </svg>
 );
+
+const ARROW = (
+  <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+    <path
+      d="M1 5h11M8 1.5L11.5 5 8 8.5"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const CHIP_PICKS: Record<HubKey, { href: string; label: string }[]> = {
+  psychiatry: [
+    { href: "/psychiatry/anxiety/", label: "Anxiety" },
+    { href: "/psychiatry/depression/", label: "Depression" },
+    { href: "/psychiatry/ocd/", label: "OCD" },
+    { href: "/psychiatry/child-and-adolescent/", label: "Child and teen" },
+  ],
+  pulmonology: [
+    { href: "/pulmonology/asthma/", label: "Asthma" },
+    { href: "/pulmonology/copd/", label: "COPD" },
+    { href: "/pulmonology/sleep-apnoea/", label: "Sleep apnoea" },
+    { href: "/pulmonology/chronic-cough/", label: "Chronic cough" },
+  ],
+};
+
+function DocsPanel() {
+  return (
+    <div className="mega">
+      <div className="mg mg-docs">
+        {HUBS.map((hub) => {
+          const doc = siteConfig.doctors[hub.doctor];
+          return (
+            <div
+              className={`mgdcard ${hub.doctor === "anish" ? "pul" : "psy"}`}
+              key={hub.key}
+            >
+              <span className="unit">{hub.label}</span>
+              <div className="who">
+                <Image src={hub.avatar} alt="" width={58} height={58} />
+                <span>
+                  <b>{doc.name}</b>
+                  <small>{doc.role}</small>
+                </span>
+              </div>
+              <ul className="chips">
+                {CHIP_PICKS[hub.key].map((c) => (
+                  <li key={c.href}>
+                    <Link href={c.href}>{c.label}</Link>
+                  </li>
+                ))}
+              </ul>
+              <Link className="prof" href={`/doctors/${doc.slug}/`}>
+                Full profile {ARROW}
+              </Link>
+            </div>
+          );
+        })}
+        <div className="mgteam">
+          <span className="ic" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+          <b>Two specialists, one roof</b>
+          <p>
+            Mind and lungs under one roof in East of Kailash — with clinical
+            psychologists on the team.
+          </p>
+          <Link className="team-lnk" href="/doctors/">
+            Meet the team {ARROW}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function MegaPanel({ hub }: { hub: Hub }) {
   const doc = siteConfig.doctors[hub.doctor];
@@ -181,7 +260,8 @@ export function Header() {
                     </li>
                   );
                 }
-                const hub = hubByKey(item.mega);
+                const isDocs = item.mega === "doctors";
+                const hub = isDocs ? null : hubByKey(item.mega as HubKey);
                 const expanded = open === item.mega;
                 return (
                   <li
@@ -214,7 +294,13 @@ export function Header() {
                     >
                       {CHEV}
                     </button>
-                    {expanded ? <MegaPanel hub={hub} /> : null}
+                    {expanded ? (
+                      isDocs ? (
+                        <DocsPanel />
+                      ) : (
+                        <MegaPanel hub={hub!} />
+                      )
+                    ) : null}
                   </li>
                 );
               })}

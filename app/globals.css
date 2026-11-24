@@ -58,6 +58,7 @@
   --alert-bg: #fdecec;
   --alert-ink: #5b1c1c;
   --success: #2f7d5b;
+  --wa: #1f8f4e;
   --confirm-bg: #fff1b8;
   --confirm-ink: #5e4a00; /* dev-only [CONFIRM] chip */
   /* type */
@@ -1887,6 +1888,161 @@ html[data-ts="plus"] {
 }
 .mgdoc .row .lnk:hover {
   border-color: var(--ink);
+}
+
+/* ---- Doctors dropdown ------------------------------------------- */
+.mg-docs {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.82fr);
+  gap: 20px;
+  width: min(1040px, calc(100vw - 40px));
+}
+.mgdcard {
+  background: var(--cream);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mgdcard .unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 11.5px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.mgdcard .unit::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber-d);
+}
+.mgdcard.pul .unit::before {
+  background: var(--stone);
+}
+.mgdcard .who {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.mgdcard .who img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.mgdcard .who b {
+  display: block;
+  font: 400 21px/1.15 var(--serif);
+  color: var(--ink);
+}
+.mgdcard .who small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--stone);
+}
+.mgdcard .chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mgdcard .chips a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--stone);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.mgdcard .chips a:hover {
+  color: var(--ink);
+  background: var(--sand);
+  border-color: var(--sand-2);
+}
+.mgdcard .prof {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.mgdcard .prof svg {
+  color: var(--amber-d);
+  transition: transform 0.2s var(--ease);
+}
+.mgdcard .prof:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mgdcard .prof:hover svg {
+  transform: translateX(3px);
+}
+.mgteam {
+  background: var(--night);
+  color: var(--cream);
+  border-radius: 14px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.mgteam .ic {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--night-2);
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mgteam b {
+  font: 400 22px/1.2 var(--serif);
+}
+.mgteam p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted-d);
+}
+.mgteam .team-lnk {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--amber);
+}
+.mgteam .team-lnk svg {
+  transition: transform 0.2s var(--ease);
+}
+.mgteam .team-lnk:hover {
+  color: var(--sand-2);
+}
+.mgteam .team-lnk:hover svg {
+  transform: translateX(3px);
 }
 
 /* ---- Mobile sheet ----------------------------------------------- */
