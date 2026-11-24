@@ -381,9 +381,7 @@ export function DoctorsPage() {
             <div className="cmp-r">
               <span>Registration</span>
               <div>Delhi Medical Council no. 61236</div>
-              <div>
-                Medical Council no. <ConfirmChip />
-              </div>
+              <div>Delhi Medical Council no. 61237</div>
             </div>
           </div>
         </div>
@@ -467,7 +465,7 @@ export function DoctorsPage() {
           </div>
           <p className="psy-note rv">
             Sessions run 45 to 50 minutes. Photos are AI-enhanced versions of
-            photos they supplied <ConfirmChip>photo approval</ConfirmChip>
+            photos they supplied
           </p>
         </div>
       </section>

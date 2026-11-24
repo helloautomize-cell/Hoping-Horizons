@@ -1079,8 +1079,8 @@ export function ContactPage() {
               </svg>
               <h3>Metro</h3>
               <p>
-                {siteConfig.address.landmark} is the nearest station; the clinic
-                is a short walk or a quick auto ride away.
+                {siteConfig.address.landmark} is the nearest station, about a
+                2-minute walk from the clinic.
               </p>
             </div>
             <div className="rv d1">

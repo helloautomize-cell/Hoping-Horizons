@@ -57,7 +57,7 @@ The Primary Care PTSD Screen (PC-PTSD-5). First: have you ever experienced a fri
 - Q: Felt guilty or unable to stop blaming yourself or others? | No (0) · Yes (1)
 - Band 0 to 2: Fewer signs of PTSD | Your answers do not suggest PTSD right now. If the event still troubles you, talking to someone can help.
 - Band 3 to 5: Worth talking to a doctor | Your answers suggest PTSD may be present. A full assessment can help. (book)
-- Source: PC-PTSD-5, US Department of Veterans Affairs, public domain. A screening tool, not a diagnosis. [CONFIRM: doctor approves this screener]
+- Source: PC-PTSD-5, US Department of Veterans Affairs, public domain. A screening tool, not a diagnosis.
 
 ## Understand
 What helps, and how long it takes

@@ -50,7 +50,7 @@ Four questions based on international asthma guidance (GINA). Think about the la
 - Band 0: Well controlled | Keep taking your preventer as prescribed and review once a year.
 - Band 1 to 2: Partly controlled | Your treatment or technique may need adjusting. A review can help. (book)
 - Band 3 to 4: Not well controlled | Please book a review soon. If you are struggling to breathe now, use your reliever and call 112. (book)
-- Source: Based on the GINA symptom control questions. A check, not a diagnosis. [CONFIRM: doctor approves this tool]
+- Source: Based on the GINA symptom control questions. A check, not a diagnosis.
 
 ## Kinds
 Asthma has many triggers
