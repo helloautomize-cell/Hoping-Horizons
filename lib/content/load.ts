@@ -119,7 +119,7 @@ function load(): Doc[] {
       fail(file, e);
     }
   }
-  for (const file of mdFiles("health-library")) {
+  for (const file of [...mdFiles("health-library"), ...mdFiles("answers")]) {
     const { data, content } = matter.read(file);
     const isIndex = path.basename(file) === "index.md";
     try {
