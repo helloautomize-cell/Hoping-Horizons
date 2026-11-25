@@ -17,6 +17,8 @@ import {
   LibraryBrowser,
   type LibraryCardPost,
 } from "@/components/library/LibraryBrowser";
+import { PageToc } from "@/components/ui/PageToc";
+import "@/app/answers.css";
 import { siteConfig } from "@/lib/site-config";
 import { getDocsByKind, type Doc } from "@/lib/content/load";
 
@@ -46,10 +48,11 @@ export function LibraryIndexTemplate({ doc }: { doc: Doc }) {
   const h1 = blocks.find((b) => b.t === "h1");
   const lead = blocks.filter((b) => b.t === "p").slice(0, 1); // intro line
   const articlesH2 = blocks.find(
-    (b) => b.t === "h2" && /articles/i.test(b.text),
+    (b) => b.t === "h2" && /articles|answers/i.test(b.text),
   );
 
   const posts = getDocsByKind("library-post")
+    .filter((p) => p.data.section === d.section)
     .sort((a, b) => (a.data.datePublished < b.data.datePublished ? 1 : -1))
     .map((p): LibraryCardPost => {
       const key = doctorKey(p.data.author);
@@ -131,7 +134,28 @@ export function LibraryPostTemplate({ doc }: { doc: Doc }) {
   const state: RenderState = { cta: false, faqItems: [] };
   const lede = { done: true }; // the meta line replaces the lede
   const bodyBefore = renderBlocks(before, { state, lede });
-  const bodyAfter = renderBlocks(after, { state, lede });
+  // "## References" onward renders as a plain numbered list, not step cards.
+  const refIdx = after.findIndex((b) => b.t === "h2" && b.text === "References");
+  const main = refIdx >= 0 ? after.slice(0, refIdx) : after;
+  const refs = refIdx >= 0 ? after.slice(refIdx) : [];
+  const bodyAfter = renderBlocks(main, { state, lede });
+  const bodyRefs = refs.length
+    ? renderBlocks(refs, { state, lede, legal: true })
+    : null;
+
+  // Answers pages get an "On this page" rail beside the article column.
+  const isAnswer = d.section === "answers";
+  const toc = isAnswer
+    ? body
+        .filter(
+          (b): b is Extract<TBlock, { t: "h2" }> =>
+            b.t === "h2" &&
+            !["In brief", "Medical disclaimer", "Related reading"].includes(
+              b.text,
+            ),
+        )
+        .map((b) => ({ id: b.id, label: b.text }))
+    : [];
 
   const nodes: object[] = [
     webSiteNode(),
@@ -158,8 +182,9 @@ export function LibraryPostTemplate({ doc }: { doc: Doc }) {
   return (
     <article className="sec pg">
       <div className="w">
+        <div className={isAnswer ? "ans-cols" : undefined}>
         <div className="lib-col">
-          <Eyebrow>{d.category}</Eyebrow>
+          <Eyebrow>{d.topic ?? d.category}</Eyebrow>
           <h1 className="h1p lib-h1">
             <Inline text={h1?.t === "h1" ? h1.text : d.title} />
           </h1>
@@ -192,7 +217,20 @@ export function LibraryPostTemplate({ doc }: { doc: Doc }) {
               </div>
             ) : null}
             {bodyAfter}
+            {bodyRefs}
           </div>
+        </div>
+        {isAnswer ? (
+          <aside className="ans-side">
+            <PageToc items={toc} />
+            <div className="ans-book">
+              <small>Talk to {author.name}</small>
+              <p>Hoping Horizons Clinic, Doctors Plaza, F39, East of Kailash.</p>
+              <Link href="/book/">Book a visit</Link>
+              <a href="tel:+919310631121">Call 93106 31121</a>
+            </div>
+          </aside>
+        ) : null}
         </div>
         <CtaBand lines={[<Accent key="a">Book a visit.</Accent>]} />
         <JsonLd data={graph(nodes)} />
