@@ -46,10 +46,11 @@ export function LibraryIndexTemplate({ doc }: { doc: Doc }) {
   const h1 = blocks.find((b) => b.t === "h1");
   const lead = blocks.filter((b) => b.t === "p").slice(0, 1); // intro line
   const articlesH2 = blocks.find(
-    (b) => b.t === "h2" && /articles/i.test(b.text),
+    (b) => b.t === "h2" && /articles|answers/i.test(b.text),
   );
 
   const posts = getDocsByKind("library-post")
+    .filter((p) => p.data.section === d.section)
     .sort((a, b) => (a.data.datePublished < b.data.datePublished ? 1 : -1))
     .map((p): LibraryCardPost => {
       const key = doctorKey(p.data.author);
@@ -159,7 +160,7 @@ export function LibraryPostTemplate({ doc }: { doc: Doc }) {
     <article className="sec pg">
       <div className="w">
         <div className="lib-col">
-          <Eyebrow>{d.category}</Eyebrow>
+          <Eyebrow>{d.topic ?? d.category}</Eyebrow>
           <h1 className="h1p lib-h1">
             <Inline text={h1?.t === "h1" ? h1.text : d.title} />
           </h1>
