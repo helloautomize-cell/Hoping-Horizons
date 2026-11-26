@@ -4,5 +4,29 @@
       "path": "/api/indexnow",
       "schedule": "0 5 * * *"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "drpallavirajhans\\.com"
+        }
+      ],
+      "destination": "https://www.hopinghorizonsclinic.com/doctors/dr-pallavi-rajhans/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.drpallavirajhans\\.com"
+        }
+      ],
+      "destination": "https://www.hopinghorizonsclinic.com/doctors/dr-pallavi-rajhans/",
+      "permanent": true
+    }
   ]
 }
