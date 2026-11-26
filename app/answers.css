@@ -14,15 +14,20 @@
     position: sticky;
     top: 108px;
   }
+  /* The rail itself is sticky; the TOC inside must not stick separately,
+     or it slides over the booking box below it. */
   .ans-side .pg-toc {
-    max-height: calc(100vh - 360px);
+    position: static;
+    max-height: calc(100vh - 380px);
     overflow-y: auto;
   }
   .ans-book {
+    position: relative;
     margin-top: 32px;
     padding: 22px 22px 24px;
     border: 1px solid var(--line);
     border-radius: 20px;
+    background: var(--bg, #fff);
   }
   .ans-book small {
     display: block;
