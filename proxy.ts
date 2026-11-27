@@ -96,12 +96,8 @@ export function proxy(req: NextRequest) {
 
   // Every remaining path must resolve to a content page. Unknown URLs get a
   // real 404 here — without this, an unprerendered catch-all can answer 200
-  // with not-found content on a cold hit (soft-404). Dev-only routes
-  // (e.g. /dev/feel-icons) bypass the check outside production; in
-  // production they still 404 here and in the page itself.
+  // with not-found content on a cold hit (soft-404).
   if (p !== "/" && !getDoc(p)) {
-    if (process.env.NODE_ENV !== "production" && p.startsWith("/dev/"))
-      return NextResponse.next();
     return notFound();
   }
 
