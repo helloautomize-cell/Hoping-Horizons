@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { hoursSentence } from "@/lib/hours";
+import { ctaHours } from "@/lib/hours";
 import { siteConfig } from "@/lib/site-config";
 
 // Where to start — ported from hoping-horizons-where-to-start.html (start-src.html).
@@ -736,7 +736,7 @@ export function StartPage() {
             <div>
               <p>
                 Tell our front desk what is going on and we will book the right
-                doctor. Clinic hours: {hoursSentence()}.
+                doctor. {ctaHours()}
               </p>
               <div className="acts">
                 <a className="btn b-amber" href={TEL}>

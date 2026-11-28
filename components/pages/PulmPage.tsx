@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-import { hoursSentence } from "@/lib/hours";
+import { ctaHours } from "@/lib/hours";
 import { siteConfig } from "@/lib/site-config";
 
 // Pulmonology hub page.
@@ -1216,8 +1216,8 @@ export function PulmPage() {
                 <div className="pc">
                   <p>
                     A thin camera looks inside the airways to find infections or
-                    blockages. I also perform pleuroscopy and drains
-                    fluid around the lung.
+                    blockages. I also perform pleuroscopy and drains fluid
+                    around the lung.
                   </p>
                   <div className="tags">
                     <span>Bronchoscopy</span>
@@ -1570,8 +1570,7 @@ export function PulmPage() {
               <p>
                 Inhalers are not addictive. Some contain a steroid, but the dose
                 is small and goes straight to the lungs, so it is much lower
-                than steroid tablets. I will explain what is in yours
-                and why.
+                than steroid tablets. I will explain what is in yours and why.
               </p>
             </details>
             <details>
@@ -1615,9 +1614,7 @@ export function PulmPage() {
               Breathe a little <span className="it">easier.</span> Start here.
             </h2>
             <div>
-              <p>
-                Call, WhatsApp or book online. Clinic hours: {hoursSentence()}.
-              </p>
+              <p>Call, WhatsApp or book online. {ctaHours()}</p>
               <div className="acts">
                 <Link className="btn b-amber" href={BOOK}>
                   Book with Dr. Anish <span className="ar">{ARR}</span>

@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 
-import { hoursSentence, nowIST } from "@/lib/hours";
+import {
+  ctaHours,
+  nowIST,
+  trackHtml,
+  SCALE_LABELS,
+  openStatusFor,
+  statusLine,
+} from "@/lib/hours";
 import { siteConfig } from "@/lib/site-config";
 import { ConfirmChip } from "@/components/ui/ConfirmChip";
 
@@ -55,6 +62,10 @@ export type DocData = {
   // Optional blocks (Dr. Pallavi's Nov 2026 profile content; not used on
   // Dr. Anish's page).
   regNumber?: string;
+  // "appointment": no weekly chart; a by-appointment card instead.
+  schedule?: "clinic" | "appointment";
+  // Qualifications and registration cards, shown after the hero facts.
+  credentials?: ReactNode;
   email?: { href: string; label: string };
   navLinks?: { href: string; label: string }[];
   howWorks?: ReactNode;
@@ -66,24 +77,7 @@ export type DocData = {
   closing?: ReactNode;
 };
 
-const HOURS: ([number, number] | null)[] = [
-  [16, 19],
-  [13, 16],
-  [13, 16],
-  [13, 16],
-  [16, 19],
-  [13, 17],
-  null,
-];
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const S = 12,
-  E = 20;
-const fmt = (h: number) => {
-  const hh = Math.floor(h),
-    m = Math.round((h - hh) * 60),
-    ap = hh >= 12 ? "pm" : "am";
-  return (hh % 12 || 12) + (m ? ":" + (m < 10 ? "0" : "") + m : "") + " " + ap;
-};
 const BOOK = "/book/";
 const TEL = `tel:${siteConfig.phone.e164}`;
 const ARR = (
@@ -190,52 +184,17 @@ export function DocPage({ d }: { d: DocData }) {
       st = $("#st"),
       stT = $("#stT");
     const renderWk = () => {
-      if (!wk) return;
-      const now = nowIST(),
-        dow = now?.dow ?? -1,
-        hr = now?.hr ?? -1;
-      wk.querySelectorAll(".wk-r").forEach((r, i) => {
-        r.classList.toggle("today", i === dow);
-        const tr = r.querySelector(".tr") as HTMLElement | null;
-        if (!tr) return;
-        const h = HOURS[i];
-        tr.innerHTML = h
-          ? '<i style="left:' +
-            ((h[0] - S) / (E - S)) * 100 +
-            "%;width:" +
-            ((h[1] - h[0]) / (E - S)) * 100 +
-            "%;transition-delay:" +
-            i * 0.07 +
-            's">' +
-            fmt(h[0]) +
-            " to " +
-            fmt(h[1]) +
-            "</i>"
-          : '<em style="left:0">Closed</em>';
-        if (i === dow && hr >= S && hr <= E)
-          tr.innerHTML +=
-            '<span class="now" style="left:' +
-            ((hr - S) / (E - S)) * 100 +
-            '%"></span>';
-      });
-      const t = HOURS[dow];
-      if (st && stT && now) {
-        if (t && hr >= t[0] && hr < t[1]) {
-          st.classList.add("open");
-          stT.textContent = "Open now, until " + fmt(t[1]);
-        } else
-          for (let k = 0; k < 8; k++) {
-            const di = (dow + k) % 7,
-              h2 = HOURS[di];
-            if (h2 && (k > 0 || hr < h2[0])) {
-              stT.textContent =
-                "Next: " +
-                (k === 0 ? "today" : k === 1 ? "tomorrow" : DAYS[di]) +
-                " at " +
-                fmt(h2[0]);
-              break;
-            }
-          }
+      const now = nowIST();
+      if (wk)
+        wk.querySelectorAll(".wk-r").forEach((r, i) => {
+          r.classList.toggle("today", i === now.dow);
+          const tr = r.querySelector(".tr") as HTMLElement | null;
+          if (tr) tr.innerHTML = trackHtml(i, now);
+        });
+      if (st && stT) {
+        const s = openStatusFor(now.dow, now.hr);
+        st.classList.toggle("open", s.open);
+        stT.textContent = statusLine(s);
       }
     };
     renderWk();
@@ -317,9 +276,7 @@ export function DocPage({ d }: { d: DocData }) {
         const open = pubBtn.getAttribute("aria-expanded") === "true";
         pubBtn.setAttribute("aria-expanded", String(!open));
         pubMore.hidden = open;
-        pubBtn.textContent = open
-          ? "Show all publications"
-          : "Show fewer";
+        pubBtn.textContent = open ? "Show all publications" : "Show fewer";
       });
 
     return () => {
@@ -398,6 +355,15 @@ export function DocPage({ d }: { d: DocData }) {
           <div className="pf-facts rv">{d.facts}</div>
         </div>
       </section>
+
+      {d.credentials ? (
+        <section className="sec qr" id="credentials">
+          <div className="w">
+            <span className="eyebrow rv">Qualifications and registration</span>
+            <div className="qr-g">{d.credentials}</div>
+          </div>
+        </section>
+      ) : null}
 
       <nav className="pf-nav" aria-label="On this page">
         <div className="w" id="pfNav">
@@ -540,10 +506,12 @@ export function DocPage({ d }: { d: DocData }) {
               <h2 className="h2" style={{ marginTop: "16px" }}>
                 When you can see <span className="it">{d.short}</span>
               </h2>
-              <div className="st" id="st">
-                <i></i>
-                <span id="stT">Checking hours</span>
-              </div>
+              {d.schedule === "appointment" ? null : (
+                <div className="st" id="st">
+                  <i></i>
+                  <span id="stT">Checking hours</span>
+                </div>
+              )}
               <address>
                 Hoping Horizons Clinic
                 <br />
@@ -560,27 +528,41 @@ export function DocPage({ d }: { d: DocData }) {
                 </a>
               </div>
             </div>
-            <div className="rv d1">
-              <div className="wk" id="wk">
-                <div className="wk-h">
-                  <span></span>
-                  <div>
-                    <span>12 pm</span>
-                    <span>2 pm</span>
-                    <span>4 pm</span>
-                    <span>6 pm</span>
-                    <span>8 pm</span>
-                  </div>
-                </div>
-                {DAYS.map((day) => (
-                  <div className="wk-r" key={day}>
-                    <span>{day}</span>
-                    <div className="tr"></div>
-                  </div>
-                ))}
+            {d.schedule === "appointment" ? (
+              <div className="rv d1 appt">
+                <h3>On appointment basis only</h3>
+                <p>
+                  {d.full} sees patients by appointment. Send a booking request
+                  and the clinic will confirm a day and time with you.
+                </p>
+                <Link
+                  className="btn b-amber"
+                  href={`/book/?doctor=${siteConfig.doctors.anish.slug}`}
+                >
+                  Request an appointment <span className="ar">{ARR}</span>
+                </Link>
               </div>
-              <p className="wk-note">{d.hoursnote}</p>
-            </div>
+            ) : (
+              <div className="rv d1">
+                <div className="wk" id="wk">
+                  <div className="wk-h">
+                    <span></span>
+                    <div>
+                      {SCALE_LABELS.map((l) => (
+                        <span key={l}>{l}</span>
+                      ))}
+                    </div>
+                  </div>
+                  {DAYS.map((day) => (
+                    <div className="wk-r" key={day}>
+                      <span>{day}</span>
+                      <div className="tr"></div>
+                    </div>
+                  ))}
+                </div>
+                <p className="wk-note">{d.hoursnote}</p>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -653,9 +635,7 @@ export function DocPage({ d }: { d: DocData }) {
             {d.closing}
             <h2>{d.ctah}</h2>
             <div>
-              <p>
-                Call, WhatsApp or book online. Clinic hours: {hoursSentence()}.
-              </p>
+              <p>Call, WhatsApp or book online. {ctaHours()}</p>
               <div className="acts">
                 <Link className="btn b-amber" href={BOOK}>
                   Book with {d.short} <span className="ar">{ARR}</span>

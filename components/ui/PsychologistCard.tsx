@@ -20,6 +20,7 @@ type Props = {
   image: ImageKey;
   profile: readonly string[];
   meta?: React.ReactNode;
+  credential?: string; // qualification and registration, under the title
   className?: string;
 };
 
@@ -33,6 +34,7 @@ export function PsychologistCard({
   image,
   profile,
   meta,
+  credential,
   className,
 }: Props) {
   const [open, setOpen] = useState(false);
@@ -55,6 +57,7 @@ export function PsychologistCard({
       <div className="psy-in">
         <span className="psy-t">{title}</span>
         <h3>{name}</h3>
+        {credential ? <p className="psy-cred">{credential}</p> : null}
         <p className="psy-lang">{languages}</p>
         <p className="psy-line">{cardLine}</p>
         <div className="psy-chips">

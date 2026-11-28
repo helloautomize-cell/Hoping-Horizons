@@ -12,7 +12,7 @@ alsoKnownAs: ["Obsessive-compulsive disorder", "Obsessions and compulsions", "In
 quickFacts:
   - { label: Who, value: All ages, often starts young }
   - { label: Main therapy, value: ERP, a form of CBT }
-  - { label: First visit, value: 30 to 60 min }
+  - { label: First visit, value: 30 to 40 min }
 heroImage: hero-ocd
 helperCard: { label: "Stuck in a loop?", title: "See how OCD keeps itself going", text: "And where the loop can break.", action: link }
 signature: { module: Loop, id: ocd-loop, cta: "See the OCD loop" }
@@ -27,7 +27,7 @@ ctaTitle: "You are not your thoughts. *OCD is treatable.*"
 ---
 
 ## Answer
-Obsessive-compulsive disorder (OCD) is when unwanted, upsetting thoughts keep coming back (obsessions), and you feel driven to do things to make the worry go away (compulsions). It is a medical condition, not a personality quirk, and it is **treatable**. **Dr. Pallavi Rajhans**, trained in CBT at the Beck Institute, treats OCD with exposure and response prevention, medicine when needed, or both.
+Obsessive-compulsive disorder (OCD) is when unwanted, upsetting thoughts keep coming back (obsessions), and you feel driven to do things to make the worry go away (compulsions). It is a medical condition, not a personality quirk, and it is **treatable**. **Dr. Pallavi Rajhans**, who has pursued additional professional coursework in CBT through the Beck Institute, Philadelphia, treats OCD with exposure and response prevention, medicine when needed, or both.
 
 ## Feel
 How it can feel | OCD is exhausting from the inside
@@ -94,7 +94,7 @@ image: t-talk
 
 ## Visit
 What happens at your first visit
-- **You describe the thoughts and rituals**: without judgement. Doctors have heard it all before. | 30 to 60 min
+- **You describe the thoughts and rituals**: without judgement. Doctors have heard it all before. | 30 to 40 min
 - **A careful assessment**: how much time OCD takes, what you avoid, mood, sleep and health. | Same visit
 - **A clear plan**: ERP therapy, medicine, or both, with goals you choose. | Shared decision
 - **Regular sessions**: to practise exposure steps and review progress. | 45 to 50 min

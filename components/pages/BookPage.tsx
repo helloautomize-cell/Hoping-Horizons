@@ -6,6 +6,7 @@ import {
   DAYS,
   bookingDays,
   dayHours,
+  isAppointmentOnly,
   slotLabel,
   bookingValuesFromFormData,
   validateBooking,
@@ -64,6 +65,7 @@ const FIELD: Record<string, { a: string; e?: string }> = {
   mode: { a: "#f-who", e: "#errWho" },
   day: { a: "#days", e: "#errDay" },
   time: { a: "#slots", e: "#errTime" },
+  prefDay: { a: "#lPrefDay" },
   name: { a: "#lName" },
   phone: { a: "#lPhone" },
   guardian: { a: "#lGuard" },
@@ -131,10 +133,34 @@ export function BookPage({
         li.classList.toggle("empty", !v[i]);
       });
     };
+    /* appointment-only doctor (Dr. Anish): no fixed slots, free fields */
+    const appt = $("#appt"),
+      fixed = $("#fixedWhen"),
+      prefDay = $('input[name="prefDay"]') as HTMLInputElement,
+      prefTime = $('input[name="prefTime"]') as HTMLInputElement;
+    const applyDoc = () => {
+      const ao = !!S.doc && isAppointmentOnly(S.doc);
+      appt.hidden = !ao;
+      fixed.hidden = ao;
+      if (ao) {
+        S.day = prefDay.value.trim()
+          ? prefDay.value.trim() + " (to be confirmed)"
+          : null;
+        S.time = prefTime.value.trim() || null;
+      } else {
+        const d = $('input[name="day"]:checked', days) as HTMLInputElement;
+        const t = $('input[name="time"]:checked', slots) as HTMLInputElement;
+        S.day = d ? d.closest<HTMLElement>(".opt")!.dataset.t! : null;
+        S.time = t ? t.value : null;
+      }
+      sum();
+    };
+    on(prefDay, "input", applyDoc);
+    on(prefTime, "input", applyDoc);
     $$('input[name="doctor"]').forEach((r) =>
       on(r, "change", () => {
         S.doc = (r as HTMLInputElement).value;
-        sum();
+        applyDoc();
       }),
     );
     $$('input[name="mode"]').forEach((r) =>
@@ -149,13 +175,14 @@ export function BookPage({
         S.time = null;
         const h = dayHours(+lab.dataset.w!)!;
         slots.innerHTML = "";
-        for (let t = h[0]; t < h[1]; t += 0.5) {
-          const l = slotLabel(t),
-            s = document.createElement("label");
-          s.className = "opt";
-          s.innerHTML = `<input type="radio" name="time" value="${l}"><span>${l}</span>`;
-          slots.appendChild(s);
-        }
+        for (const ses of h)
+          for (let t = ses[0]; t < ses[1]; t += 0.5) {
+            const l = slotLabel(t),
+              s = document.createElement("label");
+            s.className = "opt";
+            s.innerHTML = `<input type="radio" name="time" value="${l}"><span>${l}</span>`;
+            slots.appendChild(s);
+          }
         $$('input[name="time"]', slots).forEach((r) =>
           on(r, "change", () => {
             S.time = (r as HTMLInputElement).value;
@@ -295,6 +322,23 @@ export function BookPage({
       }
     });
 
+    // ?doctor=<slug> preselects a doctor (e.g. from Dr. Anish's profile).
+    const want = new URLSearchParams(window.location.search).get("doctor");
+    const pre =
+      want === siteConfig.doctors.anish.slug
+        ? siteConfig.doctors.anish.name
+        : want === siteConfig.doctors.pallavi.slug
+          ? siteConfig.doctors.pallavi.name
+          : null;
+    const preIn = pre
+      ? ($(`input[name="doctor"][value="${pre}"]`) as HTMLInputElement | null)
+      : null;
+    if (preIn) {
+      preIn.checked = true;
+      S.doc = pre;
+    }
+    applyDoc();
+
     // No-JS round-trip: the API redirected back with ?error= codes already
     // rendered into the summary; mark the fields and move focus.
     if (initialErrors.length) {
@@ -343,7 +387,9 @@ export function BookPage({
             >
               <div id="formBody">
                 <div
-                  className={`esum${initialErrors.length ? "on" : ""}`}
+                  className={["esum", initialErrors.length ? "on" : ""]
+                    .join(" ")
+                    .trim()}
                   id="esum"
                   role="alert"
                   tabIndex={-1}
@@ -443,9 +489,7 @@ export function BookPage({
                         value="Online follow-up"
                       />
                       <span>
-                        <span>
-                          Online follow-up
-                        </span>
+                        <span>Online follow-up</span>
                         <small>For returning patients</small>
                       </span>
                     </label>
@@ -457,12 +501,45 @@ export function BookPage({
                   <legend>
                     <i>2</i>Pick a day and time
                   </legend>
-                  <div className="days" id="days"></div>
-                  <p className="errx" id="errDay"></p>
-                  <div className="slots" id="slots">
-                    <p>Pick a day to see times.</p>
+                  <div id="fixedWhen">
+                    <div className="days" id="days"></div>
+                    <p className="errx" id="errDay"></p>
+                    <div className="slots" id="slots">
+                      <p>Pick a day to see times.</p>
+                    </div>
+                    <p className="errx" id="errTime"></p>
                   </div>
-                  <p className="errx" id="errTime"></p>
+                  <div className="appt" id="appt">
+                    <p className="appt-n">
+                      Dr. Anish sees patients on appointment basis only. Tell us
+                      a preferred day and time and we will confirm.
+                    </p>
+                    <div className="fld">
+                      <label id="lPrefDay">
+                        Preferred day
+                        <input
+                          type="text"
+                          name="prefDay"
+                          autoComplete="off"
+                          maxLength={60}
+                          placeholder="For example, next Tuesday"
+                        />
+                        <span className="err">
+                          Please tell us a preferred day.
+                        </span>
+                      </label>
+                      <label id="lPrefTime">
+                        Preferred time (optional)
+                        <input
+                          type="text"
+                          name="prefTime"
+                          autoComplete="off"
+                          maxLength={60}
+                          placeholder="For example, after 3 pm"
+                        />
+                      </label>
+                    </div>
+                  </div>
                 </fieldset>
 
                 <fieldset className="fs" id="f-details">

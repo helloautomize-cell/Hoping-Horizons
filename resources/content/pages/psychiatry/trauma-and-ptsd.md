@@ -12,7 +12,7 @@ alsoKnownAs: ["Post-traumatic stress disorder", "PTSD", "Complex PTSD", "Prolong
 quickFacts:
   - { label: Who, value: All ages }
   - { label: Pace, value: Always yours }
-  - { label: First visit, value: 30 to 60 min }
+  - { label: First visit, value: 30 to 40 min }
 heroImage: hero-trauma-and-ptsd
 helperCard: { label: "Feeling overwhelmed?", title: "Ground yourself: 5, 4, 3, 2, 1", text: "Name 5 things you see, 4 you hear, 3 you feel.", action: link }
 signature: { module: SelfCheck, id: pc-ptsd-5, cta: "Take the 5-question check" }
@@ -72,7 +72,7 @@ Most people who have a strong reaction in the first weeks recover without treatm
 
 ## Visit
 Your first visit, step by step
-- **You share what you choose**: you do not have to describe the event in detail at the first visit. | 30 to 60 min
+- **You share what you choose**: you do not have to describe the event in detail at the first visit. | 30 to 40 min
 - **Understanding the effects**: sleep, mood, fear, relationships and safety. | Same visit
 - **A plan at your pace**: therapy, skills, and medicine if it helps. | Shared decision
 - **Steady follow-up**: regular sessions with time to settle between them. | 45 to 50 min

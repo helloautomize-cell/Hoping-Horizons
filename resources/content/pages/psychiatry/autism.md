@@ -74,7 +74,7 @@ What the assessment covers
 
 ## Visit
 Your child's assessment, step by step
-- **Your child's story**: pregnancy, birth, milestones and what you have noticed. | 30 to 60 min
+- **Your child's story**: pregnancy, birth, milestones and what you have noticed. | 30 to 40 min
 - **Observing your child**: play, communication and behaviour, in a calm setting with toys your child likes. | Same visit
 - **Input from school and others**: reports, questionnaires and, if useful, a hearing or speech assessment. | Between visits
 - **Results and a support plan**: what the assessment shows, in writing, and the therapies and school support that help. | Second visit

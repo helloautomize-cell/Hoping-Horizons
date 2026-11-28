@@ -11,7 +11,7 @@ eyebrow: "Psychiatry · Service"
 alsoKnownAs: ["Child psychiatry", "Child and adolescent psychiatry", "Adolescent mental health", "Teen counselling", "Child psychiatrist"]
 quickFacts:
   - { label: Ages, value: All ages, from young children }
-  - { label: First visit, value: 30 to 60 min }
+  - { label: First visit, value: 30 to 40 min }
   - { label: With, value: Parent or guardian }
   - { label: Languages, value: English and Hindi }
 heroImage: hero-child-and-adolescent
@@ -71,8 +71,8 @@ Many families see changes within 6 to 12 weeks of starting therapy and parent gu
 
 ## Visit
 Your child's visit, step by step
-- **Time with the family**: what you have noticed, when it began, and how home and school are going. | 20 to 30 min
-- **Time with your child**: in words and activities that suit their age, alone for older children so they can speak freely. | 15 to 30 min
+- **Time with the family**: what you have noticed, when it began, and how home and school are going. | 15 to 20 min
+- **Time with your child**: in words and activities that suit their age, alone for older children so they can speak freely. | 15 to 20 min
 - **What it may be**: a clear explanation for parents and child, and what still needs looking into. | Same visit
 - **A plan with home and school**: therapy, skills, school support and, only when needed, medicine. | Shared decision
 

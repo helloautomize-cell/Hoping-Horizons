@@ -59,6 +59,21 @@ export const IMAGES = {
     "Dr. Pallavi Rajhans, consultant psychiatrist",
     "50% 35%",
   ),
+  // Nov 2026 batch 2: her own photos, light retouch only (no AI face).
+  drPallaviPortrait: clinic(
+    "dr-pallavi-portrait",
+    1200,
+    1500,
+    "Dr. Pallavi Rajhans in her consultation room at Hoping Horizons Clinic",
+    "50% 30%",
+  ),
+  drPallaviInSession: clinic(
+    "dr-pallavi-in-session",
+    1200,
+    1500,
+    "Dr. Pallavi Rajhans listening during a consultation",
+    "50% 25%",
+  ),
   drPallaviTeaching: clinic(
     "dr-pallavi-teaching",
     1100,

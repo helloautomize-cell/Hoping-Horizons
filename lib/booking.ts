@@ -1,10 +1,11 @@
 // Booking form: shared pure logic for the browser submit handler and the
 // no-JS /api/book route. Day windows, slots, phone normalisation and
 // validation all derive from siteConfig.hours (via lib/hours) - never
-// hard-coded. Per-doctor days slot in once siteConfig.doctors.*.days is
-// confirmed (today every doctor works all clinic hours).
+// hard-coded. Dr. Pallavi works clinic hours (two sessions on weekdays).
+// Dr. Anish is on appointment basis only: no fixed slots, the person gives a
+// preferred day and time and the clinic confirms.
 import { siteConfig } from "./site-config";
-import { weekDecimal, DAYS, DAY_NAMES } from "./hours";
+import { weekSessions, DAYS, DAY_NAMES, type Span } from "./hours";
 
 /* ---------- raw values (as the form / FormData supplies them) ---------- */
 
@@ -13,6 +14,8 @@ export type BookingValues = {
   mode: string;
   day: string; // YYYY-MM-DD (IST)
   time: string; // slot label, "5:00 pm"
+  prefDay: string; // free text, appointment-only doctors
+  prefTime: string; // free text, appointment-only doctors
   name: string;
   phone: string;
   for: string;
@@ -31,6 +34,8 @@ export function bookingValuesFromFormData(fd: FormData): BookingValues {
     mode: str(fd.get("mode")),
     day: str(fd.get("day")),
     time: str(fd.get("time")),
+    prefDay: str(fd.get("prefDay")),
+    prefTime: str(fd.get("prefTime")),
     name: str(fd.get("name")),
     phone: str(fd.get("phone")),
     for: str(fd.get("for")),
@@ -71,6 +76,13 @@ export const DOCTOR_MESSAGE: Record<string, string> = {
   "Therapy with a psychologist": "Therapy with a psychologist",
   "Not sure yet": "Not sure yet",
 };
+
+/** Doctors with no fixed hours: a preferred day and time, to be confirmed. */
+export const APPOINTMENT_ONLY_DOCTORS: readonly string[] = [
+  siteConfig.doctors.anish.name,
+];
+export const isAppointmentOnly = (doctor: string) =>
+  APPOINTMENT_ONLY_DOCTORS.includes(doctor.trim());
 
 /* ---------- days and slots ---------- */
 
@@ -117,7 +129,7 @@ export function bookingDays(now = new Date()): BookingDay[] {
     out.push({
       iso: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
       dow,
-      closed: !weekDecimal[dow],
+      closed: !weekSessions[dow],
       date: d.getDate(),
       month: MONTHS[d.getMonth()],
     });
@@ -125,9 +137,9 @@ export function bookingDays(now = new Date()): BookingDay[] {
   return out;
 }
 
-/** Decimal [open, close] hours for a weekday (0 = Monday), null when closed. */
-export function dayHours(dow: number): readonly [number, number] | null {
-  return weekDecimal[dow];
+/** Decimal sessions for a weekday (0 = Monday), null when closed. */
+export function dayHours(dow: number): Span[] | null {
+  return weekSessions[dow];
 }
 
 /** 17 -> "5:00 pm" (slot label; always minutes, lowercase am/pm). */
@@ -139,10 +151,12 @@ export function slotLabel(h: number): string {
 
 /** All selectable slot labels inside a weekday's hours. */
 export function slotsFor(dow: number): string[] {
-  const h = weekDecimal[dow];
+  const h = weekSessions[dow];
   if (!h) return [];
   const out: string[] = [];
-  for (let t = h[0]; t < h[1]; t += 0.5) out.push(slotLabel(t));
+  // Half-hour starts inside each session (none in the lunch break).
+  for (const s of h)
+    for (let t = s[0]; t < s[1]; t += 0.5) out.push(slotLabel(t));
   return out;
 }
 
@@ -205,6 +219,7 @@ export type NormalizedBooking = {
   guardian: string;
   before: string;
   note: string;
+  toConfirm: boolean; // appointment-only doctor: day and time are preferences
 };
 
 export type BookingResult =
@@ -222,6 +237,7 @@ export const BOOKING_FIELD_MESSAGES: Record<string, string> = {
   mode: "Please choose a visit type.",
   day: "Please pick a day.",
   time: "Please pick a time.",
+  prefDay: "Please tell us a preferred day.",
   name: "Please add your name.",
   phone: "Please add a 10-digit mobile number.",
   guardian: "Please add the parent or guardian's name.",
@@ -241,11 +257,20 @@ export function validateBooking(v: BookingValues): BookingResult {
     errors.push(err("mode", "mode", BOOKING_FIELD_MESSAGES.mode));
   }
 
-  const day = v.day.trim();
+  const apptOnly = isAppointmentOnly(doctor);
+  const prefDay = v.prefDay.trim().replace(/\s+/g, " ").slice(0, 60);
+  const prefTime = v.prefTime.trim().replace(/\s+/g, " ").slice(0, 60);
+  if (apptOnly && !prefDay) {
+    errors.push(err("prefDay", "prefDay", BOOKING_FIELD_MESSAGES.prefDay));
+  }
+
+  const day = apptOnly ? "" : v.day.trim();
   const days = bookingDays();
   const candidate = days.find((d) => d.iso === day);
   const dow = dowOfIso(day);
-  if (!day || dow === null) {
+  if (apptOnly) {
+    // No fixed day or slot to check.
+  } else if (!day || dow === null) {
     errors.push(err("day", "day", BOOKING_FIELD_MESSAGES.day));
   } else if (!candidate) {
     // Outside the next-7-days window (past or too far ahead).
@@ -255,8 +280,10 @@ export function validateBooking(v: BookingValues): BookingResult {
     errors.push(err("day", `day_closed:${dayName}`, closedDayMessage(dayName)));
   }
 
-  const time = v.time.trim();
-  if (!time) {
+  const time = apptOnly ? "" : v.time.trim();
+  if (apptOnly) {
+    // Preferred time is optional.
+  } else if (!time) {
     errors.push(err("time", "time", BOOKING_FIELD_MESSAGES.time));
   } else if (dow !== null && candidate && !candidate.closed) {
     if (!slotsFor(dow).includes(time)) {
@@ -300,8 +327,8 @@ export function validateBooking(v: BookingValues): BookingResult {
       doctor: DOCTOR_MESSAGE[doctor] ?? doctor,
       mode,
       dayIso: day,
-      dayLabel: dayLabel(day),
-      time,
+      dayLabel: apptOnly ? prefDay : dayLabel(day),
+      time: apptOnly ? prefTime || "Any time" : time,
       name,
       phoneDigits: phoneDigits!,
       phoneDisplay: phoneDisplay(phoneDigits!),
@@ -310,6 +337,7 @@ export function validateBooking(v: BookingValues): BookingResult {
       guardian,
       before,
       note,
+      toConfirm: apptOnly,
     },
   };
 }

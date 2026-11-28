@@ -75,7 +75,7 @@ The first three months are usually the hardest, and regular follow-ups during th
 
 ## Visit
 Your visit, step by step
-- **A private conversation**: what you use, how much, for how long, and what you want to change. | 30 to 60 min
+- **A private conversation**: what you use, how much, for how long, and what you want to change. | 30 to 40 min
 - **A health check**: withdrawal risk, mood, sleep, and blood tests for the liver when needed. | Same visit
 - **A plan you choose**: cutting down or stopping, how to manage withdrawal safely, and what support you want. | Shared decision
 - **Regular follow-ups**: to keep going, handle slips without shame, and treat mood or sleep problems. | 15 to 20 min

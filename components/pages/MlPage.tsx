@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { hoursSentence } from "@/lib/hours";
+import { ctaHours } from "@/lib/hours";
+import { WhoLooksAfter } from "@/components/ui/WhoLooksAfter";
 import { siteConfig } from "@/lib/site-config";
 import { useReducedMotion } from "@/lib/design-hooks";
 
@@ -256,7 +257,8 @@ export function MlPage() {
                 breathe. For many people with <b>asthma, COPD or panic</b>, the
                 two become a loop. At Hoping Horizons,{" "}
                 <b>
-                  a chest physician and a psychiatrist work in the same clinic
+                  a psychiatrist and a lung specialist work in the same clinic,
+                  as equals
                 </b>
                 , so both sides are checked and treated together.
               </p>
@@ -360,8 +362,8 @@ export function MlPage() {
               target="_blank"
               rel="noreferrer"
             >
-              Dr. Pallavi&apos;s MD research at AIIMS studied mental health
-              and behaviour in children and teenagers with asthma.
+              Dr. Pallavi&apos;s MD research at AIIMS studied mental health and
+              behaviour in children and teenagers with asthma.
             </a>
           </p>
         </div>
@@ -377,11 +379,12 @@ export function MlPage() {
               </h2>
               <div className="lp2-steps" id="lSteps">
                 <div className="on">
-                  <small>01 · The chest</small>
-                  <h3>It starts as a tight chest</h3>
+                  <small>01 · Either side</small>
+                  <h3>It can start in the lungs or in the mind</h3>
                   <p>
-                    Asthma, COPD or an infection narrows the airways. Breathing
-                    takes more effort, and the body notices.
+                    Asthma, COPD or an infection can narrow the airways. Anxiety
+                    or panic can make breathing feel tight even with healthy
+                    lungs. Either way, the body notices.
                   </p>
                 </div>
                 <div>
@@ -506,6 +509,8 @@ export function MlPage() {
           </div>
         </div>
       </section>
+
+      <WhoLooksAfter kicker="eyebrow" className="wlw-ml" showFact={false} />
 
       <section className="sec" id="clues">
         <div className="w">
@@ -798,9 +803,7 @@ export function MlPage() {
               <summary>
                 Can I see both doctors on the same day?<i></i>
               </summary>
-              <p>
-                Often, yes, when both are in clinic. Tell us when you book.
-              </p>
+              <p>Often, yes, when both are in clinic. Tell us when you book.</p>
             </details>
             <details>
               <summary>
@@ -874,7 +877,7 @@ export function MlPage() {
             <div>
               <p>
                 Call or WhatsApp and say you would like to see both doctors.
-                Clinic hours: {hoursSentence()}.
+                {ctaHours()}
               </p>
               <div className="acts">
                 <Link className="btn b-amber" href={BOOK}>

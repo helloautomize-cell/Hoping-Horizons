@@ -33,6 +33,10 @@ export function ReviewerBox({
         <b>{d.name}</b>
         <p>
           {d.credentials}
+          {typeof d.registration === "object" &&
+          !d.registration.number.includes("CONFIRM")
+            ? ` · DMC Reg. No. ${d.registration.number}`
+            : ""}
           {extra ? ` · ${extra}` : ""}
           {reviewedDate || process.env.NODE_ENV !== "production" ? (
             <>

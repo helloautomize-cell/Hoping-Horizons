@@ -1110,7 +1110,7 @@ p {
 }
 
 /* ------------------------------------------------------------------
-   Week schedule (bars on a 12 pm to 8 pm scale, IST)
+   Week schedule (one bar per session, 10 am to 6 pm scale, IST)
 ------------------------------------------------------------------- */
 .wk {
   background: var(--cream);
@@ -2239,10 +2239,12 @@ footer .w {
   gap: 3px;
 }
 .fhours li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  max-width: 220px;
+  display: grid;
+  gap: 1px;
+  max-width: 280px;
+}
+.fhours li + li {
+  margin-top: 6px;
 }
 .fhours .day {
   color: var(--muted-d);
@@ -3694,5 +3696,20 @@ footer ul.fl {
   55%,
   100% {
     transform: translateX(100%);
+  }
+}
+.fappt {
+  font-size: 13px;
+  color: var(--muted-d);
+  max-width: 34ch;
+}
+/* Phone width: two sessions a day leave narrow bars, so show a short label. */
+@media (max-width: 600px) {
+  .wk-r .tr i[data-s] {
+    font-size: 0 !important;
+  }
+  .wk-r .tr i[data-s]::after {
+    content: attr(data-s);
+    font-size: 11px;
   }
 }
