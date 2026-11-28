@@ -1295,7 +1295,7 @@ export default function HomePage() {
                 <p className="fx d1">
                   Anxiety, low mood, sleep and stress. Unhurried, private
                   conversations with an AIIMS-trained psychiatrist, for adults,
-                  teenagers and children.
+                  elderly, adolescents and women.
                 </p>
               </div>
               <div className="ha-txt" data-i="1" aria-hidden="true">
@@ -1387,7 +1387,9 @@ export default function HomePage() {
                 <li>Sleep</li>
                 <li>Stress</li>
                 <li>OCD</li>
-                <li>Child and teen</li>
+                <li>ADHD</li>
+                <li>BPAD</li>
+                <li>Women&apos;s Mental Health</li>
               </ul>
               <ul className="v1">
                 <li>Asthma</li>
@@ -1800,8 +1802,8 @@ export default function HomePage() {
                 Psychiatry and <span className="it">therapy</span>
               </h3>
               <p className="desc">
-                Assessment, treatment and talking therapy for adults, teenagers
-                and children, at a pace that feels right.
+                Assessment, treatment and talking therapy for adults, elderly
+                people, adolescents and women, at a pace that feels right.
               </p>
               <div className="pph">
                 <img src="/images/doctors/p-conv.jpg" alt="" loading="lazy" />
@@ -1823,8 +1825,8 @@ export default function HomePage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/psychiatry/child-and-adolescent/">
-                    <small>04</small>Child and adolescent mental health{ARR2}
+                  <Link href="/psychiatry/womens-mental-health/">
+                    <small>04</small>Women&apos;s mental health{ARR2}
                   </Link>
                 </li>
                 <li>

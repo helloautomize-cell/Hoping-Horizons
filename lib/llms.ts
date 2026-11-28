@@ -68,7 +68,7 @@ function summary(): string {
     ``,
     `## Which doctor for which problem`,
     ``,
-    `- Anxiety, depression, OCD, sleep problems, addiction, stress, and child and teen mental health: ${siteConfig.doctors.pallavi.name}, psychiatrist.`,
+    `- Anxiety, depression, OCD, sleep problems, ADHD, bipolar disorder (BPAD), stress, women's mental health, adolescent mental health and addiction: ${siteConfig.doctors.pallavi.name}, psychiatrist.`,
     `- Cough that will not settle, breathlessness, asthma, COPD, TB, snoring and sleep apnoea, abnormal chest X-ray or CT: ${siteConfig.doctors.anish.name}, pulmonologist.`,
     `- Smoking, or low mood or anxiety alongside a lung condition: both doctors plan care together.`,
     ``,
