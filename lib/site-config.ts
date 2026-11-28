@@ -72,7 +72,7 @@ export const siteConfig = {
       registration: { council: "Delhi Medical Council", number: "61236" },
       languages: "English, Hindi",
       experience: "more than 10 years",
-      sees: "All ages, from children to older adults",
+      sees: "Adults, elderly people, adolescents and women",
       image: "/images/clinic/dr-pallavi-headshot-square.jpg",
       days: "All clinic days", // confirmed: same timings for both doctors
     },
