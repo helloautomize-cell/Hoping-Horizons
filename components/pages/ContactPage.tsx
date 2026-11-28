@@ -5,7 +5,14 @@ import { useEffect, useRef } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { GmapEmbed } from "@/components/ui/GmapEmbed";
 
-import { hoursSentence, nowIST } from "@/lib/hours";
+import {
+  ctaHours,
+  nowIST,
+  trackHtml,
+  SCALE_LABELS,
+  openStatusFor,
+  statusLine,
+} from "@/lib/hours";
 import { siteConfig } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 
@@ -34,24 +41,7 @@ const ARR = (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
-const H: ([number, number] | null)[] = [
-  [16, 19],
-  [13, 16],
-  [13, 16],
-  [13, 16],
-  [16, 19],
-  [13, 17],
-  null,
-];
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const S0 = 12,
-  E0 = 20;
-const fmt = (h: number) => {
-  const hh = Math.floor(h),
-    m = Math.round((h - hh) * 60),
-    ap = hh >= 12 ? "pm" : "am";
-  return (hh % 12 || 12) + (m ? ":" + (m < 10 ? "0" : "") + m : "") + " " + ap;
-};
 
 export function ContactPage() {
   const root = useRef<HTMLDivElement>(null);
@@ -258,52 +248,21 @@ export function ContactPage() {
       st = $("#st"),
       stT = $("#stT");
     const renderWk = () => {
-      const now = nowIST(),
-        dow = now?.dow ?? -1,
-        hr = now?.hr ?? -1;
+      const now = nowIST();
       wk.querySelectorAll(".wk-r").forEach((r, i) => {
-        r.classList.toggle("today", i === dow);
+        r.classList.toggle("today", i === now.dow);
         const tr = r.querySelector(".tr") as HTMLElement;
-        const h = H[i];
-        tr.innerHTML = h
-          ? '<i style="left:' +
-            ((h[0] - S0) / (E0 - S0)) * 100 +
-            "%;width:" +
-            ((h[1] - h[0]) / (E0 - S0)) * 100 +
-            "%;transition-delay:" +
-            i * 0.07 +
-            's">' +
-            fmt(h[0]) +
-            " to " +
-            fmt(h[1]) +
-            "</i>"
-          : '<em style="left:0">Closed</em>';
-        if (i === dow && hr >= S0 && hr <= E0)
-          tr.innerHTML +=
-            '<span class="now" style="left:' +
-            ((hr - S0) / (E0 - S0)) * 100 +
-            '%"></span>';
+        tr.innerHTML = trackHtml(i, now);
       });
-      const t = H[dow];
-      if (now) {
-        if (t && hr >= t[0] && hr < t[1]) {
-          st.classList.add("open");
-          stT.innerHTML = "Open now <em>until " + fmt(t[1]) + " IST</em>";
-        } else
-          for (let k = 0; k < 8; k++) {
-            const di = (dow + k) % 7,
-              h2 = H[di];
-            if (h2 && (k > 0 || hr < h2[0])) {
-              stT.innerHTML =
-                "Closed now <em>opens " +
-                (k === 0 ? "today" : k === 1 ? "tomorrow" : DAYS[di]) +
-                " at " +
-                fmt(h2[0]) +
-                " IST</em>";
-              break;
-            }
-          }
-      }
+      const s = openStatusFor(now.dow, now.hr);
+      st.classList.toggle("open", s.open);
+      stT.innerHTML = s.open
+        ? "Open now <em>until " + s.until + " IST</em>"
+        : s.lunch
+          ? "Closed for lunch <em>opens at " +
+            s.next.replace("today at ", "") +
+            " IST</em>"
+          : "Closed now <em>opens " + s.next + " IST</em>";
     };
     renderWk();
     const wkId = window.setInterval(renderWk, 60000);
@@ -446,282 +405,282 @@ export function ContactPage() {
                       viewBox="0 0 600 560"
                       aria-hidden="true"
                     >
-                  <rect
-                    className="blk"
-                    x="140"
-                    y="150"
-                    width="140"
-                    height="160"
-                    rx="14"
-                  />
-                  <rect
-                    className="blk"
-                    x="320"
-                    y="150"
-                    width="130"
-                    height="160"
-                    rx="14"
-                  />
-                  <rect
-                    className="blk"
-                    x="490"
-                    y="150"
-                    width="120"
-                    height="160"
-                    rx="14"
-                  />
-                  <rect
-                    className="blk"
-                    x="-10"
-                    y="150"
-                    width="110"
-                    height="250"
-                    rx="14"
-                  />
-                  <rect
-                    className="blk"
-                    x="140"
-                    y="350"
-                    width="140"
-                    height="220"
-                    rx="14"
-                  />
-                  <rect
-                    className="blk"
-                    x="490"
-                    y="350"
-                    width="120"
-                    height="220"
-                    rx="14"
-                  />
-                  <rect
-                    className="blk"
-                    x="-10"
-                    y="440"
-                    width="110"
-                    height="130"
-                    rx="14"
-                  />
-                  <path className="rd m" d="M-20 118 L620 98" />
-                  <path className="cl" d="M-20 118 L620 98" />
-                  <path
-                    className="rd s"
-                    d="M300 108 V580 M470 103 V580 M120 114 V580 M-20 330 H620 M-20 420 H120"
-                  />
-                  <text
-                    className="lbl"
-                    x="150"
-                    y="80"
-                    transform="rotate(-1.8 150 80)"
-                  >
-                    Main road
-                  </text>
-                  <text
-                    className="lbl"
-                    x="318"
-                    y="500"
-                    transform="rotate(-90 318 500)"
-                  >
-                    Inner lane
-                  </text>
-                  <rect
-                    className="bld2"
-                    x="160"
-                    y="170"
-                    width="44"
-                    height="58"
-                    rx="6"
-                  />
-                  <rect
-                    className="bld2"
-                    x="214"
-                    y="170"
-                    width="50"
-                    height="40"
-                    rx="6"
-                  />
-                  <rect
-                    className="bld2"
-                    x="160"
-                    y="240"
-                    width="104"
-                    height="52"
-                    rx="6"
-                  />
-                  <rect
-                    className="bld2"
-                    x="505"
-                    y="170"
-                    width="90"
-                    height="56"
-                    rx="6"
-                  />
-                  <rect
-                    className="bld2"
-                    x="505"
-                    y="238"
-                    width="44"
-                    height="54"
-                    rx="6"
-                  />
-                  <rect
-                    className="bld2"
-                    x="160"
-                    y="370"
-                    width="100"
-                    height="70"
-                    rx="6"
-                  />
-                  <rect
-                    className="bld2"
-                    x="160"
-                    y="452"
-                    width="56"
-                    height="90"
-                    rx="6"
-                  />
-                  <rect
-                    className="bld2"
-                    x="10"
-                    y="170"
-                    width="74"
-                    height="96"
-                    rx="6"
-                  />
-                  <rect
-                    className="bld2"
-                    x="340"
-                    y="170"
-                    width="94"
-                    height="44"
-                    rx="6"
-                  />
-                  <g className="st3" id="park">
-                    <rect
-                      x="505"
-                      y="370"
-                      width="90"
-                      height="90"
-                      rx="12"
-                      fill="#fff"
-                      stroke="var(--ink)"
-                      strokeWidth="2"
-                      strokeDasharray="6 6"
-                    />
-                    <text
-                      x="550"
-                      y="424"
-                      textAnchor="middle"
-                      fontFamily="Figtree"
-                      fontWeight="700"
-                      fontSize="30"
-                      fill="var(--ink)"
-                    >
-                      P
-                    </text>
-                  </g>
-                  <g>
-                    <rect
-                      className="bld"
-                      x="336"
-                      y="350"
-                      width="112"
-                      height="96"
-                      rx="10"
-                    />
-                    <text
-                      x="392"
-                      y="404"
-                      textAnchor="middle"
-                      fontFamily="Figtree"
-                      fontWeight="700"
-                      fontSize="20"
-                      fill="#fff"
-                    >
-                      F39
-                    </text>
-                    <text
-                      x="392"
-                      y="426"
-                      textAnchor="middle"
-                      fontFamily="Figtree"
-                      fontWeight="500"
-                      fontSize="10.5"
-                      letterSpacing="1.4"
-                      fill="#C9BFAC"
-                    >
-                      DOCTORS PLAZA
-                    </text>
-                  </g>
-                  <path
-                    className="rt2"
-                    id="r0"
-                    pathLength="1"
-                    d="M40 116.7 L300 108.6 L300 330 L392 330 L392 346"
-                  />
-                  <path
-                    className="rt2"
-                    id="r1"
-                    pathLength="1"
-                    d="M620 98 L470 102.7 L470 415 L505 415"
-                  />
-                  <path
-                    className="rt2 walk"
-                    id="r1w"
-                    pathLength="1"
-                    d="M505 440 L470 440 L470 400 L448 400"
-                  />
-                  <path
-                    className="rt2"
-                    id="r2"
-                    pathLength="1"
-                    d="M300 580 L300 330 L392 330 L392 346"
-                  />
-                  <circle className="dot" id="dot" r="9" />
-                  <g className="st3" id="s0">
-                    <circle cx="40" cy="117" r="20" fill="var(--ink)" />
-                    <text
-                      x="40"
-                      y="123"
-                      textAnchor="middle"
-                      fontFamily="Figtree"
-                      fontWeight="700"
-                      fontSize="16"
-                      fill="#fff"
-                    >
-                      M
-                    </text>
-                    <text className="lbl" x="66" y="150">
-                      Metro
-                    </text>
-                  </g>
-                  <g className="st3" id="s2">
-                    <circle
-                      cx="300"
-                      cy="530"
-                      r="14"
-                      fill="#fff"
-                      stroke="var(--ink)"
-                      strokeWidth="2.5"
-                    />
-                    <circle cx="300" cy="530" r="5" fill="var(--ink)" />
-                  </g>
-                  <circle
-                    className="pulse"
-                    cx="392"
-                    cy="330"
-                    r="16"
-                    fill="var(--amber)"
-                  />
-                  <g className="pin">
-                    <path
-                      d="M392 336c-16-18-24-30-24-42a24 24 0 0 1 48 0c0 12-8 24-24 42z"
-                      fill="var(--amber)"
-                      stroke="var(--ink)"
-                      strokeWidth="3"
-                    />
-                    <circle cx="392" cy="294" r="9" fill="var(--ink)" />
-                  </g>
+                      <rect
+                        className="blk"
+                        x="140"
+                        y="150"
+                        width="140"
+                        height="160"
+                        rx="14"
+                      />
+                      <rect
+                        className="blk"
+                        x="320"
+                        y="150"
+                        width="130"
+                        height="160"
+                        rx="14"
+                      />
+                      <rect
+                        className="blk"
+                        x="490"
+                        y="150"
+                        width="120"
+                        height="160"
+                        rx="14"
+                      />
+                      <rect
+                        className="blk"
+                        x="-10"
+                        y="150"
+                        width="110"
+                        height="250"
+                        rx="14"
+                      />
+                      <rect
+                        className="blk"
+                        x="140"
+                        y="350"
+                        width="140"
+                        height="220"
+                        rx="14"
+                      />
+                      <rect
+                        className="blk"
+                        x="490"
+                        y="350"
+                        width="120"
+                        height="220"
+                        rx="14"
+                      />
+                      <rect
+                        className="blk"
+                        x="-10"
+                        y="440"
+                        width="110"
+                        height="130"
+                        rx="14"
+                      />
+                      <path className="rd m" d="M-20 118 L620 98" />
+                      <path className="cl" d="M-20 118 L620 98" />
+                      <path
+                        className="rd s"
+                        d="M300 108 V580 M470 103 V580 M120 114 V580 M-20 330 H620 M-20 420 H120"
+                      />
+                      <text
+                        className="lbl"
+                        x="150"
+                        y="80"
+                        transform="rotate(-1.8 150 80)"
+                      >
+                        Main road
+                      </text>
+                      <text
+                        className="lbl"
+                        x="318"
+                        y="500"
+                        transform="rotate(-90 318 500)"
+                      >
+                        Inner lane
+                      </text>
+                      <rect
+                        className="bld2"
+                        x="160"
+                        y="170"
+                        width="44"
+                        height="58"
+                        rx="6"
+                      />
+                      <rect
+                        className="bld2"
+                        x="214"
+                        y="170"
+                        width="50"
+                        height="40"
+                        rx="6"
+                      />
+                      <rect
+                        className="bld2"
+                        x="160"
+                        y="240"
+                        width="104"
+                        height="52"
+                        rx="6"
+                      />
+                      <rect
+                        className="bld2"
+                        x="505"
+                        y="170"
+                        width="90"
+                        height="56"
+                        rx="6"
+                      />
+                      <rect
+                        className="bld2"
+                        x="505"
+                        y="238"
+                        width="44"
+                        height="54"
+                        rx="6"
+                      />
+                      <rect
+                        className="bld2"
+                        x="160"
+                        y="370"
+                        width="100"
+                        height="70"
+                        rx="6"
+                      />
+                      <rect
+                        className="bld2"
+                        x="160"
+                        y="452"
+                        width="56"
+                        height="90"
+                        rx="6"
+                      />
+                      <rect
+                        className="bld2"
+                        x="10"
+                        y="170"
+                        width="74"
+                        height="96"
+                        rx="6"
+                      />
+                      <rect
+                        className="bld2"
+                        x="340"
+                        y="170"
+                        width="94"
+                        height="44"
+                        rx="6"
+                      />
+                      <g className="st3" id="park">
+                        <rect
+                          x="505"
+                          y="370"
+                          width="90"
+                          height="90"
+                          rx="12"
+                          fill="#fff"
+                          stroke="var(--ink)"
+                          strokeWidth="2"
+                          strokeDasharray="6 6"
+                        />
+                        <text
+                          x="550"
+                          y="424"
+                          textAnchor="middle"
+                          fontFamily="Figtree"
+                          fontWeight="700"
+                          fontSize="30"
+                          fill="var(--ink)"
+                        >
+                          P
+                        </text>
+                      </g>
+                      <g>
+                        <rect
+                          className="bld"
+                          x="336"
+                          y="350"
+                          width="112"
+                          height="96"
+                          rx="10"
+                        />
+                        <text
+                          x="392"
+                          y="404"
+                          textAnchor="middle"
+                          fontFamily="Figtree"
+                          fontWeight="700"
+                          fontSize="20"
+                          fill="#fff"
+                        >
+                          F39
+                        </text>
+                        <text
+                          x="392"
+                          y="426"
+                          textAnchor="middle"
+                          fontFamily="Figtree"
+                          fontWeight="500"
+                          fontSize="10.5"
+                          letterSpacing="1.4"
+                          fill="#C9BFAC"
+                        >
+                          DOCTORS PLAZA
+                        </text>
+                      </g>
+                      <path
+                        className="rt2"
+                        id="r0"
+                        pathLength="1"
+                        d="M40 116.7 L300 108.6 L300 330 L392 330 L392 346"
+                      />
+                      <path
+                        className="rt2"
+                        id="r1"
+                        pathLength="1"
+                        d="M620 98 L470 102.7 L470 415 L505 415"
+                      />
+                      <path
+                        className="rt2 walk"
+                        id="r1w"
+                        pathLength="1"
+                        d="M505 440 L470 440 L470 400 L448 400"
+                      />
+                      <path
+                        className="rt2"
+                        id="r2"
+                        pathLength="1"
+                        d="M300 580 L300 330 L392 330 L392 346"
+                      />
+                      <circle className="dot" id="dot" r="9" />
+                      <g className="st3" id="s0">
+                        <circle cx="40" cy="117" r="20" fill="var(--ink)" />
+                        <text
+                          x="40"
+                          y="123"
+                          textAnchor="middle"
+                          fontFamily="Figtree"
+                          fontWeight="700"
+                          fontSize="16"
+                          fill="#fff"
+                        >
+                          M
+                        </text>
+                        <text className="lbl" x="66" y="150">
+                          Metro
+                        </text>
+                      </g>
+                      <g className="st3" id="s2">
+                        <circle
+                          cx="300"
+                          cy="530"
+                          r="14"
+                          fill="#fff"
+                          stroke="var(--ink)"
+                          strokeWidth="2.5"
+                        />
+                        <circle cx="300" cy="530" r="5" fill="var(--ink)" />
+                      </g>
+                      <circle
+                        className="pulse"
+                        cx="392"
+                        cy="330"
+                        r="16"
+                        fill="var(--amber)"
+                      />
+                      <g className="pin">
+                        <path
+                          d="M392 336c-16-18-24-30-24-42a24 24 0 0 1 48 0c0 12-8 24-24 42z"
+                          fill="var(--amber)"
+                          stroke="var(--ink)"
+                          strokeWidth="3"
+                        />
+                        <circle cx="392" cy="294" r="9" fill="var(--ink)" />
+                      </g>
                     </svg>
                   }
                 />
@@ -805,9 +764,7 @@ export function ContactPage() {
               </span>
               <small>WhatsApp</small>
               <b>Same number</b>
-              <p>
-                Message any time. We reply {siteConfig.bookingReplyTime}.
-              </p>
+              <p>Message any time. We reply {siteConfig.bookingReplyTime}.</p>
             </a>
             <a className="rv d2" href="mailto:info@hopinghorizonsclinic.com">
               <span className="go">{ARR}</span>
@@ -871,9 +828,7 @@ export function ContactPage() {
               </span>
               <small>Response</small>
               <b>Same clinic day</b>
-              <p>
-                Messages after hours are answered on the next clinic day.
-              </p>
+              <p>Messages after hours are answered on the next clinic day.</p>
             </div>
           </div>
         </div>
@@ -992,11 +947,11 @@ export function ContactPage() {
             <span className="eyebrow rv">Clinic hours</span>
             <h2 className="h2" style={{ marginTop: "16px" }}>
               <span className="ln">
-                <span>Afternoons and</span>
+                <span>Mornings and</span>
               </span>
               <span className="ln">
                 <span>
-                  <span className="it">early evenings.</span>
+                  <span className="it">afternoons.</span>
                 </span>
               </span>
             </h2>
@@ -1008,13 +963,13 @@ export function ContactPage() {
               <div>
                 <img loading="lazy" src={PALLAVI} alt="" />
                 <span>
-                  <b>Dr. Pallavi</b>All clinic days
+                  <b>Dr. Pallavi</b>All clinic hours
                 </span>
               </div>
               <div>
                 <img loading="lazy" src={ANISH} alt="" />
                 <span>
-                  <b>Dr. Anish</b>All clinic days
+                  <b>Dr. Anish</b>By appointment only
                 </span>
               </div>
             </div>
@@ -1024,11 +979,9 @@ export function ContactPage() {
               <div className="wk-h">
                 <span></span>
                 <div>
-                  <span>12 pm</span>
-                  <span>2 pm</span>
-                  <span>4 pm</span>
-                  <span>6 pm</span>
-                  <span>8 pm</span>
+                  {SCALE_LABELS.map((l) => (
+                    <span key={l}>{l}</span>
+                  ))}
                 </div>
               </div>
               {DAYS.map((day) => (
@@ -1038,7 +991,10 @@ export function ContactPage() {
                 </div>
               ))}
             </div>
-            <p className="wk-note">{siteConfig.holidaysNote}</p>
+            <p className="wk-note">
+              Dr. Anish Kumar sees patients on appointment basis only. Message
+              or call us to arrange a time. {siteConfig.holidaysNote}.
+            </p>
           </div>
         </div>
       </section>
@@ -1116,8 +1072,8 @@ export function ContactPage() {
               </svg>
               <h3>Access</h3>
               <p>
-                Lift in the building. Tell us when you book and we will help
-                you in.
+                Lift in the building. Tell us when you book and we will help you
+                in.
               </p>
             </div>
             <div className="rv d3">
@@ -1150,9 +1106,8 @@ export function ContactPage() {
                 Can I walk in without booking?<i></i>
               </summary>
               <p>
-                Yes, walk-ins are welcome. Calling or WhatsApp ahead just
-                means a doctor is free when you arrive, so your visit is
-                quicker.
+                Yes, walk-ins are welcome. Calling or WhatsApp ahead just means
+                a doctor is free when you arrive, so your visit is quicker.
               </p>
             </details>
             <details>
@@ -1231,7 +1186,7 @@ export function ContactPage() {
             </h2>
             <div>
               <p>
-                {hoursSentence()}. {siteConfig.address.building},{" "}
+                {ctaHours()} {siteConfig.address.building},{" "}
                 {siteConfig.address.area}, {siteConfig.address.city}{" "}
                 {siteConfig.address.pin}.
               </p>

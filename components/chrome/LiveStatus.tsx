@@ -20,7 +20,9 @@ export function LiveStatus() {
     };
   }, []);
   return (
-    <span className={`sos-status${s?.open ? "sos-open" : ""}`}>
+    <span
+      className={["sos-status", s?.open ? "sos-open" : ""].join(" ").trim()}
+    >
       <i className="sos-dot" aria-hidden="true" />{" "}
       {s === null ? (
         "Clinic hours, IST"

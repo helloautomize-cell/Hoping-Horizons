@@ -27,7 +27,7 @@ ctaTitle: "Talking *helps.* Start here."
 ---
 
 ## Answer
-Therapy is a series of private, structured conversations that help you understand what keeps a problem going and change it step by step. It helps with [anxiety](/psychiatry/anxiety/), [low mood](/psychiatry/depression/), OCD, [stress](/psychiatry/stress-and-burnout/), grief and relationship difficulties, alone or alongside medicine. At Hoping Horizons, therapy is offered by **Dr. Pallavi Rajhans**, trained in CBT at the Beck Institute, Philadelphia, and by our clinical psychologists, Ms Khushi Dua and Ms Avleen Kaur. Sessions usually last 45 to 50 minutes.
+Therapy is a series of private, structured conversations that help you understand what keeps a problem going and change it step by step. It helps with [anxiety](/psychiatry/anxiety/), [low mood](/psychiatry/depression/), OCD, [stress](/psychiatry/stress-and-burnout/), grief and relationship difficulties, alone or alongside medicine. At Hoping Horizons, therapy is offered by **Dr. Pallavi Rajhans**, who has pursued additional professional coursework in Cognitive Behavioural Therapy (CBT) through the Beck Institute, Philadelphia, and by our clinical psychologists, Ms Khushi Dua and Ms Avleen Kaur. Sessions usually last 45 to 50 minutes.
 
 ## Feel
 Who it is for | Therapy may help if you feel stuck
@@ -63,14 +63,14 @@ In depth | How therapy works in practice
 It depends on the problem and your goals. For anxiety or depression, a course of CBT is often 8 to 16 weekly sessions, and many people notice change within the first 4 to 6. OCD and trauma often need 12 to 20 sessions. Some people need only a few sessions to get unstuck; others with long-standing difficulties benefit from longer work. Progress is reviewed against your goals every few weeks, so you are never in therapy longer than it helps.
 
 ### Psychologist or psychiatrist: who will I see?
-A psychiatrist is a medical doctor who can diagnose, check physical causes and prescribe medicine, and Dr. Pallavi also provides CBT. A clinical psychologist is trained in assessment and therapy but does not prescribe. At Hoping Horizons, they work under one roof: if therapy is part of your plan, you may see one of our psychologists while Dr. Pallavi looks after assessment and any medicine, with one shared plan and your consent. See [psychiatric assessment](/psychiatry/psychiatric-assessment/) for how the first visit works.
+A psychiatrist is a medical doctor who can diagnose, check physical causes and prescribe medicine, and Dr. Pallavi also uses CBT approaches, with additional professional coursework through the Beck Institute. A clinical psychologist is trained in assessment and therapy but does not prescribe. At Hoping Horizons, they work under one roof: if therapy is part of your plan, you may see one of our psychologists while Dr. Pallavi looks after assessment and any medicine, with one shared plan and your consent. See [psychiatric assessment](/psychiatry/psychiatric-assessment/) for how the first visit works.
 
 ### What makes therapy work?
 The relationship with your therapist matters as much as the method, so it is fine to say if something does not feel right. Practice between sessions, usually 10 to 20 minutes a day, is where most change happens. Therapy can feel harder before it feels easier, especially when you start facing what you avoid. Regular attendance, honest feedback and small steps add up.
 
 ## Practical
 Good to know before you book
-- **Who you will see**: Dr. Pallavi Rajhans, psychiatrist; Ms Khushi Dua, clinical psychologist (RCI-certified); or Ms Avleen Kaur, clinical psychologist associate.
+- **Who you will see**: Dr. Pallavi Rajhans, psychiatrist; Ms Khushi Dua, clinical psychologist (M.Phil. Clinical Psychology, Amity University; RCI CRR No. A101090); or Ms Avleen Kaur, clinical psychologist associate.
 - **Session length**: 45 to 50 minutes, usually weekly or every two weeks at first.
 - **Languages**: English and Hindi with all three; Punjabi with Ms Avleen Kaur.
 - **Medicine**: our psychologists do not prescribe. If medicine might help, Dr. Pallavi reviews it, in the same clinic.
@@ -79,7 +79,7 @@ Good to know before you book
 
 ## Visit
 Your therapy, step by step
-- **A first assessment**: we understand the problem and whether therapy fits, alone or with other care. | 30 to 60 min
+- **A first assessment**: we understand the problem and whether therapy fits, alone or with other care. | 30 to 40 min
 - **Shared goals**: two or three clear goals you choose, written down. | First sessions
 - **Regular sessions**: weekly or every two weeks, with small tasks to try in between. | 45 to 50 min
 - **Review and taper**: we check progress against your goals and space sessions out as you improve. | Every few weeks

@@ -57,7 +57,7 @@ export function Tabs({
             role="tabpanel"
             id={`${uid}-p${i}`}
             aria-labelledby={`${uid}-t${i}`}
-            className={`pane${sel === i ? "on" : ""}`}
+            className={["pane", sel === i ? "on" : ""].join(" ").trim()}
             hidden={sel !== i ? ("until-found" as never) : false}
           >
             {t.panel}

@@ -30,7 +30,7 @@ export function DrawSymbol({
     >
       <use
         href={`#${symbol}`}
-        className={`ill${inView ? "in" : ""}`}
+        className={["ill", inView ? "in" : ""].join(" ").trim()}
         style={sw ? ({ "--sw": sw } as React.CSSProperties) : undefined}
       />
     </svg>

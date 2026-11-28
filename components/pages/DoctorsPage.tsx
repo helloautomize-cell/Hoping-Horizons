@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ConfirmChip } from "@/components/ui/ConfirmChip";
 import { PsychologistCard } from "@/components/ui/PsychologistCard";
-import { hoursSentence } from "@/lib/hours";
+import { ctaHours } from "@/lib/hours";
 import type { ImageKey } from "@/lib/images";
 import { siteConfig } from "@/lib/site-config";
 
@@ -170,7 +170,9 @@ export function DoctorsPage() {
                 Psychiatry
               </span>
               <div className="pn">
-                <small>MD Psychiatry, AIIMS New Delhi · 10+ years</small>
+                <small>
+                  MBBS, MD (Psychiatry), AIIMS New Delhi · DMC Reg. No. 61236
+                </small>
                 <h2>
                   Dr. Pallavi <span className="it">Rajhans</span>
                 </h2>
@@ -316,7 +318,8 @@ export function DoctorsPage() {
             </div>
             <p className="lede rv d1">
               Both doctors list their degrees, institutes and registration in
-              full, so you know exactly who you are seeing.
+              full, so you know exactly who you are seeing. Registration can be
+              verified with the Delhi Medical Council.
             </p>
           </div>
           <div className="cmp rv">
@@ -338,9 +341,9 @@ export function DoctorsPage() {
             <div className="cmp-r">
               <span>Degrees</span>
               <div>
-                MBBS, Patna Medical College
+                MBBS, Patna Medical College, Patna University, 2012
                 <br />
-                MD Psychiatry, AIIMS New Delhi
+                MD (Psychiatry), AIIMS New Delhi, 2018
               </div>
               <div>
                 MBBS, Patna Medical College and Hospital
@@ -360,7 +363,7 @@ export function DoctorsPage() {
               <div>
                 Child and Adolescent Psychiatry (IACAM)
                 <br />
-                Cognitive Behaviour Therapy (Beck Institute)
+                CBT coursework (Beck Institute, Philadelphia)
               </div>
               <div>
                 Bronchoscopy and pleuroscopy
@@ -380,8 +383,13 @@ export function DoctorsPage() {
             </div>
             <div className="cmp-r">
               <span>Registration</span>
-              <div>Delhi Medical Council no. 61236</div>
+              <div>DMC Reg. No. 61236 (registered since 2013)</div>
               <div>Delhi Medical Council no. 61237</div>
+            </div>
+            <div className="cmp-r">
+              <span>Days</span>
+              <div>All clinic hours</div>
+              <div>On appointment basis only</div>
             </div>
           </div>
         </div>
@@ -428,14 +436,10 @@ export function DoctorsPage() {
               approach={siteConfig.psychologists.khushi.approach}
               image={siteConfig.psychologists.khushi.images.card as ImageKey}
               profile={siteConfig.psychologists.khushi.profile}
+              credential={siteConfig.psychologists.khushi.credentialLine}
               meta={
                 <div className="psy-reg">
-                  <span>
-                    RCI-certified <ConfirmChip>RCI number</ConfirmChip>
-                  </span>
-                  <span>
-                    Qualification <ConfirmChip />
-                  </span>
+                  <span>RCI-registered clinical psychologist</span>
                   <span>Online sessions where suitable</span>
                 </div>
               }
@@ -502,9 +506,7 @@ export function DoctorsPage() {
               </li>
               <li>
                 <b>Visits that fit together</b>
-                <p>
-                  Where possible, both visits are booked on the same day.
-                </p>
+                <p>Where possible, both visits are booked on the same day.</p>
               </li>
               <li>
                 <b>One plan you understand</b>
@@ -537,9 +539,7 @@ export function DoctorsPage() {
               <summary>
                 Can I see both doctors on the same day?<i></i>
               </summary>
-              <p>
-                Often, yes, when both are in clinic. Tell us when you book.
-              </p>
+              <p>Often, yes, when both are in clinic. Tell us when you book.</p>
             </details>
             <details>
               <summary>
@@ -564,7 +564,7 @@ export function DoctorsPage() {
             <div>
               <p>
                 Call or WhatsApp and tell us what is going on. We will book the
-                right doctor, or both. Clinic hours: {hoursSentence()}.
+                right doctor, or both. {ctaHours()}
               </p>
               <div className="acts">
                 <Link className="btn b-amber" href={BOOK}>

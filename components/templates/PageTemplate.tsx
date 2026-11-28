@@ -24,10 +24,7 @@ import { PageToc } from "@/components/ui/PageToc";
 import { FeelIcon } from "@/components/ui/FeelIcon";
 import altText from "@/public/images/alt-text.json";
 import { Inline, plainText } from "@/lib/content/inline";
-import {
-  parsePageSections,
-  type SectionKey,
-} from "@/lib/content/sections";
+import { parsePageSections, type SectionKey } from "@/lib/content/sections";
 import { getDoc, getDocBySlug, type Doc } from "@/lib/content/load";
 import { IMAGES, type ImageKey } from "@/lib/images";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -127,9 +124,7 @@ export function PageTemplate({ doc }: { doc: Doc }) {
   // helperCard "link" scrolls to the first in-depth section on the page.
   const helperAnchor =
     s.order.find((k) => k === "practical" || k === "understand") ?? "faq";
-  const visitImg = d.visitImage
-    ? IMAGES[d.visitImage as ImageKey]
-    : undefined;
+  const visitImg = d.visitImage ? IMAGES[d.visitImage as ImageKey] : undefined;
   const helpImg = d.helpImage ? IMAGES[d.helpImage as ImageKey] : undefined;
   const bandImg = d.bandImage ? IMAGES[d.bandImage as ImageKey] : undefined;
 
@@ -142,7 +137,7 @@ export function PageTemplate({ doc }: { doc: Doc }) {
       case "signature":
         return Boolean(
           d.signature &&
-            (s.signature.lines.length > 0 || s.signature.items.length > 0),
+          (s.signature.lines.length > 0 || s.signature.items.length > 0),
         );
       case "understand":
         return s.understand.blocks.length > 0;
@@ -260,6 +255,7 @@ export function PageTemplate({ doc }: { doc: Doc }) {
             <span>
               <b>{siteConfig.psychologists.khushi.name}</b>
               <small>{siteConfig.psychologists.khushi.title} · therapy</small>
+              <small>{siteConfig.psychologists.khushi.credentialLine}</small>
             </span>
           </div>
           <div className="who-p">
@@ -619,7 +615,9 @@ export function PageTemplate({ doc }: { doc: Doc }) {
       path: d.url,
       name: d.seoTitle,
       description: d.description,
-      reviewedBy: reviewedOn ? (reviewerKey(d.reviewer) ?? physicians[0]) : undefined,
+      reviewedBy: reviewedOn
+        ? (reviewerKey(d.reviewer) ?? physicians[0])
+        : undefined,
       lastReviewed: reviewedOn,
       about: { "@id": aboutId },
       citation: citationNodes(
@@ -656,9 +654,7 @@ export function PageTemplate({ doc }: { doc: Doc }) {
                 <Inline text={d.h1 ?? d.title} />
               </h1>
               {d.alsoKnownAs.length > 0 ? (
-                <p className="aka">
-                  Also called: {d.alsoKnownAs.join(", ")}
-                </p>
+                <p className="aka">Also called: {d.alsoKnownAs.join(", ")}</p>
               ) : null}
               <Lede>
                 <Inline text={s.answer} />
@@ -713,9 +709,7 @@ export function PageTemplate({ doc }: { doc: Doc }) {
           <div className="pg-main">
             {s.order.map((k) => (
               <Fragment key={k}>
-                {k === "urgent" && !whoSeeAfter && d.psychTeam
-                  ? whoSee
-                  : null}
+                {k === "urgent" && !whoSeeAfter && d.psychTeam ? whoSee : null}
                 {renderSection(k)}
                 {k === mlbAfter && d.mindLungs ? mindLungsBand : null}
                 {k === whoSeeAfter && d.psychTeam ? whoSee : null}

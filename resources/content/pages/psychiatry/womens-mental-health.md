@@ -70,7 +70,7 @@ PMDD is diagnosed by tracking symptoms against your cycle for at least two month
 
 ## Visit
 Your visit, step by step
-- **Your story and stage of life**: symptoms, cycle, pregnancy or menopause, and supports at home. | 30 to 60 min
+- **Your story and stage of life**: symptoms, cycle, pregnancy or menopause, and supports at home. | 30 to 40 min
 - **Health and medicines**: including contraception, fertility treatment and breastfeeding. | Same visit
 - **A safe plan**: therapy, skills and, if needed, medicine chosen for your stage of life. | Shared decision
 - **Coordinated care**: with your gynaecologist when needed, with your consent. | Follow-ups

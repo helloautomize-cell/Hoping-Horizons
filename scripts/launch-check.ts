@@ -36,7 +36,8 @@ const CONFIRM_MARK = /\[CONFIRM(?::[^\]]*)?\]/;
 //   (epidemiology phrasing and the NICE NG5 guideline title);
 //   "Leading for Innovation in Healthcare" is a literal award name in
 //   doc-data.tsx.
-const BANNED_ALLOW = /leading cause|best possible|Leading for Innovation in Healthcare/i;
+const BANNED_ALLOW =
+  /leading cause|best possible|Leading for Innovation in Healthcare/i;
 
 function* walk(dir: string, exts: string[]): Generator<string> {
   if (!fs.existsSync(dir)) return;
@@ -83,7 +84,8 @@ for (const file of walk(CONTENT_DIR, [".md"])) {
   fs.readFileSync(file, "utf8")
     .split(/\r?\n/)
     .forEach((line, i) => {
-      if (DASH.test(line)) findings.dashes.push(`${rel(file)}:${i + 1}  ${line.trim()}`);
+      if (DASH.test(line))
+        findings.dashes.push(`${rel(file)}:${i + 1}  ${line.trim()}`);
       if (!BANNED_ALLOW.test(line)) {
         const hit = BANNED.find((re) => re.test(line));
         if (hit) findings.banned.push(`${rel(file)}:${i + 1}  ${line.trim()}`);
@@ -94,7 +96,8 @@ for (const file of CODE_DIRS.flatMap((d) => [...walk(d, [".ts", ".tsx"])])) {
   stripComments(fs.readFileSync(file, "utf8"))
     .split(/\r?\n/)
     .forEach((line, i) => {
-      if (DASH.test(line)) findings.dashes.push(`${rel(file)}:${i + 1}  ${line.trim()}`);
+      if (DASH.test(line))
+        findings.dashes.push(`${rel(file)}:${i + 1}  ${line.trim()}`);
       if (!BANNED_ALLOW.test(line)) {
         const hit = BANNED.find((re) => re.test(line));
         if (hit) findings.banned.push(`${rel(file)}:${i + 1}  ${line.trim()}`);
@@ -210,7 +213,8 @@ for (const { file, hub: hubName, slug } of pageFiles) {
   const fm = parts[1] ?? "";
   const body = parts.slice(2).join("---");
   const bannedHits = [...s.matchAll(new RegExp(BANNED_CONTENT, "gi"))].filter(
-    (x) => !/^(leading cause|best possible)/i.test(s.slice(x.index, x.index + 13)),
+    (x) =>
+      !/^(leading cause|best possible)/i.test(s.slice(x.index, x.index + 13)),
   );
   if (bannedHits.length)
     E.push("banned:" + [...new Set(bannedHits.map((x) => x[0]))].join(","));
@@ -244,7 +248,9 @@ for (const { file, hub: hubName, slug } of pageFiles) {
   const order = fm.match(/^order: \[(.*)\]/m);
   if (order) {
     const o = order[1].split(",").map((x) => x.trim());
-    const want = names.filter((n) => n !== "Answer").map((n) => n.toLowerCase());
+    const want = names
+      .filter((n) => n !== "Answer")
+      .map((n) => n.toLowerCase());
     if (JSON.stringify(o) !== JSON.stringify(want))
       E.push(`order mismatch ${JSON.stringify(o)} vs ${JSON.stringify(want)}`);
   }
@@ -326,14 +332,20 @@ for (const { file, hub: hubName, slug } of pageFiles) {
       E.push("bad related " + t);
   }
   const wc = (n: string) =>
-    (S.get(n) ?? "").replace(/[#*|>[\]()]/g, " ").trim().split(/\s+/).filter(Boolean)
-      .length;
+    (S.get(n) ?? "")
+      .replace(/[#*|>[\]()]/g, " ")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
   const core = ["Answer", "Feel", "Kinds", "Understand", "Signature"].reduce(
     (n, k) => n + wc(k),
     0,
   );
-  const total = body.replace(/[#*|>]/g, " ").trim().split(/\s+/).filter(Boolean)
-    .length;
+  const total = body
+    .replace(/[#*|>]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
   const confirms = s.match(/\[CONFIRM/g)?.length ?? 0;
   contentRows.push({
     hub: hubName,
@@ -366,7 +378,9 @@ const LD_BAD = [
 for (const { hub: hubName, slug } of pageFiles) {
   const htmlPath = path.join(NEXT_APP, hubName, slug + ".html");
   if (!fs.existsSync(htmlPath)) {
-    jsonldErrors.push(`${hubName}/${slug}: no prerendered html (run npm run build)`);
+    jsonldErrors.push(
+      `${hubName}/${slug}: no prerendered html (run npm run build)`,
+    );
     continue;
   }
   const html = fs.readFileSync(htmlPath, "utf8");
@@ -381,6 +395,42 @@ for (const { hub: hubName, slug } of pageFiles) {
   if (found) jsonldPages++;
 }
 
+/* ------------------------------------------------------------------
+   Old clinic hours (before the Nov 2026 change) must not appear in any
+   built page: 16:00, 13:00, 19:00, "4 pm to 7 pm", "1 pm to 4 pm" and the
+   short forms. (Chart ticks such as "4 pm" on their own are fine.)
+------------------------------------------------------------------- */
+const oldHoursErrors: string[] = [];
+const OLD_HOURS = [
+  /16:00/,
+  /13:00/,
+  /19:00/,
+  /(?<![\d:])4 pm to 7 pm/,
+  /(?<![\d:])1 pm to [45] pm/,
+  /(?<![\d:])4 to 7 pm/,
+  /(?<![\d:])1 to [45] pm/,
+  /Tuesday to Thursday/,
+  /Monday and Friday/,
+] as const;
+const walkHtml = (dir: string): string[] =>
+  fs.existsSync(dir)
+    ? fs
+        .readdirSync(dir, { withFileTypes: true })
+        .flatMap((e) =>
+          e.isDirectory()
+            ? walkHtml(path.join(dir, e.name))
+            : e.name.endsWith(".html")
+              ? [path.join(dir, e.name)]
+              : [],
+        )
+    : [];
+for (const f of walkHtml(NEXT_APP)) {
+  const html = fs.readFileSync(f, "utf8");
+  for (const re of OLD_HOURS)
+    if (re.test(html))
+      oldHoursErrors.push(`${path.relative(NEXT_APP, f)}: old hours ${re}`);
+}
+
 const section = (title: string, items: string[]) => {
   console.log(`\n## ${title} — ${items.length}`);
   items.forEach((i) => console.log(`  ${i}`));
@@ -393,16 +443,29 @@ section("banned words", findings.banned);
 section('siteConfig "CONFIRM" values', findings.config);
 section("content/pages structure", contentErrors);
 section("JSON-LD cleanliness (prerendered)", jsonldErrors);
+section("old clinic hours in built HTML", oldHoursErrors);
 
 console.log("\nhub,slug,core,total,inlineLinks,faqs,confirms,kickers,accents");
 for (const r of contentRows)
   console.log(
-    [r.hub, r.slug, r.core, r.total, r.links, r.faqs, r.confirms, r.kickers, r.accents].join(","),
+    [
+      r.hub,
+      r.slug,
+      r.core,
+      r.total,
+      r.links,
+      r.faqs,
+      r.confirms,
+      r.kickers,
+      r.accents,
+    ].join(","),
   );
 console.log(
   "\nicons " +
     JSON.stringify(
-      Object.fromEntries([...iconUse.entries()].sort(([a], [b]) => a.localeCompare(b))),
+      Object.fromEntries(
+        [...iconUse.entries()].sort(([a], [b]) => a.localeCompare(b)),
+      ),
     ),
 );
 console.log(`json-ld pages scanned: ${jsonldPages}`);
@@ -413,6 +476,7 @@ const total =
   findings.banned.length +
   findings.config.length +
   contentErrors.length +
-  jsonldErrors.length;
+  jsonldErrors.length +
+  oldHoursErrors.length;
 console.log(`\n${total === 0 ? "PASS" : `FAIL - ${total} unresolved item(s)`}`);
 process.exit(total === 0 ? 0 : 1);

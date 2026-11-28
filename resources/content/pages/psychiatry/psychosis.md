@@ -96,7 +96,7 @@ image: b-desk
 
 ## Visit
 What happens at the clinic
-- **Listening to the person and the family**: what has changed, when, and how it affects daily life. The family can also come first, alone. | 30 to 60 min
+- **Listening to the person and the family**: what has changed, when, and how it affects daily life. The family can also come first, alone. | 30 to 40 min
 - **Ruling out physical causes**: blood tests and a check of medicines and substances. | Same visit
 - **A plan everyone understands**: medicine, support, safety and next steps, in plain words. | Shared decision
 - **Close follow-up**: frequent reviews at first, then longer gaps as things settle. | 15 to 20 min

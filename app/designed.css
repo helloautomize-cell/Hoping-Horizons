@@ -14086,3 +14086,231 @@ html.js .dp-home .rv.pre {
     opacity: 1;
   }
 }
+
+/* Doctor profile: qualifications and registration cards; by-appointment
+   card (Dr. Anish has no fixed hours). Solid colours only. */
+.dp-doc .qr {
+  padding-top: 56px;
+  padding-bottom: 8px;
+}
+.dp-doc .qr-g {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.dp-doc .qr-c {
+  background: var(--cream);
+  border-radius: 24px;
+  padding: 24px;
+}
+.dp-doc .qr-c small {
+  display: block;
+  font: 600 12px/16px var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.dp-doc .qr-c b {
+  display: block;
+  margin-top: 10px;
+  font: 600 20px/1.25 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.dp-doc .qr-c span {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--stone);
+}
+.dp-doc .qr-note {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--grey);
+}
+.dp-doc .appt {
+  background: #fff;
+  border-radius: 28px;
+  padding: 36px;
+}
+.dp-doc .appt h3 {
+  font: 600 24px/1.2 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+.dp-doc .appt p {
+  margin: 12px 0 24px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--stone);
+}
+@media (max-width: 900px) {
+  .dp-doc .qr-g {
+    grid-template-columns: 1fr;
+  }
+  .dp-doc .appt {
+    padding: 26px 22px;
+  }
+}
+
+/* Booking: Dr. Anish is on appointment basis only (free preferred day/time). */
+.dp-book #appt[hidden],
+.dp-book #fixedWhen[hidden] {
+  display: none;
+}
+.dp-book .appt-n {
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--cream);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Home loop: the two lobes are equal, psychiatry (left, sand) and
+   pulmonology (right, amber). Steps light a lobe: 01 lungs, 02 mind,
+   03 the crossing point, 04 both at full strength. Solid strokes only. */
+.dp-home .lp-lobe {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.22;
+  transition:
+    opacity 0.6s,
+    stroke-width 0.6s;
+}
+.dp-home .lp-lobe.l {
+  stroke: var(--sand-2);
+}
+.dp-home .lp-lobe.r {
+  stroke: var(--amber);
+}
+.dp-home .lp[data-ch="0"] .lp-lobe.r,
+.dp-home .lp[data-ch="1"] .lp-lobe.l,
+.dp-home .lp[data-ch="3"] .lp-lobe {
+  opacity: 1;
+  stroke-width: 4;
+}
+.dp-home .lp-cross {
+  fill: none;
+  stroke: var(--cream-on-dark);
+  stroke-width: 2.5;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.dp-home .lp[data-ch="2"] .lp-cross {
+  opacity: 1;
+}
+.dp-home .lp-lbl {
+  font: 600 15px var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: rgba(246, 238, 227, 0.55);
+  transition: fill 0.6s;
+}
+.dp-home .lp[data-ch="0"] .lp-lbl.r,
+.dp-home .lp[data-ch="1"] .lp-lbl.l,
+.dp-home .lp[data-ch="3"] .lp-lbl {
+  fill: var(--cream-on-dark);
+}
+
+/* Who looks after what: three columns from the doctor's diagram. */
+.wlw {
+  padding: 96px 0 104px;
+  background: var(--paper, #fff);
+}
+.wlw-h {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 44px;
+}
+.wlw-g {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--line);
+}
+.wlw-c {
+  padding: 28px 28px 8px;
+}
+.wlw-c + .wlw-c {
+  border-left: 1px solid var(--line);
+}
+.wlw .wlw-c.wlw-mid {
+  background: var(--sand);
+}
+.wlw-c small {
+  display: block;
+  font: 600 12px/16px var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.wlw-c h3 {
+  margin: 8px 0 16px;
+  font: 600 24px/1.2 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.wlw-c ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wlw-c li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.wlw-c li:last-child a {
+  border-bottom: 0;
+}
+.wlw-c li a:hover {
+  text-decoration: underline;
+}
+.wlw p.wlw-tag {
+  margin: 36px 0 0;
+  text-align: center;
+  font: 600 20px/1.4 var(--sans);
+  color: var(--ink);
+}
+.wlw p.wlw-fact {
+  margin: 10px auto 0;
+  max-width: 620px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--stone);
+}
+@media (max-width: 860px) {
+  .wlw {
+    padding: 64px 0 72px;
+  }
+  .wlw-g {
+    grid-template-columns: 1fr;
+  }
+  .wlw-c + .wlw-c {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .wlw-c {
+    padding: 24px 20px 4px;
+  }
+}
+
+/* Psychologist card: qualification and RCI registration under the name. */
+.dp-doctors .psy-cred {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--ink);
+}
