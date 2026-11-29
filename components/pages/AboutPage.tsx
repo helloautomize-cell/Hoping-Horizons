@@ -317,7 +317,7 @@ export function AboutPage() {
               </div>
               <div>
                 <b>
-                  <span className="cnt" data-to="60">
+                  <span className="cnt" data-to="40">
                     0
                   </span>
                   <span className="it"> min</span>
@@ -445,7 +445,6 @@ export function AboutPage() {
                   </p>
                 </li>
               </ol>
-
             </div>
           </div>
         </div>
@@ -518,7 +517,9 @@ export function AboutPage() {
                 </li>
                 <li>
                   <b>Cognitive behavioural therapy</b>
-                  <span>Training from the Beck Institute</span>
+                  <span>
+                    Professional coursework, Beck Institute, Philadelphia
+                  </span>
                 </li>
                 <li>
                   <b>Balint award, IASP, 2023</b>
@@ -579,8 +580,7 @@ export function AboutPage() {
                 <li>
                   <b>Bronchoscopy and pleuroscopy</b>
                   <span>
-                    Trained in procedures that look inside the airways and
-                    chest
+                    Trained in procedures that look inside the airways and chest
                   </span>
                 </li>
                 <li>
@@ -620,6 +620,9 @@ export function AboutPage() {
                 <span>
                   <b>Khushi Dua</b>
                   <small>Clinical Psychologist</small>
+                  <small>
+                    {siteConfig.psychologists.khushi.credentialLine}
+                  </small>
                 </span>
               </Link>
               <Link className="fd-psy-i" href="/doctors/#psychologists">
@@ -662,7 +665,7 @@ export function AboutPage() {
                 <span className="n">01</span>
                 <h3>We listen first</h3>
                 <p>
-                  A first psychiatry visit runs 30 to 60 minutes and a first
+                  A first psychiatry visit runs 30 to 40 minutes and a first
                   lung visit 15 to 30, so your whole story is heard before any
                   plan.
                 </p>
@@ -777,9 +780,7 @@ export function AboutPage() {
                   }}
                 />
               </div>
-              <figcaption>
-                Dr. Pallavi&apos;s consultation room
-              </figcaption>
+              <figcaption>Dr. Pallavi&apos;s consultation room</figcaption>
             </figure>
             <figure className="spb-t tall rv d1">
               <div className="spb-ph">
@@ -795,9 +796,7 @@ export function AboutPage() {
                   }}
                 />
               </div>
-              <figcaption>
-                This is a safe space to be who you are
-              </figcaption>
+              <figcaption>This is a safe space to be who you are</figcaption>
             </figure>
             <figure className="spb-t rv d2">
               <div className="spb-ph">
@@ -855,21 +854,21 @@ export function AboutPage() {
                 height={IMAGES.communityTrainingSession.height}
                 sizes="(max-width: 900px) 100vw, 56vw"
                 style={{
-                  objectPosition: IMAGES.communityTrainingSession.objectPosition,
+                  objectPosition:
+                    IMAGES.communityTrainingSession.objectPosition,
                 }}
               />
             </figure>
             <div className="bc-p">
               <span className="eyebrow">Beyond the clinic</span>
               <h2 className="h2" id="bc-h" style={{ marginTop: "16px" }}>
-                Mental health,{" "}
-                <span className="it">beyond the clinic.</span>
+                Mental health, <span className="it">beyond the clinic.</span>
               </h2>
               <p>
-                Dr. Pallavi has trained community health workers and worked
-                with NGOs including Tamana and the Aga Khan Foundation,
-                bringing mental healthcare to people who might not otherwise
-                reach a clinic.
+                Dr. Pallavi has trained community health workers and worked with
+                NGOs including Tamana and the Aga Khan Foundation, bringing
+                mental healthcare to people who might not otherwise reach a
+                clinic.
               </p>
             </div>
           </div>

@@ -19,8 +19,7 @@ export function generateMetadata(): Metadata {
       "Hoping Horizons Clinic: psychiatry and lung care under one roof in East of Kailash, New Delhi. Dr. Pallavi Rajhans and Dr. Anish Kumar.",
     alternates: { canonical: "/" },
     openGraph: {
-      title:
-        "Psychiatrist and Pulmonologist in East of Kailash, New Delhi",
+      title: "Psychiatrist and Pulmonologist in East of Kailash, New Delhi",
       description:
         "Hoping Horizons Clinic: psychiatry and lung care under one roof in East of Kailash, New Delhi. Dr. Pallavi Rajhans and Dr. Anish Kumar.",
       url: "/",
@@ -31,7 +30,7 @@ export function generateMetadata(): Metadata {
 const HOME_FAQS = [
   {
     q: "What happens at my first psychiatry visit?",
-    a: "Dr. Pallavi asks about your concerns, your health history and your daily life. The first visit usually takes 30 to 60 minutes. You leave with a clear plan, which may include therapy, medicine or both.",
+    a: "Dr. Pallavi asks about your concerns, your health history and your daily life. The first visit usually takes 30 to 40 minutes. You leave with a clear plan, which may include therapy, medicine or both.",
   },
   {
     q: "Will I be given medicine at the first visit?",

@@ -17,7 +17,7 @@ Last updated: November 2026
 - Requests sent outside clinic hours are answered on the next clinic day.
 
 ## Clinic hours
-Monday and Friday 4 pm to 7 pm; Tuesday, Wednesday and Thursday 1 pm to 4 pm; Saturday 1 pm to 5 pm. Closed on Sundays. Both doctors see patients on all clinic days. Public holidays may change clinic hours, so please check when you book.
+Monday to Friday, 10:30 am to 12:30 pm and 2 pm to 6 pm. Saturday, 11 am to 5 pm. Closed on Sunday. Dr. Pallavi Rajhans sees patients during clinic hours. Dr. Anish Kumar sees patients on appointment basis only. Public holidays may change clinic hours, so please check when you book.
 
 ## Arriving
 Please arrive 10 minutes early for a first visit. If you are late, we will try to see you, but the visit may be shorter or need to be rescheduled.

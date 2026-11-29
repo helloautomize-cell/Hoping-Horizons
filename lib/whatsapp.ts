@@ -35,8 +35,14 @@ export function bookingWhatsappUrl(v: NormalizedBooking): string {
   const fields = [
     ["Doctor", v.doctor],
     ["Visit type", v.mode],
-    ["Preferred day", v.dayLabel],
-    ["Preferred time", v.time],
+    [
+      v.toConfirm ? "Preferred day (to be confirmed)" : "Preferred day",
+      v.dayLabel,
+    ],
+    [
+      v.toConfirm ? "Preferred time (to be confirmed)" : "Preferred time",
+      v.time,
+    ],
     ["Name", freeText(v.name)],
     ["Mobile", v.phoneDisplay],
     ["Visit for", v.forLabel],

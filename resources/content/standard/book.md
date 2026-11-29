@@ -11,4 +11,4 @@ Fill in the form and it opens WhatsApp with your request already written. Press 
 
 ## Other ways to book
 - Call or WhatsApp 93106 31121
-- Clinic hours: Monday and Friday 4 pm to 7 pm; Tuesday to Thursday 1 pm to 4 pm; Saturday 1 pm to 5 pm; closed on Sundays. Calls and WhatsApp messages are answered during clinic hours.
+- Clinic hours: Monday to Friday, 10:30 am to 12:30 pm and 2 pm to 6 pm. Saturday, 11 am to 5 pm. Closed on Sunday. Dr. Anish Kumar sees patients on appointment basis only, so give a preferred day and time and the clinic will confirm. Calls and WhatsApp messages are answered during clinic hours.

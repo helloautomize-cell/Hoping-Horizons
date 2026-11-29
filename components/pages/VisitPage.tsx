@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { hoursSentence } from "@/lib/hours";
+import { ctaHours } from "@/lib/hours";
 import { IMAGES } from "@/lib/images";
 import { siteConfig } from "@/lib/site-config";
 
@@ -167,14 +167,15 @@ export function VisitPage() {
                 </span>
               </h1>
               <p className="lede rv d1">
-                A first visit takes 30 to 60 minutes with one doctor, in a quiet
-                room. Here is exactly what happens, from the moment you book to
-                your first follow-up.
+                A first psychiatry visit takes 30 to 40 minutes and a first lung
+                visit 15 to 30, with one doctor, in a quiet room. Here is
+                exactly what happens, from the moment you book to your first
+                follow-up.
               </p>
               <div className="vh-badges rv d2">
                 <div>
                   <small>First visit</small>
-                  <b>30 to 60 min</b>
+                  <b>{siteConfig.visitLengths.psychiatryFirst}</b>
                 </div>
                 <div>
                   <small>Follow-ups</small>
@@ -267,9 +268,7 @@ export function VisitPage() {
                 Tell us briefly what is going on so we book the right doctor.
                 You get a confirmation with the date, time and address.
               </p>
-              <span className="tm">
-                Reminder before your visit
-              </span>
+              <span className="tm">Reminder before your visit</span>
             </li>
             <li data-m="5" data-l="Arriving">
               <small>
@@ -328,9 +327,7 @@ export function VisitPage() {
                 test advice in writing. Follow-ups take 15 to 20 minutes, and
                 therapy sessions 45 to 50.
               </p>
-              <span className="tm">
-                Online follow-ups
-              </span>
+              <span className="tm">Online follow-ups</span>
             </li>
           </ol>
         </div>
@@ -646,9 +643,7 @@ export function VisitPage() {
               Ready when <span className="it">you are.</span>
             </h2>
             <div>
-              <p>
-                Call, WhatsApp or book online. Clinic hours: {hoursSentence()}.
-              </p>
+              <p>Call, WhatsApp or book online. {ctaHours()}</p>
               <div className="acts">
                 <Link className="btn b-amber" href={BOOK}>
                   Book a visit <span className="ar">{ARR}</span>

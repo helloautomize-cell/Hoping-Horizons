@@ -25,7 +25,7 @@ No. We are an outpatient clinic and do not provide admission or round-the-clock 
 No. The clinic is not equipped for emergencies. In a medical emergency, call 112 or 108, or go to the nearest emergency department. For a mental health crisis, call Tele-MANAS on 14416 (free, 24x7). Do not wait for a reply from us.
 
 ### Where are you, and when are you open?
-Doctors Plaza, F39, East of Kailash, New Delhi 110065. Monday and Friday 4 pm to 7 pm; Tuesday, Wednesday and Thursday 1 pm to 4 pm; Saturday 1 pm to 5 pm. Closed on Sundays. Public holidays may change clinic hours, so please check before you visit.
+Doctors Plaza, F39, East of Kailash, New Delhi 110065. Monday to Friday, 10:30 am to 12:30 pm and 2 pm to 6 pm. Saturday, 11 am to 5 pm. Closed on Sunday. Dr. Anish Kumar sees patients on appointment basis only. Public holidays may change clinic hours, so please check before you visit.
 
 ## Booking and visits
 
@@ -36,7 +36,7 @@ Use the booking form on our website, which opens WhatsApp with your request writ
 Yes, walk-ins are welcome. Booking ahead just means the doctor is free when you arrive, so you are not kept waiting.
 
 ### How long is a consultation?
-A first psychiatry consultation usually takes 30 to 60 minutes, and follow-ups 15 to 20 minutes. Therapy sessions last 45 to 50 minutes. A lung consultation usually takes 15 to 30 minutes, depending on the problem and tests.
+A first psychiatry consultation usually takes 30 to 40 minutes, and follow-ups 15 to 20 minutes. Therapy sessions last 45 to 50 minutes. A lung consultation usually takes 15 to 30 minutes, depending on the problem and tests.
 
 ### How many visits will I need?
 It depends on your situation and plan. Some people need only a few visits; others need longer care. The doctor will tell you what to expect and review it as you go.
@@ -82,7 +82,7 @@ Yes. Many people find that medicine and therapy work well together. With your co
 Yes. Feeling comfortable matters. Tell us, and we will change the approach or help you find another professional who suits you better.
 
 ### Do you offer therapy sessions?
-Yes. Dr. Pallavi is trained in cognitive behavioural therapy (CBT). Sessions usually last 45 to 50 minutes.
+Yes. Dr. Pallavi has pursued additional professional coursework in Cognitive Behavioural Therapy (CBT) through the Beck Institute, Philadelphia. Our clinical psychologists offer therapy too. Sessions usually last 45 to 50 minutes.
 
 ### What if I am not ready to see someone yet?
 That is okay. You can start with smaller steps: reading about what you feel, regular sleep and activity, or talking to someone you trust. Our Health library may help. If things get harder, or you have thoughts of harming yourself, please seek help straight away.

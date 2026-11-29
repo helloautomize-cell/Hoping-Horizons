@@ -11,7 +11,7 @@ eyebrow: "Psychiatry · Condition"
 alsoKnownAs: ["Anxiety disorder", "Generalised anxiety disorder", "GAD", "Panic disorder", "Panic attacks", "Chinta (चिंता)", "Ghabrahat (घबराहट)"]
 quickFacts:
   - { label: Who, value: All ages }
-  - { label: First visit, value: 30 to 60 min }
+  - { label: First visit, value: 30 to 40 min }
   - { label: Languages, value: English and Hindi }
   - { label: Also, value: "Online follow-ups" }
 heroImage: b-breathe
@@ -72,7 +72,7 @@ Two questions doctors use worldwide as a first screen (the GAD-2). Your answers 
 
 ## Visit
 Your first visit, step by step
-- **You talk, we listen**: what you feel, when it started, what makes it better or worse, and how it affects your days. | 30 to 60 min
+- **You talk, we listen**: what you feel, when it started, what makes it better or worse, and how it affects your days. | 30 to 40 min
 - **A careful assessment**: sleep, mood, health, medicines and family history. Physical causes, such as thyroid, are checked when needed. | Same visit
 - **A plan you understand**: therapy, medicine, both, or simple skills first. Not every first visit ends with a prescription. | In plain words
 - **Follow-ups**: shorter visits to see what is working and adjust, in person or online. | 15 to 20 min
@@ -80,7 +80,7 @@ Your first visit, step by step
 ## Help
 What can help
 ### Talking therapy
-CBT helps you notice anxious thought patterns and test them, step by step. Dr. Pallavi trained in CBT at the Beck Institute, Philadelphia, and our clinical psychologists offer [therapy](/psychiatry/therapy-and-counselling/) too.
+CBT helps you notice anxious thought patterns and test them, step by step. Dr. Pallavi has pursued additional professional coursework in Cognitive Behavioural Therapy (CBT) through the Beck Institute, Philadelphia, and our clinical psychologists offer [therapy](/psychiatry/therapy-and-counselling/) too.
 - Sessions usually last 45 to 50 minutes
 - Practical tasks to try between sessions
 - Works well alone or with medicine
@@ -119,7 +119,7 @@ A panic attack is a sudden rush of intense fear with a pounding heart, breathles
 ### Will I be given medicine at my first visit?
 Not always. Many people start with therapy or simple skills. If medicine could help, Dr. Pallavi explains the options, how long it may be needed and possible side effects, and the decision is made together with you.
 ### How long does anxiety treatment take?
-It depends on what is going on. A course of CBT is often 12 to 16 sessions. If medicine is used, it takes 2 to 6 weeks to work and is usually continued for 6 to 12 months after you feel well. First visits take 30 to 60 minutes; follow-ups are usually 15 to 20 minutes.
+It depends on what is going on. A course of CBT is often 12 to 16 sessions. If medicine is used, it takes 2 to 6 weeks to work and is usually continued for 6 to 12 months after you feel well. First visits take 30 to 40 minutes; follow-ups are usually 15 to 20 minutes.
 ### Can I see the doctor online?
 Yes, online follow-ups are available where suitable, though we prefer to meet in person for a first visit when possible. Follow-ups often work well this way.
 ### My chest feels tight. Is it anxiety or my lungs?

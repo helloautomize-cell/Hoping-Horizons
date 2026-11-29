@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-import { hoursSentence } from "@/lib/hours";
+import { ctaHours } from "@/lib/hours";
 import { siteConfig } from "@/lib/site-config";
 
 // Psychiatry hub page.
@@ -120,7 +120,7 @@ const SVCS: [string, string, string, string[], string][] = [
     "/psychiatry/psychiatric-assessment/",
     "assessment",
     "A full, unhurried conversation about what you are going through, your health and your life. You leave with a clear explanation and a plan.",
-    ["30 to 60 min", "Adults and teens"],
+    ["30 to 40 min", "Adults and teens"],
     "/images/doctors/p-conv.jpg",
   ],
   [
@@ -501,7 +501,7 @@ export function PsychPage() {
               <div className="ph-cred rv d3">
                 <span>MD Psychiatry, AIIMS New Delhi</span>
                 <span>Former Senior Resident, AIIMS New Delhi</span>
-                <span>CBT, Beck Institute</span>
+                <span>CBT coursework, Beck Institute</span>
                 <span>Perinatal Mental Health, NIMHANS</span>
               </div>
             </div>
@@ -593,7 +593,9 @@ export function PsychPage() {
                 {CHIPS.map(([f, label]) => (
                   <button
                     key={f}
-                    className={`fc${f === "14" ? "lung" : ""}`}
+                    className={["fc", f === "14" ? "lung" : ""]
+                      .join(" ")
+                      .trim()}
                     type="button"
                     aria-pressed="false"
                     data-f={f}
@@ -861,9 +863,7 @@ export function PsychPage() {
               </span>
               <span className="more">{ARR}</span>
               <div>
-                <h3>
-                  Autism assessment
-                </h3>
+                <h3>Autism assessment</h3>
                 <p>Understanding how someone thinks, plays and connects.</p>
               </div>
             </Link>
@@ -1029,7 +1029,7 @@ export function PsychPage() {
                 <b>
                   <span>01</span>First visit
                 </b>
-                <p>You talk, we listen. 30 to 60 minutes, at your pace.</p>
+                <p>You talk, we listen. 30 to 40 minutes, at your pace.</p>
               </li>
               <li>
                 <b>
@@ -1117,16 +1117,15 @@ export function PsychPage() {
                 Delhi
               </li>
               <li>
-                <b>Visiting Specialist</b>, Psychiatry, IIT Delhi Hospital,
-                2022 to 2024
+                <b>Visiting Specialist</b>, Psychiatry, IIT Delhi Hospital, 2022
+                to 2024
               </li>
               <li>
-                <b>Senior Visiting Consultant</b>, SAMA Hospital, Siri Fort
-                Road
+                <b>Senior Visiting Consultant</b>, SAMA Hospital, Siri Fort Road
               </li>
               <li>
-                <b>Cognitive Behaviour Therapy</b>, Beck Institute,
-                Philadelphia, 2024
+                Professional coursework in <b>Cognitive Behaviour Therapy</b>,
+                Beck Institute, Philadelphia, 2024
               </li>
               <li>
                 Has worked with <b>Tamana NGO</b> and the{" "}
@@ -1145,36 +1144,37 @@ export function PsychPage() {
         </div>
         <div className="w">
           <div className="tstrip rv">
-              <span className="tstrip-h">Your care team</span>
-              <Link className="tstrip-p" href={PROFILE}>
-                <img loading="lazy" src={PALLAVI} alt="" />
-                <span>
-                  <b>Dr. Pallavi</b>
-                  <small>Psychiatrist</small>
-                </span>
-              </Link>
-              <Link className="tstrip-p" href="/doctors/#psychologists">
-                <img
-                  loading="lazy"
-                  src="/images/team/khushi-dua-square.jpg"
-                  alt=""
-                />
-                <span>
-                  <b>Khushi Dua</b>
-                  <small>Clinical Psychologist</small>
-                </span>
-              </Link>
-              <Link className="tstrip-p" href="/doctors/#psychologists">
-                <img
-                  loading="lazy"
-                  src="/images/team/avleen-kaur-square.jpg"
-                  alt=""
-                />
-                <span>
-                  <b>Avleen Kaur</b>
-                  <small>Clinical Psychologist Associate</small>
-                </span>
-              </Link>
+            <span className="tstrip-h">Your care team</span>
+            <Link className="tstrip-p" href={PROFILE}>
+              <img loading="lazy" src={PALLAVI} alt="" />
+              <span>
+                <b>Dr. Pallavi</b>
+                <small>Psychiatrist</small>
+              </span>
+            </Link>
+            <Link className="tstrip-p" href="/doctors/#psychologists">
+              <img
+                loading="lazy"
+                src="/images/team/khushi-dua-square.jpg"
+                alt=""
+              />
+              <span>
+                <b>Khushi Dua</b>
+                <small>Clinical Psychologist</small>
+                <small>{siteConfig.psychologists.khushi.credentialLine}</small>
+              </span>
+            </Link>
+            <Link className="tstrip-p" href="/doctors/#psychologists">
+              <img
+                loading="lazy"
+                src="/images/team/avleen-kaur-square.jpg"
+                alt=""
+              />
+              <span>
+                <b>Avleen Kaur</b>
+                <small>Clinical Psychologist Associate</small>
+              </span>
+            </Link>
             <Link className="tstrip-go" href="/doctors/#psychologists">
               Meet the team {ARR}
             </Link>
@@ -1344,9 +1344,10 @@ export function PsychPage() {
               <p>
                 A psychiatrist is a medical doctor who can diagnose, prescribe
                 medicines and offer therapy. A psychologist offers therapy and
-                testing but does not prescribe. I am a psychiatrist
-                trained in CBT, so both kinds of help are available in one
-                place.
+                testing but does not prescribe. I am a psychiatrist, and I have
+                pursued additional professional coursework in CBT through the
+                Beck Institute, Philadelphia, so both kinds of help are
+                available in one place.
               </p>
             </details>
             <details>
@@ -1361,8 +1362,8 @@ export function PsychPage() {
               </summary>
               <p>
                 Not necessarily. Many people do well with therapy and simple
-                skills alone. If medicine could help, I will explain
-                why, what to expect and for how long, and you decide together.
+                skills alone. If medicine could help, I will explain why, what
+                to expect and for how long, and you decide together.
               </p>
             </details>
             <details>
@@ -1405,9 +1406,7 @@ export function PsychPage() {
               ready to listen.
             </h2>
             <div>
-              <p>
-                Call, WhatsApp or book online. Clinic hours: {hoursSentence()}.
-              </p>
+              <p>Call, WhatsApp or book online. {ctaHours()}</p>
               <div className="acts">
                 <Link className="btn b-amber" href={BOOK}>
                   Book with Dr. Pallavi <span className="ar">{ARR}</span>

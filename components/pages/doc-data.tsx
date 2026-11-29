@@ -224,16 +224,16 @@ export const PALLAVI: DocData = {
   last: "Rajhans",
   short: "Dr. Pallavi",
   eyebrow: "Psychiatrist · Founder",
-  roleDeg: "MBBS, MD Psychiatry (AIIMS)",
+  roleDeg: "MBBS, MD (Psychiatry), AIIMS New Delhi · DMC Reg. No. 61236",
   roleTitle: "Founder and Consultant Psychiatrist, Hoping Horizons",
   bio: (
     <>
-      Dr. Pallavi Rajhans is a consultant psychiatrist and the founder of
-      Hoping Horizons Clinic in East of Kailash, New Delhi, with more than a
-      decade of experience in clinical and academic psychiatry. She completed
-      her MD in Psychiatry at the All India Institute of Medical Sciences
-      (AIIMS), New Delhi, where she went on to serve as a Senior Resident in
-      the Department of Psychiatry.
+      Dr. Pallavi Rajhans is a consultant psychiatrist and the founder of Hoping
+      Horizons Clinic in East of Kailash, New Delhi, with more than a decade of
+      experience in clinical and academic psychiatry. She completed her MD in
+      Psychiatry at the All India Institute of Medical Sciences (AIIMS), New
+      Delhi, where she went on to serve as a Senior Resident in the Department
+      of Psychiatry.
     </>
   ),
   pronoun: "her",
@@ -246,6 +246,28 @@ export const PALLAVI: DocData = {
   otherHref: "/doctors/dr-anish-kumar/",
   regTitle: "Delhi Medical Council",
   regNumber: "61236",
+  schedule: "clinic",
+  credentials: (
+    <>
+      <div className="qr-c rv d0">
+        <small>Degree · 2012</small>
+        <b>MBBS</b>
+        <span>Patna Medical College, Patna University</span>
+      </div>
+      <div className="qr-c rv d1">
+        <small>Degree · 2018</small>
+        <b>MD (Psychiatry)</b>
+        <span>All India Institute of Medical Sciences (AIIMS), New Delhi</span>
+      </div>
+      <div className="qr-c rv d2">
+        <small>Registration · since 2013</small>
+        <b>DMC Reg. No. 61236</b>
+        <span>
+          Delhi Medical Council. Registration can be verified with the council.
+        </span>
+      </div>
+    </>
+  ),
   email: {
     href: "mailto:pallavirajhans525@gmail.com",
     label: "Email Dr. Pallavi",
@@ -301,8 +323,8 @@ export const PALLAVI: DocData = {
           <small>2014</small>
           <b>Junior Resident, Psychiatry</b>
           <p>
-            Department of Psychiatry and the National Drug Dependence
-            Treatment Centre (NDDTC), AIIMS, New Delhi
+            Department of Psychiatry and the National Drug Dependence Treatment
+            Centre (NDDTC), AIIMS, New Delhi
           </p>
           <p>Her first post in psychiatry, including addiction care.</p>
         </div>
@@ -313,8 +335,8 @@ export const PALLAVI: DocData = {
           <b>MD Psychiatry</b>
           <p>All India Institute of Medical Sciences (AIIMS), New Delhi</p>
           <p>
-            Topped her batch. Thesis on mental health in children and
-            teenagers with asthma.
+            Topped her batch. Thesis on mental health in children and teenagers
+            with asthma.
           </p>
         </div>
       </li>
@@ -324,8 +346,8 @@ export const PALLAVI: DocData = {
           <b>Research Officer</b>
           <p>Department of Psychiatry, AIIMS, New Delhi</p>
           <p>
-            NIHR (UK) Global Health Research Group on Psychosis Outcomes:
-            care for first episode psychosis.
+            NIHR (UK) Global Health Research Group on Psychosis Outcomes: care
+            for first episode psychosis.
           </p>
         </div>
       </li>
@@ -335,8 +357,8 @@ export const PALLAVI: DocData = {
           <b>Senior Resident</b>
           <p>Department of Psychiatry, AIIMS, New Delhi</p>
           <p>
-            Outpatient, inpatient, emergency and liaison psychiatry, the
-            Child and Adolescent Guidance Clinic and the Bipolar Clinic.
+            Outpatient, inpatient, emergency and liaison psychiatry, the Child
+            and Adolescent Guidance Clinic and the Bipolar Clinic.
             Teleconsultations during COVID.
           </p>
         </div>
@@ -423,8 +445,8 @@ export const PALLAVI: DocData = {
         <span className="go">{ARR}</span>
         <h3>ADHD</h3>
         <p>
-          Assessment and treatment of ADHD. She helped prepare a national
-          RBSK training module on ADHD management at AIIMS.
+          Assessment and treatment of ADHD. She helped prepare a national RBSK
+          training module on ADHD management at AIIMS.
         </p>
       </Link>
       <Link className="rv d2 big" href="/psychiatry/womens-mental-health/">
@@ -433,9 +455,9 @@ export const PALLAVI: DocData = {
         <h3>Women’s mental health</h3>
         <p>
           Premenstrual dysphoric disorder (PMDD), mental health around
-          menopause, and perinatal care: postpartum depression, anxiety and
-          OCD in pregnancy and after birth, and postpartum psychosis. Trained
-          in perinatal mental health at NIMHANS.
+          menopause, and perinatal care: postpartum depression, anxiety and OCD
+          in pregnancy and after birth, and postpartum psychosis. Trained in
+          perinatal mental health at NIMHANS.
         </p>
       </Link>
       <Link className="rv d3" href="/psychiatry/therapy-and-counselling/">
@@ -443,8 +465,8 @@ export const PALLAVI: DocData = {
         <span className="go">{ARR}</span>
         <h3>Therapy with medicine</h3>
         <p>
-          She integrates medicine management with psychotherapy, including
-          CBT and interpersonal therapy.
+          She integrates medicine management with psychotherapy, including CBT
+          and interpersonal therapy.
         </p>
       </Link>
     </>
@@ -457,7 +479,7 @@ export const PALLAVI: DocData = {
     ["Medicine review", "/psychiatry/medication-review/"],
   ],
   vislede:
-    "First visits take 30 to 60 minutes. Nothing is rushed, and you do not need to know what to call it.",
+    "First visits take 30 to 40 minutes. Nothing is rushed, and you do not need to know what to call it.",
   visit: (
     <>
       <div>
@@ -466,7 +488,7 @@ export const PALLAVI: DocData = {
           What you feel, when it started and how it affects your days. Bring
           someone along if you like.
         </p>
-        <em>30 to 60 minutes</em>
+        <em>30 to 40 minutes</em>
       </div>
       <div>
         <b>A clear explanation</b>
@@ -578,8 +600,9 @@ export const PALLAVI: DocData = {
         </summary>
         <p>
           A psychiatrist: a medical doctor who can diagnose, prescribe and offer
-          therapy. She is also trained in CBT, so talking therapy and medicine
-          are available with one doctor.
+          therapy. She has also pursued additional professional coursework in
+          CBT through the Beck Institute, Philadelphia, so talking therapy and
+          medicine are available with one doctor.
         </p>
       </details>
       <details>
@@ -587,10 +610,10 @@ export const PALLAVI: DocData = {
           Does she see children and teenagers?<i></i>
         </summary>
         <p>
-          Yes. She worked for a year in the Child and Adolescent Guidance
-          Clinic at AIIMS and holds a certificate in child and adolescent
-          psychiatry (IACAM). She sees people of all ages, from children to
-          older adults, and parents are involved in a child&apos;s care.
+          Yes. She worked for a year in the Child and Adolescent Guidance Clinic
+          at AIIMS and holds a certificate in child and adolescent psychiatry
+          (IACAM). She sees people of all ages, from children to older adults,
+          and parents are involved in a child&apos;s care.
         </p>
       </details>
       <details>
@@ -599,9 +622,9 @@ export const PALLAVI: DocData = {
         </summary>
         <p>
           Yes. Women&apos;s and perinatal mental health is one of her main
-          areas, and she trained in perinatal mental health at NIMHANS. She
-          can advise on medicines during pregnancy and breastfeeding, and
-          works with your obstetrician with your consent.
+          areas, and she trained in perinatal mental health at NIMHANS. She can
+          advise on medicines during pregnancy and breastfeeding, and works with
+          your obstetrician with your consent.
         </p>
       </details>
       <details>
@@ -678,34 +701,34 @@ export const PALLAVI: DocData = {
                 circumstances and preferences.
               </p>
               <p className="rv d2">
-                Her approach combines evidence-based psychiatric treatment
-                with psychological therapy, because mental health concerns are
+                Her approach combines evidence-based psychiatric treatment with
+                psychological therapy, because mental health concerns are
                 usually shaped by biological, psychological and social factors
                 together. Medicine, therapy, or both: the choice is made with
                 you, and explained in plain words.
               </p>
               <p className="rv d3">
-                For her, mental healthcare is not only about managing
-                symptoms. It is about helping people function better, feel
-                steadier and move towards a fuller life.
+                For her, mental healthcare is not only about managing symptoms.
+                It is about helping people function better, feel steadier and
+                move towards a fuller life.
               </p>
             </div>
           </div>
           <figure className="hw-ph rv d1">
             <div className="im">
               <Image
-                src={IMAGES.drPallaviDeskPortrait.src}
-                alt={IMAGES.drPallaviDeskPortrait.alt}
-                width={IMAGES.drPallaviDeskPortrait.width}
-                height={IMAGES.drPallaviDeskPortrait.height}
+                src={IMAGES.drPallaviInSession.src}
+                alt={IMAGES.drPallaviInSession.alt}
+                width={IMAGES.drPallaviInSession.width}
+                height={IMAGES.drPallaviInSession.height}
                 sizes="(max-width: 1100px) 90vw, 40vw"
                 style={{
-                  objectPosition: IMAGES.drPallaviDeskPortrait.objectPosition,
+                  objectPosition: IMAGES.drPallaviInSession.objectPosition,
                 }}
               />
             </div>
             <figcaption>
-              Dr. Pallavi in her consultation room at Hoping Horizons.
+              Dr. Pallavi listening during a consultation.
             </figcaption>
           </figure>
         </div>
@@ -719,8 +742,10 @@ export const PALLAVI: DocData = {
             <Icon name="I-MED" size={46} className="hwic" />
             <b>Medicine and therapy, together.</b>
             <p>
-              She is trained in CBT and integrates it with medicines when they
-              are needed.
+              She has pursued additional professional coursework in Cognitive
+              Behavioural Therapy (CBT) through the Beck Institute,
+              Philadelphia, and brings it together with medicine when medicine
+              is needed.
             </p>
           </div>
           <div className="hw-pt rv d2">
@@ -782,8 +807,8 @@ export const PALLAVI: DocData = {
                 centre) and a community drug treatment clinic during COVID
               </li>
               <li>
-                <b>Child and Adolescent Guidance Clinic, AIIMS:</b> one year
-                of outpatient and inpatient care
+                <b>Child and Adolescent Guidance Clinic, AIIMS:</b> one year of
+                outpatient and inpatient care
               </li>
               <li>
                 <b>Bipolar Clinic, AIIMS:</b> contributing Senior Resident
@@ -795,22 +820,21 @@ export const PALLAVI: DocData = {
             <span className="eyebrow">Research</span>
             <ul>
               <li>
-                <b>MD thesis:</b> bronchial asthma in children and
-                adolescents: psychiatric morbidity, behavioural problems and
-                cognitive functioning. Published in the Indian Journal of
-                Pediatrics, 2021, with R Sagar, BN Patra, R Bhargava and SK
-                Kabra.
+                <b>MD thesis:</b> bronchial asthma in children and adolescents:
+                psychiatric morbidity, behavioural problems and cognitive
+                functioning. Published in the Indian Journal of Pediatrics,
+                2021, with R Sagar, BN Patra, R Bhargava and SK Kabra.
               </li>
               <li>
                 <b>Key project:</b> NIHR (UK) Global Health Research Group on
-                Psychosis Outcomes: protocol based assessment and management
-                of first episode psychosis, AIIMS centre (Research Officer,
-                2018 to 2019).
+                Psychosis Outcomes: protocol based assessment and management of
+                first episode psychosis, AIIMS centre (Research Officer, 2018 to
+                2019).
               </li>
               <li>
                 <b>National module:</b> helped prepare and present the RBSK
-                (Rashtriya Bal Swasthya Karyakram) module on ADHD management
-                for peripheral, secondary and tertiary centres, at the expert
+                (Rashtriya Bal Swasthya Karyakram) module on ADHD management for
+                peripheral, secondary and tertiary centres, at the expert
                 committee meeting, under Dr Rajesh Sagar.
               </li>
               <li>
@@ -845,7 +869,8 @@ export const PALLAVI: DocData = {
             <div className="ft-c">
               <b>Cognitive Behaviour Therapy</b>
               <span>
-                CBT for Anxiety and Depression, Beck Institute, Philadelphia
+                Professional coursework: CBT for Anxiety and Depression, Beck
+                Institute, Philadelphia
               </span>
               <small>2024</small>
             </div>
@@ -886,13 +911,11 @@ export const PALLAVI: DocData = {
           </div>
           <p className="lede rv d1">
             The award paper and her research papers first; the full list from
-            her CV sits behind the button. For referring doctors, and for
-            anyone who likes to read the source.
+            her CV sits behind the button. For referring doctors, and for anyone
+            who likes to read the source.
           </p>
         </div>
-        <p className="pub-n rv">
-          {PUB_COUNT} publications and presentations
-        </p>
+        <p className="pub-n rv">{PUB_COUNT} publications and presentations</p>
         <div className="pub">
           <h3>{PUB_GROUPS[0].h}</h3>
           <ol>{PUB_GROUPS[0].items.map(pubItem)}</ol>
@@ -959,11 +982,11 @@ export const PALLAVI: DocData = {
   ),
   closing: (
     <p className="cta-pre">
-      Through Hoping Horizons Clinic, Dr. Pallavi aims to make mental
-      healthcare accessible, respectful and collaborative: a place where
-      people feel comfortable talking about their concerns, understand their
-      own mental health more clearly, and take an active part in decisions
-      about their treatment.
+      Through Hoping Horizons Clinic, Dr. Pallavi aims to make mental healthcare
+      accessible, respectful and collaborative: a place where people feel
+      comfortable talking about their concerns, understand their own mental
+      health more clearly, and take an active part in decisions about their
+      treatment.
     </p>
   ),
 };
@@ -1196,8 +1219,8 @@ export const ANISH: DocData = {
       </div>
     </>
   ),
-  hoursnote:
-    "Dr. Anish consults on all clinic days. Hours shown in India Standard Time.",
+  schedule: "appointment",
+  hoursnote: "Dr. Anish Kumar sees patients on appointment basis only.",
   tgh: (
     <>
       Lung condition and worried? <span className="it">That is common.</span>

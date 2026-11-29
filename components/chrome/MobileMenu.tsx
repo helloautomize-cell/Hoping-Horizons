@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { HUBS, TOP_NAV } from "@/lib/nav";
 import { siteConfig } from "@/lib/site-config";
-import { hoursLine } from "@/lib/hours";
+import { hoursLine, ANISH_HOURS } from "@/lib/hours";
 
 const CHEV = (
   <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
@@ -53,7 +53,10 @@ export function MobileMenu({
   const plain = TOP_NAV.filter((i) => !i.mega || i.mega === "doctors");
 
   return (
-    <div className={`sheet${open ? "open" : ""}`} aria-hidden={!open}>
+    <div
+      className={["sheet", open ? "open" : ""].join(" ").trim()}
+      aria-hidden={!open}
+    >
       <div className="sheet-top">
         <Link
           className="shlogo"
@@ -90,7 +93,10 @@ export function MobileMenu({
       </div>
       <nav className="sheet-nav" aria-label="Mobile">
         {HUBS.map((hub) => (
-          <div key={hub.key} className={`grp${grps[hub.key] ? "open" : ""}`}>
+          <div
+            key={hub.key}
+            className={["grp", grps[hub.key] ? "open" : ""].join(" ").trim()}
+          >
             <button
               type="button"
               aria-expanded={!!grps[hub.key]}
@@ -161,7 +167,9 @@ export function MobileMenu({
           Call {siteConfig.phone.display}
         </a>
       </div>
-      <p className="sh-hrs">{hoursLine()} IST</p>
+      <p className="sh-hrs">
+        {hoursLine()} IST. {ANISH_HOURS}.
+      </p>
     </div>
   );
 }

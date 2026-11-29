@@ -74,7 +74,7 @@ Rate each day from 0 (no trouble) to 3 (a lot of trouble) in four areas. The too
 
 ## Visit
 Your assessment, step by step
-- **History from childhood**: development, school reports and how things have changed over time. | 30 to 60 min
+- **History from childhood**: development, school reports and how things have changed over time. | 30 to 40 min
 - **Input from others**: parents, teachers or a partner, through questionnaires or a conversation. | Between visits
 - **Checking other causes**: sleep, anxiety, mood, hearing, vision and learning difficulties. | Same visit
 - **Results and a plan**: what the assessment shows and the support that fits. | Second visit

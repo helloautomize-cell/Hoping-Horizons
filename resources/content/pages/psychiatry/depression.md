@@ -11,7 +11,7 @@ eyebrow: "Psychiatry · Condition"
 alsoKnownAs: ["Clinical depression", "Major depressive disorder", "Depressive episode", "Dysthymia", "Avsaad (अवसाद)"]
 quickFacts:
   - { label: Who, value: All ages }
-  - { label: First visit, value: 30 to 60 min }
+  - { label: First visit, value: 30 to 40 min }
   - { label: Most improve in, value: 4 to 8 weeks of treatment }
 heroImage: b-after
 helperCard: { label: "Today feels heavy?", title: "One small step", text: "Step outside for five minutes of daylight.", action: link }
@@ -74,7 +74,7 @@ With treatment, many people notice the first change in 2 to 4 weeks, often in sl
 
 ## Visit
 Your first visit, step by step
-- **You talk, we listen**: how you feel, when it began, and how it affects your days. | 30 to 60 min
+- **You talk, we listen**: how you feel, when it began, and how it affects your days. | 30 to 40 min
 - **A careful assessment**: sleep, health, medicines, substances and family history. Thyroid, vitamin B12 and anaemia are checked when needed. | Same visit
 - **A plan you understand**: therapy, medicine, both, or simple steps first. Not every first visit ends with a prescription. | In plain words
 - **Follow-ups**: shorter visits to see what is working and adjust. | 15 to 20 min

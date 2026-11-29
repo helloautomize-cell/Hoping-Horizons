@@ -5,29 +5,11 @@
 import { CONTENT, type Doc } from "./content/load";
 import { DESIGNED_FAQS } from "./designed-faqs";
 import { siteConfig } from "./site-config";
-import { fmtTime } from "./hours";
 
 const U = siteConfig.url;
 const A = siteConfig.address;
 
-const HOURS_LINE = (() => {
-  const names: Record<string, string> = {
-    mon: "Mon",
-    tue: "Tue",
-    wed: "Wed",
-    thu: "Thu",
-    fri: "Fri",
-    sat: "Sat",
-    sun: "Sun",
-  };
-  return Object.entries(siteConfig.hours)
-    .map(([k, h]) =>
-      h
-        ? `${names[k]} ${fmtTime(h.open)} to ${fmtTime(h.close)}`
-        : `${names[k]} closed`,
-    )
-    .join("; ");
-})();
+const HOURS_LINE = `${siteConfig.hoursText} Dr. Anish Kumar sees patients on appointment basis only`;
 
 const ADDRESS_LINE = `${A.unit}, ${A.building}, ${A.area}, ${A.city} ${A.pin}`;
 const isConfirm = (v: unknown) =>
