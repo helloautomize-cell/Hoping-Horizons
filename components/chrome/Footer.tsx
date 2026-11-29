@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { siteConfig } from "@/lib/site-config";
-import { weekHours, DAY_NAMES, fmtTime } from "@/lib/hours";
+import { hoursGroups, closedDays } from "@/lib/hours";
 import { FOOTER_COLS } from "@/lib/nav";
 import { ObfuscatedEmail } from "./ObfuscatedEmail";
 import { CookieSettingsButton } from "./CookieSettingsButton";
@@ -33,15 +33,22 @@ export function Footer() {
               Kailash, Lajpat Nagar and across Delhi NCR.
             </p>
             <ul className="fhours" aria-label="Clinic hours">
-              {weekHours.map((d, i) => (
-                <li key={DAY_NAMES[i]}>
-                  <span className="day">{DAY_NAMES[i]}</span>
-                  <span className="hrs">
-                    {d ? `${fmtTime(d.open)} to ${fmtTime(d.close)}` : "Closed"}
-                  </span>
+              {hoursGroups().map((g) => (
+                <li key={g.days}>
+                  <span className="day">{g.days}</span>
+                  <span className="hrs">{g.text.replace(" and ", ", ")}</span>
+                </li>
+              ))}
+              {closedDays().map((d) => (
+                <li key={d}>
+                  <span className="day">{d}</span>
+                  <span className="hrs">Closed</span>
                 </li>
               ))}
             </ul>
+            <p className="faddr fappt">
+              Dr. Anish Kumar (pulmonology): on appointment basis only
+            </p>
             <div className="fcontact">
               <a href={`tel:${phone.e164}`}>{phone.display}</a>
               <ObfuscatedEmail />

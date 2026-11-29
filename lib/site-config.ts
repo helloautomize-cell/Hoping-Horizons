@@ -1,7 +1,8 @@
 // lib/site-config.ts
 import { isIndexable } from "./indexing";
 
-export type DayHours = { open: string; close: string } | null; // 24h "HH:MM", IST
+export type Session = { open: string; close: string }; // 24h "HH:MM", IST
+export type DayHours = readonly Session[] | null; // null = closed
 
 export const siteConfig = {
   name: "Hoping Horizons Clinic",
@@ -33,16 +34,43 @@ export const siteConfig = {
   whatsappNumber: "919310631121",
   email: "info@hopinghorizonsclinic.com",
 
-  // Clinic hours, Monday first. Booking slots, open-now status, schedule charts and schema all derive from this.
+  // Clinic hours (also Dr. Pallavi's hours), Monday first. Two sessions on
+  // weekdays with a lunch break. Booking slots, open-now status, schedule
+  // charts and schema all derive from this. Dr. Anish has no fixed hours.
   hours: {
-    mon: { open: "16:00", close: "19:00" },
-    tue: { open: "13:00", close: "16:00" },
-    wed: { open: "13:00", close: "16:00" },
-    thu: { open: "13:00", close: "16:00" },
-    fri: { open: "16:00", close: "19:00" },
-    sat: { open: "13:00", close: "17:00" },
+    mon: [
+      { open: "10:30", close: "12:30" },
+      { open: "14:00", close: "18:00" },
+    ],
+    tue: [
+      { open: "10:30", close: "12:30" },
+      { open: "14:00", close: "18:00" },
+    ],
+    wed: [
+      { open: "10:30", close: "12:30" },
+      { open: "14:00", close: "18:00" },
+    ],
+    thu: [
+      { open: "10:30", close: "12:30" },
+      { open: "14:00", close: "18:00" },
+    ],
+    fri: [
+      { open: "10:30", close: "12:30" },
+      { open: "14:00", close: "18:00" },
+    ],
+    sat: [{ open: "11:00", close: "17:00" }],
     sun: null,
   } satisfies Record<string, DayHours>,
+  hoursText:
+    "Monday to Friday, 10:30 am to 12:30 pm and 2 pm to 6 pm. Saturday, 11 am to 5 pm. Closed on Sunday.",
+  hoursShort:
+    "Mon to Fri 10:30 am to 12:30 pm, 2 pm to 6 pm. Sat 11 am to 5 pm.",
+  visitLengths: {
+    psychiatryFirst: "30 to 40 min",
+    psychiatryFollowUp: "15 to 20 min",
+    therapySession: "45 to 50 min",
+    lungVisit: "15 to 30 min",
+  },
   holidaysNote:
     "Public holidays may change clinic hours; please check before you visit",
   phoneHours: "calls and WhatsApp messages are answered during clinic hours",
@@ -57,24 +85,39 @@ export const siteConfig = {
       alsoAt:
         "Senior Visiting Consultant, SAMA Hospital, Siri Fort Road, New Delhi",
       speciality: "Psychiatry",
-      credentials: "MBBS, MD (Psychiatry), AIIMS New Delhi",
+      credentials: "MBBS, MD (Psychiatry)",
       alumni: "AIIMS New Delhi",
-      alumniOf: [
-        "AIIMS New Delhi",
-        "Patna Medical College and Hospital",
-      ],
+      alumniOf: ["AIIMS New Delhi", "Patna Medical College and Hospital"],
       memberOfOrgs: [
         "Indian Psychiatric Society",
         "Indian Association for Social Psychiatry",
       ],
       award: "Balint Award, Indian Association for Social Psychiatry, 2023",
       email: "pallavirajhans525@gmail.com",
-      registration: { council: "Delhi Medical Council", number: "61236" },
+      qualifications: [
+        {
+          degree: "MBBS",
+          institution: "Patna Medical College, Patna University",
+          year: 2012,
+        },
+        {
+          degree: "MD (Psychiatry)",
+          institution:
+            "All India Institute of Medical Sciences (AIIMS), New Delhi",
+          year: 2018,
+        },
+      ],
+      registration: {
+        council: "Delhi Medical Council",
+        number: "61236",
+        since: 2013,
+      },
       languages: "English, Hindi",
       experience: "more than 10 years",
       sees: "Adults, elderly people, adolescents and women",
       image: "/images/clinic/dr-pallavi-headshot-square.jpg",
-      days: "All clinic days", // confirmed: same timings for both doctors
+      schedule: "clinic", // uses siteConfig.hours
+      days: "All clinic hours",
     },
     anish: {
       slug: "dr-anish-kumar",
@@ -87,7 +130,9 @@ export const siteConfig = {
       registration: { council: "Delhi Medical Council", number: "61237" },
       languages: "English, Hindi",
       experience: "more than 11 years",
-      days: "All clinic days", // confirmed: same timings for both doctors
+      schedule: "appointment", // no fixed days or times, never show hours for him
+      scheduleText: "On appointment basis only",
+      days: "On appointment basis only",
     },
   },
 
@@ -101,11 +146,21 @@ export const siteConfig = {
       name: "Khushi Dua",
       title: "Clinical Psychologist",
       languages: "English, Hindi",
+      qualifications: [
+        {
+          degree: "M.Phil. (Clinical Psychology)",
+          institution: "Amity University",
+          year: 2024,
+        },
+      ],
       registration: {
-        council: "RCI",
-        number: "CONFIRM", // RCI registration number, to show on the card
+        council: "Rehabilitation Council of India",
+        number: "A101090",
+        category: "Clinical Psychologist",
       },
-      qualification: "CONFIRM", // exact wording for the card
+      qualification: "M.Phil. (Clinical Psychology), Amity University",
+      credentialLine:
+        "M.Phil. (Clinical Psychology), Amity University · RCI CRR No. A101090",
       images: { card: "khushiDuaPortrait", avatar: "khushiDuaSquare" },
       cardLine:
         "Trauma-informed and queer-affirmative therapy for adults and young people.",
@@ -118,7 +173,7 @@ export const siteConfig = {
       ],
       approach: ["CBT", "ACT", "DBT", "Trauma-informed", "Queer-affirmative"],
       profile: [
-        "Khushi Dua is an RCI-certified clinical psychologist offering a trauma-informed and queer-affirmative approach to psychotherapy. She works with people across age groups, with a special focus on mood and anxiety disorders, OCD, personality disorders and psychological assessment.",
+        "Khushi Dua is an RCI-registered clinical psychologist (CRR No. A101090) with an M.Phil. in Clinical Psychology from Amity University, offering a trauma-informed and queer-affirmative approach to psychotherapy. She works with people across age groups, with a special focus on mood and anxiety disorders, OCD, personality disorders and psychological assessment.",
         "At the core of her practice is an empathetic, non-judgemental approach, free from labels and anchored in self-compassion. She draws on evidence-based therapies, including Cognitive Behaviour Therapy (CBT), Acceptance and Commitment Therapy (ACT) and Dialectical Behaviour Therapy (DBT), and tailors each session to the person in front of her.",
       ],
       onlineSessions: "offered where suitable",

@@ -12,7 +12,7 @@ alsoKnownAs: ["Bipolar affective disorder", "BPAD", "Manic depression", "Manic-d
 quickFacts:
   - { label: Who, value: All ages, often starts in teens or 20s }
   - { label: Care, value: Long-term, steady }
-  - { label: First visit, value: 30 to 60 min }
+  - { label: First visit, value: 30 to 40 min }
 heroImage: hero-bipolar-disorder
 helperCard: { label: "For families", title: "Early warning signs", text: "Spot a change before it grows.", action: link }
 signature: { module: Timeline, id: mood-cycle, cta: "See the mood cycle" }
@@ -69,7 +69,7 @@ Bipolar has more than one form
 
 ## Visit
 What happens at your first visit
-- **Your story over years**: past highs and lows, triggers, sleep and family history. | 30 to 60 min
+- **Your story over years**: past highs and lows, triggers, sleep and family history. | 30 to 40 min
 - **Family input, with consent**: relatives often remember episodes you do not. | Same visit
 - **A plan for now and the long term**: treatment, routine and early warning signs. | Shared decision
 - **Regular reviews**: medicine checks, blood tests where needed, and relapse planning. | 15 to 20 min

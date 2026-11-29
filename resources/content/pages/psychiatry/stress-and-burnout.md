@@ -11,7 +11,7 @@ eyebrow: "Psychiatry · Condition"
 alsoKnownAs: ["Burn-out", "Chronic stress", "Work stress", "Occupational burnout", "Tanav (तनाव)"]
 quickFacts:
   - { label: Who, value: Working adults, students, carers }
-  - { label: First visit, value: 30 to 60 min }
+  - { label: First visit, value: 30 to 40 min }
   - { label: Focus, value: Practical skills }
 heroImage: hero-stress-and-burnout
 helperCard: { label: "Overloaded today?", title: "Try the stress bucket", text: "See what fills it and what drains it.", action: check }
@@ -71,7 +71,7 @@ Tap the sources of stress to fill the bucket, then the taps to drain it. When th
 
 ## Visit
 What happens at the clinic
-- **What is on your plate**: the pressures, how long, and how your body and mind are coping. | 30 to 60 min
+- **What is on your plate**: the pressures, how long, and how your body and mind are coping. | 30 to 40 min
 - **Is it stress or something more?**: checking for anxiety, depression, sleep problems and physical causes. | Same visit
 - **A practical plan**: skills, changes you can make, and treatment if needed. | Shared decision
 - **Follow-up**: to see what is working and keep going. | 2 to 4 weeks

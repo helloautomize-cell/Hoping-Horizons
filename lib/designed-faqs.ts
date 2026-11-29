@@ -5,7 +5,7 @@ export const DESIGNED_FAQS: Record<string, { q: string; a: string }[]> = {
   "/psychiatry/": [
     {
       q: "What is the difference between a psychiatrist and a psychologist?",
-      a: "A psychiatrist is a medical doctor who can diagnose, prescribe medicines and offer therapy. A psychologist offers therapy and testing but does not prescribe. Dr. Pallavi is a psychiatrist trained in CBT, so both kinds of help are available in one place.",
+      a: "A psychiatrist is a medical doctor who can diagnose, prescribe medicines and offer therapy. A psychologist offers therapy and testing but does not prescribe. Dr. Pallavi is a psychiatrist who has pursued additional professional coursework in Cognitive Behavioural Therapy (CBT) through the Beck Institute, Philadelphia, so both kinds of help are available in one place.",
     },
     {
       q: "Do I need a referral?",
@@ -71,7 +71,7 @@ export const DESIGNED_FAQS: Record<string, { q: string; a: string }[]> = {
   "/doctors/dr-pallavi-rajhans/": [
     {
       q: "Is Dr. Pallavi a psychiatrist or a psychologist?",
-      a: "A psychiatrist: a medical doctor who can diagnose, prescribe and offer therapy. She is also trained in CBT, so talking therapy and medicine are available with one doctor.",
+      a: "A psychiatrist: a medical doctor who can diagnose, prescribe and offer therapy. She has also pursued additional professional coursework in CBT through the Beck Institute, Philadelphia, so talking therapy and medicine are available with one doctor.",
     },
     {
       q: "Does she see children and teenagers?",

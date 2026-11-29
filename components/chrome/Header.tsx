@@ -89,7 +89,7 @@ function DocsPanel() {
           </span>
           <b>Two specialists, one roof</b>
           <p>
-            Mind and lungs under one roof in East of Kailash — with clinical
+            Mind and lungs under one roof in East of Kailash, with clinical
             psychologists on the team.
           </p>
           <Link className="team-lnk" href="/doctors/">

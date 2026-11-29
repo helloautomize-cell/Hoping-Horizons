@@ -97,7 +97,7 @@ image: p-read
 
 ## Visit
 What happens at your visit
-- **Your sleep story**: bedtime, waking, naps, caffeine, screens and stress. | 30 to 60 min
+- **Your sleep story**: bedtime, waking, naps, caffeine, screens and stress. | 30 to 40 min
 - **Looking for causes**: mood, anxiety, pain, medicines and breathing problems at night. | Same visit
 - **A sleep plan**: CBT for insomnia steps, and a check for sleep apnoea if needed. | Shared decision
 - **Follow-up with a sleep diary**: to see what is changing and adjust. | 2 to 4 weeks

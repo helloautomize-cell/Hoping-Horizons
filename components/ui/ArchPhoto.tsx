@@ -30,7 +30,7 @@ export function ArchPhoto({
     return (
       <div
         ref={ref}
-        className={`ap${inView ? "in" : ""}${className ? ` ${className}` : ""}`}
+        className={["ap", inView ? "in" : "", className ?? ""].join(" ").trim()}
       >
         <div className="ap-stage">
           <div className="ap-sun" aria-hidden="true" />
@@ -56,7 +56,9 @@ export function ArchPhoto({
   return (
     <div
       ref={ref}
-      className={`ap-simple${inView ? "in" : ""}${className ? ` ${className}` : ""}`}
+      className={["ap-simple", inView ? "in" : "", className ?? ""]
+        .join(" ")
+        .trim()}
     >
       <div className="sun" aria-hidden="true" />
       <div className="frame">

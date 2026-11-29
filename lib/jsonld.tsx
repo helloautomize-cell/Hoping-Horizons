@@ -3,7 +3,19 @@
 // condition pages, + FAQPage when a page has FAQs) with stable @id values.
 import { siteConfig } from "./site-config";
 import { IMAGES } from "./images";
-import { weekDecimal } from "./hours";
+import { weekSessions, DAY_NAMES, type Span } from "./hours";
+
+function hoursGroupsRaw() {
+  const m = new Map<string, { sessions: Span[]; days: string[] }>();
+  weekSessions.forEach((s, i) => {
+    if (!s) return;
+    const k = JSON.stringify(s);
+    const g = m.get(k) ?? { sessions: s, days: [] };
+    g.days.push(DAY_NAMES[i]);
+    m.set(k, g);
+  });
+  return [...m.values()];
+}
 import { CONTENT } from "./content/load";
 
 const U = siteConfig.url;
@@ -91,26 +103,16 @@ export function serviceNode(opts: {
 }
 
 function openingHours() {
-  const days = [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-    "Sunday",
-  ];
-  return weekDecimal.flatMap((h, i) =>
-    h
-      ? [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: days[i],
-            opens: `${String(Math.floor(h[0])).padStart(2, "0")}:${String(Math.round((h[0] % 1) * 60)).padStart(2, "0")}:00`,
-            closes: `${String(Math.floor(h[1])).padStart(2, "0")}:${String(Math.round((h[1] % 1) * 60)).padStart(2, "0")}:00`,
-          },
-        ]
-      : [],
+  const hm = (h: number) =>
+    `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`;
+  // Days with identical sessions share one entry per session.
+  return hoursGroupsRaw().flatMap((g) =>
+    g.sessions.map((s) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: g.days.length === 1 ? g.days[0] : g.days,
+      opens: hm(s[0]),
+      closes: hm(s[1]),
+    })),
   );
 }
 
@@ -201,7 +203,7 @@ export function physicianNode(key: "pallavi" | "anish") {
       ? confirmed(reg.number)
         ? {
             "@type": "PropertyValue",
-            propertyID: reg.council,
+            propertyID: `${reg.council} registration`,
             name: "Medical registration",
             value: reg.number,
           }
@@ -236,11 +238,43 @@ export function physicianNode(key: "pallavi" | "anish") {
       name,
     })),
     ...("award" in d ? { award: d.award } : {}),
-    hasCredential: {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: "degree",
-      name: d.credentials,
-    },
+    hasCredential:
+      "qualifications" in d
+        ? [
+            ...d.qualifications.map((q) => ({
+              "@type": "EducationalOccupationalCredential",
+              credentialCategory: "degree",
+              name: q.degree,
+              recognizedBy: {
+                "@type": "CollegeOrUniversity",
+                name: q.institution.includes("AIIMS")
+                  ? "All India Institute of Medical Sciences, New Delhi"
+                  : q.institution.includes("Patna University")
+                    ? "Patna University"
+                    : q.institution,
+              },
+              dateCreated: String(q.year),
+            })),
+            ...(confirmed(d.registration.number)
+              ? [
+                  {
+                    "@type": "EducationalOccupationalCredential",
+                    credentialCategory: "license",
+                    name: "Medical registration",
+                    identifier: d.registration.number,
+                    recognizedBy: {
+                      "@type": "Organization",
+                      name: d.registration.council,
+                    },
+                  },
+                ]
+              : []),
+          ]
+        : {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "degree",
+            name: d.credentials,
+          },
     knowsAbout: pages.map((x) => x.data.title),
     availableService: services.map((s) => ({
       "@type": serviceNodeType(s.data.url),
@@ -266,6 +300,37 @@ export function psychologistNode(key: keyof typeof siteConfig.psychologists) {
     url: `${U}/doctors/`,
     image: `${U}${IMAGES[p.images.card].src}`,
     worksFor: { "@id": `${U}/#clinic` },
+    ...("qualifications" in p
+      ? {
+          hasCredential: [
+            ...p.qualifications.map((q) => ({
+              "@type": "EducationalOccupationalCredential",
+              credentialCategory: "degree",
+              name: q.degree,
+              recognizedBy: {
+                "@type": "CollegeOrUniversity",
+                name: q.institution,
+              },
+              dateCreated: String(q.year),
+            })),
+            ...(typeof p.registration === "object" &&
+            confirmed(p.registration.number)
+              ? [
+                  {
+                    "@type": "EducationalOccupationalCredential",
+                    credentialCategory: "license",
+                    name: "RCI registration (Central Rehabilitation Register)",
+                    identifier: p.registration.number,
+                    recognizedBy: {
+                      "@type": "Organization",
+                      name: p.registration.council,
+                    },
+                  },
+                ]
+              : []),
+          ],
+        }
+      : {}),
     ...(confirmed(p.languages)
       ? { knowsLanguage: p.languages.split(",").map((s) => s.trim()) }
       : {}),
@@ -304,7 +369,12 @@ export function medicalWebPageNode(opts: {
 
 /** One CreativeWork per authored source (A4): name, publisher org, year, url. */
 export function citationNodes(
-  sources: { org: string; title: string; year?: string | number; url?: string }[],
+  sources: {
+    org: string;
+    title: string;
+    year?: string | number;
+    url?: string;
+  }[],
 ) {
   return sources.map((s) => ({
     "@type": "CreativeWork",

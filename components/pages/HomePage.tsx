@@ -7,7 +7,16 @@ import Link from "next/link";
 import { GmapEmbed } from "@/components/ui/GmapEmbed";
 import { useReveal } from "@/lib/design-hooks";
 import { siteConfig } from "@/lib/site-config";
-import { weekDecimal, fmtHour, DAY_NAMES, hoursGroups } from "@/lib/hours";
+import { WhoLooksAfter } from "@/components/ui/WhoLooksAfter";
+import {
+  weekSessions,
+  fmtHour,
+  DAY_NAMES,
+  hoursGroups,
+  closedDays,
+  openStatusFor,
+  sessionsText,
+} from "@/lib/hours";
 
 const PALLAVI = "/images/clinic/dr-pallavi-headshot-square.jpg";
 const ANISH = "/images/doctors/avatar-anish.jpg";
@@ -163,9 +172,7 @@ export default function HomePage() {
     };
 
     /* ---------- Live hours (India time) ---------- */
-    // H is JS-day indexed (0 = Sunday), from siteConfig hours.
-    const H = [0, 1, 2, 3, 4, 5, 6].map((js) => weekDecimal[(js + 6) % 7]);
-    const fmt = (h: number) => fmtHour(h);
+    // From siteConfig hours via lib/hours (sessions, lunch break aware).
     const ist = () => {
       const n = new Date();
       const u = n.getTime() + n.getTimezoneOffset() * 60000;
@@ -173,38 +180,42 @@ export default function HomePage() {
     };
     function status() {
       const t = ist(),
-        d = t.getDay(),
+        dow = (t.getDay() + 6) % 7,
         h = t.getHours() + t.getMinutes() / 60,
-        s = H[d];
-      if (s && h >= s[0] && h < s[1])
+        st = openStatusFor(dow, h),
+        today = weekSessions[dow];
+      const todayText = today ? sessionsText(today, ", ") : "";
+      if (st.open)
         return {
           open: true,
           a: "Open now",
-          b: "until " + fmt(s[1]),
-          c: "OPD closes at " + fmt(s[1]) + " today",
+          b: "until " + st.until,
+          c: "OPD today " + todayText,
         };
-      if (s && h < s[0])
+      if (st.lunch)
+        return {
+          open: false,
+          a: "Closed for lunch",
+          b: "Opens at " + st.next.replace("today at ", ""),
+          c: "Closed for lunch, opens at " + st.next.replace("today at ", ""),
+        };
+      if (st.next.startsWith("today"))
         return {
           open: false,
           a: "Opens today",
-          b: "at " + fmt(s[0]),
-          c: "OPD today " + fmt(s[0]) + " to " + fmt(s[1]),
+          b: st.next.replace("today ", ""),
+          c: "OPD today " + todayText,
         };
       for (let i = 1; i <= 7; i++) {
-        const nd = (d + i) % 7;
-        if (H[nd]) {
-          const day = i === 1 ? "tomorrow" : DAY_NAMES[(nd + 6) % 7];
+        const nd = (dow + i) % 7,
+          ns = weekSessions[nd];
+        if (ns) {
+          const day = i === 1 ? "tomorrow" : DAY_NAMES[nd];
           return {
             open: false,
             a: "Closed now",
-            b: "Opens " + day + " " + fmt(H[nd]![0]),
-            c:
-              "Next OPD " +
-              day +
-              ", " +
-              fmt(H[nd]![0]) +
-              " to " +
-              fmt(H[nd]![1]),
+            b: "Opens " + day + " " + fmtHour(ns[0][0]),
+            c: "Next OPD " + day + ", " + sessionsText(ns, ", "),
           };
         }
       }
@@ -1084,6 +1095,18 @@ export default function HomePage() {
             d += (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1);
           }
           loopP.setAttribute("d", d + "Z");
+          // The two lobes, for step highlighting: left = psychiatry,
+          // right = pulmonology. Static paths, no extra animation.
+          const lobe = (from: number) => {
+            let ld = "";
+            for (let i = 0; i <= 120; i++) {
+              const q = lem(from + (i / 120) * Math.PI);
+              ld += (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1);
+            }
+            return ld;
+          };
+          $("#lpLobeL")?.setAttribute("d", lobe(Math.PI / 2));
+          $("#lpLobeR")?.setAttribute("d", lobe(-Math.PI / 2));
         }
         const K = [
           { p: 0, b: 14, h: 72, w: 0.1, a: 24, c: 2.6 },
@@ -1199,8 +1222,8 @@ export default function HomePage() {
             if (trail) {
               const tl = c === 3 ? 1.2 : 0.6 + v.w * 1.6;
               let d = "";
-              for (let i = 0; i <= 28; i++) {
-                const qq = lem(s - (tl * i) / 28);
+              for (let i = 0; i <= 72; i++) {
+                const qq = lem(s - (tl * i) / 72);
                 d +=
                   (i ? "L" : "M") + qq[0].toFixed(1) + " " + qq[1].toFixed(1);
               }
@@ -1446,7 +1469,11 @@ export default function HomePage() {
               <div>
                 <b>Time to talk</b>
                 <span>
-                  First visits are unhurried
+                  First visits are unhurried,{" "}
+                  {siteConfig.visitLengths.psychiatryFirst.replace(
+                    "min",
+                    "minutes",
+                  )}
                 </span>
               </div>
             </div>
@@ -1494,22 +1521,23 @@ export default function HomePage() {
           <div className="w lp-grid">
             <div className="lp-l">
               <span className="kicker" id="lp-h">
-                Why a psychiatrist and a lung specialist
+                Why a psychiatrist and a lung specialist?
               </span>
               <ol className="lp-idx" id="lpIdx">
                 <li className="on">
                   <button type="button">
                     <span className="n">01</span>
                     <span className="t">
-                      It can start <span className="it">in the chest.</span>
+                      It can begin in <span className="it">the lungs.</span>
                     </span>
                   </button>
                   <div className="lp-p">
                     <div>
                       <p>
-                        Asthma, COPD or a cough that will not settle can make
-                        every breath feel like work. The airways narrow, and the
-                        body notices.
+                        Asthma, COPD, sleep apnoea and a cough that will not
+                        settle can affect more than breathing. They can change
+                        mood, energy, sleep, concentration and how you feel day
+                        to day.
                       </p>
                     </div>
                   </div>
@@ -1518,15 +1546,15 @@ export default function HomePage() {
                   <button type="button">
                     <span className="n">02</span>
                     <span className="t">
-                      The mind <span className="it">sounds the alarm.</span>
+                      It can also begin in <span className="it">the mind.</span>
                     </span>
                   </button>
                   <div className="lp-p">
                     <div>
                       <p>
-                        Feeling short of breath is frightening. The brain reads
-                        it as danger: a racing heart, racing thoughts, a sense
-                        that something is wrong.
+                        Anxiety, panic and stress can cause very real physical
+                        symptoms: breathlessness, a tight chest, fast breathing
+                        and broken sleep.
                       </p>
                     </div>
                   </div>
@@ -1535,15 +1563,17 @@ export default function HomePage() {
                   <button type="button">
                     <span className="n">03</span>
                     <span className="t">
-                      Then each one <span className="it">feeds the other.</span>
+                      Sometimes, their paths{" "}
+                      <span className="it">intersect.</span>
                     </span>
                   </button>
                   <div className="lp-p">
                     <div>
                       <p>
-                        Worry makes you breathe faster and shallower. That makes
-                        you feel more breathless, which makes you worry more.
-                        For many people it becomes a loop.
+                        Sleep problems, tobacco dependence, unexplained
+                        breathlessness and symptoms that are part body, part
+                        mind are where the two specialities work most closely
+                        together.
                       </p>
                     </div>
                   </div>
@@ -1552,15 +1582,17 @@ export default function HomePage() {
                   <button type="button">
                     <span className="n">04</span>
                     <span className="t">
-                      So we look at <span className="it">both, together.</span>
+                      Two specialities.{" "}
+                      <span className="it">One connected approach.</span>
                     </span>
                   </button>
                   <div className="lp-p">
                     <div>
                       <p>
-                        Dr. Anish looks after your lungs. Dr. Pallavi looks
-                        after how you feel. One roof and one plan, so neither
-                        half of your story is missed.
+                        Dr. Pallavi leads psychiatry and Dr. Anish leads
+                        pulmonology, each as an independent specialist. When
+                        your symptoms cross over, they plan your care together,
+                        with your consent.
                       </p>
                       <Link
                         className="btn b-ember b-sm mag"
@@ -1604,12 +1636,14 @@ export default function HomePage() {
                     <path id="lpLoop" d="" />
                   </defs>
                   <use href="#lpLoop" className="lp-track" />
+                  <path id="lpLobeL" className="lp-lobe l" d="" />
+                  <path id="lpLobeR" className="lp-lobe r" d="" />
                   <use href="#lpLoop" className="lp-track2" />
                   <text className="lp-words">
                     <textPath href="#lpLoop" id="lpTP">
-                      tight chest · fear · faster breathing · tighter chest ·
-                      tight chest · fear · faster breathing · tighter chest
-                      ·{" "}
+                      breathlessness · worry · poor sleep · low energy ·
+                      breathlessness · worry · poor sleep · low energy ·
+                      breathlessness · worry · poor sleep · low energy ·{" "}
                     </textPath>
                   </text>
                   <circle className="lp-alarm" cx="148" cy="200" r="62" />
@@ -1636,6 +1670,13 @@ export default function HomePage() {
                   <path className="lp-wz" d="M560 170q6-7 12 0t12 0" />
                   <path className="lp-wz w2" d="M560 190q6-7 12 0t12 0" />
                   <path className="lp-wz w3" d="M560 210q6-7 12 0t12 0" />
+                  <circle className="lp-cross" cx="320" cy="200" r="16" />
+                  <text className="lp-lbl l" x="148" y="324">
+                    Psychiatry
+                  </text>
+                  <text className="lp-lbl r" x="492" y="324">
+                    Pulmonology
+                  </text>
                   <path id="lpTrail" className="lp-trail" d="" />
                   <circle
                     id="lpDot"
@@ -1681,6 +1722,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <WhoLooksAfter />
 
       {/* ORBIT: where to start */}
       <section className="orbit-s" id="help" aria-labelledby="ob-h">
@@ -2392,7 +2435,7 @@ export default function HomePage() {
                   <span className="dot" id="dotB"></span>
                   <span id="liveB1">Right now</span>
                 </span>
-                <b id="liveB2">At 4 pm</b>
+                <b id="liveB2">Clinic hours</b>
                 <p id="liveB3">OPD hours in India time</p>
               </div>
             </div>
@@ -2421,7 +2464,7 @@ export default function HomePage() {
                     style={{ transition: "stroke-dashoffset 2s var(--ease)" }}
                   />
                 </svg>
-                <b>30 to 60</b>
+                <b>30 to 40</b>
               </div>
               <p>
                 minutes for a first psychiatry visit, so there is time for your
@@ -2667,7 +2710,7 @@ export default function HomePage() {
               <summary>What happens at my first psychiatry visit? {PM}</summary>
               <p className="a">
                 Dr. Pallavi asks about your concerns, your health history and
-                your daily life. The first visit usually takes 30 to 60 minutes.
+                your daily life. The first visit usually takes 30 to 40 minutes.
                 You leave with a clear plan, which may include therapy, medicine
                 or both.
               </p>
@@ -2771,26 +2814,26 @@ export default function HomePage() {
               {hoursGroups().map((g) => (
                 <div className="hr" key={g.days} data-d={g.dow.join(",")}>
                   <span>{g.days}</span>
-                  <span>
-                    {g.open} to {g.close}
-                  </span>
+                  <span>{g.text.replace(" and ", ", ")}</span>
                 </div>
               ))}
-              {weekDecimal.map((h, i) =>
-                h ? null : (
-                  <div
-                    className="hr"
-                    key={DAY_NAMES[i]}
-                    data-d={String((i + 1) % 7)}
-                  >
-                    <span>{DAY_NAMES[i]}</span>
-                    <span>Closed</span>
-                  </div>
-                ),
-              )}
+              {closedDays().map((d) => (
+                <div
+                  className="hr"
+                  key={d}
+                  data-d={String((DAY_NAMES.indexOf(d as never) + 1) % 7)}
+                >
+                  <span>{d}</span>
+                  <span>Closed</span>
+                </div>
+              ))}
+              <div className="hr" data-d="">
+                <span>Dr. Anish</span>
+                <span>By appointment</span>
+              </div>
               <p className="note">
-                Both doctors consult on all clinic days · Times shown in India
-                time.
+                Dr. Pallavi consults in clinic hours. Dr. Anish sees patients on
+                appointment basis only · Times shown in India time.
               </p>
             </div>
             <div className="vmap">

@@ -1,7 +1,7 @@
 "use client";
 
 import { siteConfig } from "@/lib/site-config";
-import { hoursLine } from "@/lib/hours";
+import { ctaHours } from "@/lib/hours";
 import { useInView } from "@/lib/use-in-view";
 import { Button } from "./Button";
 
@@ -33,10 +33,7 @@ export function CtaBand({
         ))}
       </h2>
       <div>
-        <p>
-          {note ??
-            `Call, WhatsApp or book online. Clinic hours: ${hoursLine()}.`}
-        </p>
+        <p>{note ?? `Call, WhatsApp or book online. ${ctaHours()}`}</p>
         <div className="acts">
           <Button variant="amber" href={bookHref}>
             {bookLabel}
