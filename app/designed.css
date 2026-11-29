@@ -5227,7 +5227,7 @@
   }
   .lp[data-ch="3"] .lp-trail {
     stroke: var(--cream-on-dark);
-    stroke-width: 3;
+    stroke-width: 6;
   }
   .lp-dot {
     fill: var(--amber);

@@ -1222,8 +1222,8 @@ export default function HomePage() {
             if (trail) {
               const tl = c === 3 ? 1.2 : 0.6 + v.w * 1.6;
               let d = "";
-              for (let i = 0; i <= 28; i++) {
-                const qq = lem(s - (tl * i) / 28);
+              for (let i = 0; i <= 72; i++) {
+                const qq = lem(s - (tl * i) / 72);
                 d +=
                   (i ? "L" : "M") + qq[0].toFixed(1) + " " + qq[1].toFixed(1);
               }
