@@ -4,17 +4,32 @@ import { useState } from "react";
 import Link from "next/link";
 import { DrawSymbol } from "@/components/ui/DrawSymbol";
 import { Chip } from "@/components/ui/Chip";
+import { FeelIcon } from "@/components/ui/FeelIcon";
 
 export type LibraryCardPost = {
   url: string;
   title: string;
   category: "Mind" | "Lungs" | "Both";
   byline: string; // "Written by Dr. X · 13 May 2025 · 7 min read"
+  icon?: string; // FeelIcon key; replaces the brain/lungs cover symbol
 };
 
 const CATS = ["All", "Mind", "Lungs", "Both"] as const;
 
-function Cover({ category }: { category: LibraryCardPost["category"] }) {
+function Cover({
+  category,
+  icon,
+}: {
+  category: LibraryCardPost["category"];
+  icon?: string;
+}) {
+  if (icon) {
+    return (
+      <div className="lcov lcov-ico" aria-hidden="true">
+        <FeelIcon icon={icon} />
+      </div>
+    );
+  }
   if (category === "Both") {
     return (
       <div className="lcov lcov-both" aria-hidden="true">
@@ -54,7 +69,7 @@ export function LibraryBrowser({ posts }: { posts: LibraryCardPost[] }) {
       <div className="lib-cards">
         {shown.map((p) => (
           <Link key={p.url} href={p.url} className="lib-card">
-            <Cover category={p.category} />
+            <Cover category={p.category} icon={p.icon} />
             <div className="lib-card-body">
               <small className="cat">{p.category}</small>
               <b>{p.title}</b>

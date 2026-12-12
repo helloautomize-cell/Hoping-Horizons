@@ -117,9 +117,10 @@ export const legalFrontmatter = z.object({
 });
 export type LegalFrontmatter = z.infer<typeof legalFrontmatter>;
 
-// section: "answers" puts a file in the Answers section (resources/content/answers)
-// instead of the Health library; both share the library templates.
-const librarySection = z.enum(["answers"]).optional();
+// section: "answers" (resources/content/answers) or "guides"
+// (resources/content/patient-guides) puts a file in that section instead of
+// the Health library; all three share the library templates.
+const librarySection = z.enum(["answers", "guides"]).optional();
 
 export const libraryIndexFrontmatter = z.object({
   title: z.string(),
@@ -141,7 +142,8 @@ export const libraryPostFrontmatter = z.object({
   url,
   section: librarySection,
   category: z.enum(["Mind", "Lungs", "Both"]),
-  topic: z.string().optional(), // finer eyebrow label (Answers pages)
+  topic: z.string().optional(), // finer eyebrow label (Answers, Guides)
+  icon: z.string().optional(), // FeelIcon key shown instead of an image
   author: z.string(),
   reviewer: z.string(),
   datePublished: dateish,
