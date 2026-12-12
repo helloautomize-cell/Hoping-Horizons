@@ -176,6 +176,7 @@ export const TOP_NAV: TopItem[] = [
   { href: "/where-to-start/", label: "Where to start" },
   { href: "/doctors/", label: "Doctors", mega: "doctors" },
   { href: "/answers/", label: "Answers" },
+  { href: "/patient-guides/", label: "Patient guides" },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
 ];
@@ -226,6 +227,7 @@ export const FOOTER_COLS: { title: string; links: NavLink[] }[] = [
       },
       { href: "/health-library/", label: "Health library" },
       { href: "/answers/", label: "Patient answers" },
+      { href: "/patient-guides/", label: "Patient guides" },
     ],
   },
   {
