@@ -53,3 +53,41 @@
     color: var(--amber);
   }
 }
+
+/* Patient guides: icon tile above the title (no photos on these pages) */
+.guide-ico {
+  margin-bottom: 18px;
+}
+.guide-ico .ico {
+  width: 56px;
+  height: 56px;
+}
+.guide-ico .ico svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Patient guides: icon covers on the index cards instead of photos */
+.lcov-ico .ico {
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  background: #fff;
+}
+.lcov-ico .ico svg {
+  width: 44px;
+  height: 44px;
+  max-height: none;
+}
+
+/* Eight top-level nav items: tighten spacing on narrower desktops */
+@media (min-width: 1121px) and (max-width: 1360px) {
+  .hdr nav .nav-list > li > a {
+    padding: 0 8px;
+    font-size: 15px;
+  }
+  .hdr nav .nav-list > li > a.on::after {
+    left: 8px;
+    right: 8px;
+  }
+}

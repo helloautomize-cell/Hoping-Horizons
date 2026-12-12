@@ -13,6 +13,7 @@
 export type TBlock =
   | { t: "h1"; text: string }
   | { t: "h2"; id: string; text: string }
+  | { t: "h3"; id: string; text: string }
   | { t: "p"; text: string }
   | { t: "ul"; items: string[] }
   | { t: "ol"; items: string[] }
@@ -103,9 +104,16 @@ function parseBand(item: string) {
   };
 }
 
-export function parseTextBlocks(body: string): TBlock[] {
+// opts.h3: "### " outside a "## Questions" section is a real sub-heading
+// (h3 block) instead of a FAQ item. Off by default so existing pages keep
+// their FAQ-everywhere behaviour.
+export function parseTextBlocks(
+  body: string,
+  opts: { h3?: boolean } = {},
+): TBlock[] {
   const lines = body.split("\n").map((l) => l.trim());
   const blocks: TBlock[] = [];
+  let inQuestions = false;
   let faq: { q: string; a: string }[] | null = null;
   let skipSection = false;
 
@@ -145,6 +153,7 @@ export function parseTextBlocks(body: string): TBlock[] {
         blocks.push({ t: "emergency", items });
         continue;
       }
+      inQuestions = /^questions$/i.test(title);
       blocks.push({ t: "h2", id: slugify(title), text: title });
       i++;
       continue;
@@ -156,6 +165,13 @@ export function parseTextBlocks(body: string): TBlock[] {
     if (/^#\s/.test(l)) {
       flushFaq();
       blocks.push({ t: "h1", text: l.slice(2).trim() });
+      i++;
+      continue;
+    }
+    if (isQ3(l) && opts.h3 && !inQuestions) {
+      flushFaq();
+      const text = l.slice(4).trim();
+      blocks.push({ t: "h3", id: slugify(text), text });
       i++;
       continue;
     }
