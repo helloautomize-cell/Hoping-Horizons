@@ -23,6 +23,8 @@ sources:
   - { org: "World Health Organization", title: "ICD-11 clinical descriptions and diagnostic requirements for mental, behavioural and neurodevelopmental disorders", year: 2024 }
 related: [child-and-adolescent, autism, anxiety, therapy-and-counselling]
 ctaTitle: "A busy mind can be *understood.*"
+videos:
+  - { platform: instagram, id: "DcLrg4BhZdU", title: "Relating to ADHD posts is not a diagnosis", durationSec: 50, uploadDate: "2026-08-18", approved: true }
 ---
 
 ## Answer

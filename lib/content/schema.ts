@@ -24,7 +24,10 @@ const source = z.object({
   org: z.string(),
   title: z.string(),
   year: z.number().optional(),
-  url: z.string().regex(/^https:\/\//, "source urls must be https").optional(),
+  url: z
+    .string()
+    .regex(/^https:\/\//, "source urls must be https")
+    .optional(),
 });
 
 const sectionKey = z.enum([
@@ -39,6 +42,29 @@ const sectionKey = z.enum([
   "urgent",
   "faq",
 ]);
+
+// Short social videos shown on a page (click to load, official embeds only).
+// Only approved: true renders; at most 2 embeds per page. display "link"
+// shows a text link instead of a player. poster is an optional
+// doctor-approved image under /public (never a platform thumbnail).
+const videoDate = z
+  .union([z.string(), z.date()])
+  .transform((v) =>
+    v instanceof Date ? v.toISOString().slice(0, 10) : String(v),
+  )
+  .pipe(z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "uploadDate is YYYY-MM-DD"));
+export const video = z.object({
+  platform: z.enum(["youtube", "instagram"]),
+  id: z.string().regex(/^[A-Za-z0-9_-]{6,20}$/, "video id"),
+  title: z.string().max(90),
+  durationSec: z.number().int().positive(),
+  uploadDate: videoDate,
+  approved: z.boolean(),
+  display: z.enum(["embed", "link"]).default("embed"),
+  poster: z.string().regex(/^\//, "poster must be a site path").optional(),
+  note: z.string().optional(), // why it is held back, for the editor only
+});
+export type Video = z.infer<typeof video>;
 
 // Service and condition pages (resources/content/pages/**)
 export const pageFrontmatter = z.object({
@@ -89,6 +115,15 @@ export const pageFrontmatter = z.object({
   sources: z.array(source).min(1).max(3),
   related: z.array(z.string()).optional(),
   ctaTitle: z.string().optional(),
+  videos: z
+    .array(video)
+    .optional()
+    .refine(
+      (v) =>
+        (v ?? []).filter((x) => x.approved && x.display === "embed").length <=
+        2,
+      "at most 2 approved video embeds per page",
+    ),
 });
 export type PageFrontmatter = z.infer<typeof pageFrontmatter>;
 

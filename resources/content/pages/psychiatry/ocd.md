@@ -24,6 +24,8 @@ sources:
   - { org: "Indian Psychiatric Society", title: "Clinical practice guidelines for obsessive-compulsive disorder, Indian Journal of Psychiatry", year: 2017 }
 related: [anxiety, therapy-and-counselling, child-and-adolescent, womens-mental-health]
 ctaTitle: "You are not your thoughts. *OCD is treatable.*"
+videos:
+  - { platform: instagram, id: "DasW52rBC2B", title: "Why can't I stop thinking about it? Understanding OCD", durationSec: 44, uploadDate: "2026-07-12", approved: true }
 ---
 
 ## Answer

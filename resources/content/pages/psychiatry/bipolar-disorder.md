@@ -24,6 +24,8 @@ sources:
   - { org: "Indian Psychiatric Society", title: "Clinical practice guidelines for the management of bipolar disorder, Indian Journal of Psychiatry", year: 2017 }
 related: [depression, medication-review, psychosis, insomnia]
 ctaTitle: "Steadier days *are possible.*"
+videos:
+  - { platform: instagram, id: "DXZTOzKDbnn", title: "More than mood swings: signs of bipolar disorder", durationSec: 74, uploadDate: "2026-04-21", approved: true }
 ---
 
 ## Answer

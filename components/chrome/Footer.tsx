@@ -6,6 +6,7 @@ import { FOOTER_COLS } from "@/lib/nav";
 import { ObfuscatedEmail } from "./ObfuscatedEmail";
 import { CookieSettingsButton } from "./CookieSettingsButton";
 import { Year } from "./Year";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 
 export function Footer() {
   const { address, phone, emergency } = siteConfig;
@@ -56,6 +57,7 @@ export function Footer() {
                 Get directions
               </a>
             </div>
+            <SocialLinks />
           </div>
           {FOOTER_COLS.map((col) => (
             <div key={col.title}>

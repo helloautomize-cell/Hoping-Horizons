@@ -221,6 +221,29 @@ export const siteConfig = {
     "https://www.practo.com/delhi/doctor/dr-pallavi-rajhans-psychiatrist",
     "https://www.practo.com/delhi/doctor/anish-kumar-1-pulmonologist",
   ],
+  // Official social profiles (doctor shared them, Dec 2026). Instagram is Dr.
+  // Pallavi's own account; YouTube and the Facebook Page belong to the clinic.
+  // Linked in the footer, contact page and doctor page; no follower counts.
+  socialProfiles: {
+    instagram: {
+      label: "Instagram",
+      handle: "@drpallavirajhans_psychiatrist",
+      url: "https://www.instagram.com/drpallavirajhans_psychiatrist/",
+      owner: "pallavi",
+    },
+    youtube: {
+      label: "YouTube",
+      handle: "@HopingHorizonsClinic",
+      url: "https://www.youtube.com/channel/UCuqz0IQWfCvaCs3o4WC3UvQ",
+      owner: "clinic",
+    },
+    facebook: {
+      label: "Facebook",
+      handle: "Hoping Horizons Clinic I Clinically Speaking",
+      url: "https://www.facebook.com/people/Hoping-Horizons-Clinic-I-Clinically-Speaking/61586629709381/",
+      owner: "clinic",
+    },
+  },
   indexNowKey: "169c73995a37da1f6efcd1454970e46c",
   verification: {
     google: "",

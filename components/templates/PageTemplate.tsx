@@ -22,6 +22,8 @@ import { SignatureModule } from "@/components/ui/SignatureModule";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageToc } from "@/components/ui/PageToc";
 import { FeelIcon } from "@/components/ui/FeelIcon";
+import { SocialVideo } from "@/components/ui/SocialVideo";
+import { approvedVideos, clock, PLATFORM_LABEL, watchUrl } from "@/lib/social";
 import altText from "@/public/images/alt-text.json";
 import { Inline, plainText } from "@/lib/content/inline";
 import { parsePageSections, type SectionKey } from "@/lib/content/sections";
@@ -40,6 +42,7 @@ import {
   serviceNode,
   citationNodes,
   faqPageNode,
+  videoObjectNode,
   doctorKeysFor,
   reviewerKey,
 } from "@/lib/jsonld";
@@ -167,11 +170,20 @@ export function PageTemplate({ doc }: { doc: Doc }) {
       ? "visit"
       : undefined;
 
+  // Short videos: after the main explanation, before when-to-seek-help.
+  const vids = approvedVideos(d.videos);
+  const videosAfter: SectionKey | undefined = vids.embeds.length
+    ? (["understand", "kinds", "feel"] as SectionKey[]).find((k) =>
+        s.order.includes(k),
+      )
+    : undefined;
+
   const toc = s.order.flatMap((k) => {
     if (!hasContent(k)) return [];
     const items: { id: string; label: string }[] = [
       { id: k, label: headOf(k)?.kicker ?? TOC_LABEL[k] },
     ];
+    if (k === videosAfter) items.push({ id: "videos", label: "Short videos" });
     if (k === whoSeeAfter && d.psychTeam)
       items.push({ id: "who-see", label: "Who you will see" });
     return items;
@@ -275,6 +287,41 @@ export function PageTemplate({ doc }: { doc: Doc }) {
           </div>
         </div>
       </Reveal>
+    </section>
+  ) : null;
+
+  const videosBlock = videosAfter ? (
+    <section id="videos" className="pg-vid">
+      <Eyebrow>Short videos</Eyebrow>
+      <H2 lines={["Dr. Pallavi", <Accent key="a">explains.</Accent>]} />
+      <Lede>
+        {vids.embeds.length > 1 ? "Two short explainers" : "A short explainer"}{" "}
+        from her own channels. Nothing loads until you tap Watch.
+      </Lede>
+      <div
+        className={["svid-row", vids.embeds.length === 1 ? "svid-row-one" : ""]
+          .join(" ")
+          .trim()}
+      >
+        {vids.embeds.map((v, i) => (
+          <Reveal key={v.id} delay={i as 0 | 1}>
+            <SocialVideo video={v} />
+          </Reveal>
+        ))}
+      </div>
+      {vids.links.length > 0 ? (
+        <ul className="svid-more">
+          {vids.links.map((v) => (
+            <li key={v.id}>
+              <span>Also on {PLATFORM_LABEL[v.platform]}:</span>{" "}
+              <a href={watchUrl(v)} target="_blank" rel="noopener noreferrer">
+                {v.title}
+              </a>{" "}
+              <small>({clock(v.durationSec)})</small>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </section>
   ) : null;
 
@@ -630,6 +677,8 @@ export function PageTemplate({ doc }: { doc: Doc }) {
       ),
     }),
   ];
+  if (videosAfter)
+    nodes.push(...vids.embeds.map((v) => videoObjectNode(d.url, v)));
   if (s.faq.items.length) {
     nodes.push(
       faqPageNode(
@@ -712,6 +761,7 @@ export function PageTemplate({ doc }: { doc: Doc }) {
                 {k === "urgent" && !whoSeeAfter && d.psychTeam ? whoSee : null}
                 {renderSection(k)}
                 {k === mlbAfter && d.mindLungs ? mindLungsBand : null}
+                {k === videosAfter ? videosBlock : null}
                 {k === whoSeeAfter && d.psychTeam ? whoSee : null}
               </Fragment>
             ))}

@@ -26,6 +26,9 @@ sources:
   - { org: "Government of India", title: "The Mental Healthcare Act, 2017", year: 2017 }
 related: [depression, anxiety, medication-review, therapy-and-counselling]
 ctaTitle: "Start with *one conversation.*"
+videos:
+  - { platform: instagram, id: "Db-5p-PBEd1", title: "Online content can help, but it cannot diagnose you", durationSec: 20, uploadDate: "2026-08-13", approved: true }
+  - { platform: instagram, id: "DcLrg4BhZdU", title: "Relating to ADHD posts is not a diagnosis", durationSec: 50, uploadDate: "2026-08-18", approved: true }
 ---
 
 ## Answer

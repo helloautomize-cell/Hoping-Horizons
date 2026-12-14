@@ -26,6 +26,10 @@ sources:
   - { org: "Kroenke K et al.", title: "Anxiety disorders in primary care: prevalence, impairment, comorbidity and detection (GAD-2), Annals of Internal Medicine", year: 2007 }
 related: [depression, stress-and-burnout, therapy-and-counselling, mind-and-lungs]
 ctaTitle: "Anxiety is *treatable.* Start here."
+videos:
+  - { platform: youtube, id: "30__lHvfOzk", title: "Understanding anxiety disorders", durationSec: 41, uploadDate: "2026-05-30", approved: true }
+  - { platform: instagram, id: "DZF0FAfApW4", title: "Panic attacks: symptoms and when to get assessed", durationSec: 44, uploadDate: "2026-06-02", approved: true }
+  - { platform: youtube, id: "74zwgRxCGtw", title: "Fight, flight or freeze: what anxiety does in the body", durationSec: 106, uploadDate: "2026-05-12", approved: true, display: link }
 ---
 
 ## Answer

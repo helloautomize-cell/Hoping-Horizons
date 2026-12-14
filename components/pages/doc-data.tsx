@@ -220,6 +220,7 @@ const pubItem = (p: Pub, i: number) => (
 
 export const PALLAVI: DocData = {
   full: "Dr. Pallavi Rajhans",
+  follow: true,
   first: "Dr. Pallavi",
   last: "Rajhans",
   short: "Dr. Pallavi",

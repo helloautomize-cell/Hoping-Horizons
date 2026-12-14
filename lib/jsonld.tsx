@@ -17,6 +17,7 @@ function hoursGroupsRaw() {
   return [...m.values()];
 }
 import { CONTENT } from "./content/load";
+import { embedUrl, watchUrl, type VideoLike } from "./social";
 
 const U = siteConfig.url;
 const A = siteConfig.address;
@@ -129,7 +130,12 @@ export function webSiteNode() {
 
 export function clinicNode() {
   const hasGeo = confirmed(A.geo.lat) && confirmed(A.geo.lng);
-  const sameAs = [...siteConfig.googleProfiles, ...siteConfig.social];
+  const sameAs = [
+    ...siteConfig.googleProfiles,
+    ...siteConfig.social,
+    siteConfig.socialProfiles.youtube.url,
+    siteConfig.socialProfiles.facebook.url,
+  ];
   return {
     "@type": "MedicalClinic",
     "@id": `${U}/#clinic`,
@@ -283,6 +289,9 @@ export function physicianNode(key: "pallavi" | "anish") {
     })),
     ...("image" in d ? { image: `${U}${d.image}` } : {}),
     ...(identifier ? { identifier } : {}),
+    ...(key === "pallavi"
+      ? { sameAs: [siteConfig.socialProfiles.instagram.url] }
+      : {}),
     ...(confirmed(d.languages)
       ? { knowsLanguage: d.languages.split(",").map((s) => s.trim()) }
       : {}),
@@ -364,6 +373,32 @@ export function medicalWebPageNode(opts: {
       ? { lastReviewed: opts.lastReviewed }
       : {}),
     ...(opts.citation?.length ? { citation: opts.citation } : {}),
+  };
+}
+
+/** VideoObject for an approved, embedded short video on a page. YouTube
+ *  thumbnails are referenced by URL (never copied); Instagram has no stable
+ *  thumbnail URL, so thumbnailUrl appears there only once a poster exists. */
+export function videoObjectNode(path: string, v: VideoLike) {
+  const thumb = v.poster
+    ? `${U}${v.poster}`
+    : v.platform === "youtube"
+      ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`
+      : undefined;
+  return {
+    "@type": "VideoObject",
+    "@id": `${U}${path}#video-${v.id}`,
+    name: v.title,
+    description: `${v.title}. Short educational video by Dr. Pallavi Rajhans, psychiatrist at ${siteConfig.name}. It does not replace a consultation.`,
+    uploadDate: v.uploadDate,
+    duration: `PT${Math.round(v.durationSec)}S`,
+    embedUrl: embedUrl(v),
+    url: watchUrl(v),
+    ...(thumb ? { thumbnailUrl: thumb } : {}),
+    inLanguage: "en",
+    creator: { "@id": physicianId("pallavi") },
+    publisher: { "@id": `${U}/#clinic` },
+    isPartOf: { "@id": `${U}${path}#webpage` },
   };
 }
 
