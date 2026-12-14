@@ -21,7 +21,9 @@ export function Heading({ variant = "h2", lines, className = "", id }: Props) {
     <Tag
       id={id}
       ref={ref}
-      className={`${variant}${inView ? "in" : ""}${className ? ` ${className}` : ""}`}
+      className={[variant, inView ? "in" : "", className]
+        .filter(Boolean)
+        .join(" ")}
     >
       {lines.map((l, i) => (
         <span className="ln" key={i}>
