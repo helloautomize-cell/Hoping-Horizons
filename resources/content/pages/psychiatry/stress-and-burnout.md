@@ -24,6 +24,8 @@ sources:
   - { org: "NICE", title: "Common mental health problems: identification and pathways to care (CG123)", year: 2011, url: "https://www.nice.org.uk/guidance/cg123" }
 related: [anxiety, depression, insomnia, therapy-and-counselling]
 ctaTitle: "You do not have to *carry it alone.*"
+videos:
+  - { platform: instagram, id: "DeTlR0WB_TD", title: "Struggling in a crisis does not always mean mental illness", durationSec: 41, uploadDate: "2026-10-10", approved: true }
 ---
 
 ## Answer

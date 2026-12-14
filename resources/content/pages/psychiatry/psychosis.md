@@ -26,6 +26,9 @@ sources:
   - { org: "World Health Organization", title: "ICD-11 clinical descriptions and diagnostic requirements for mental, behavioural and neurodevelopmental disorders", year: 2024 }
 related: [bipolar-disorder, medication-review, addiction, psychiatric-assessment]
 ctaTitle: "Early help *changes the path.*"
+videos:
+  - { platform: instagram, id: "DbIsI2Wh1i4", title: "Hearing voices or feeling watched: early signs of psychosis", durationSec: 39, uploadDate: "2026-07-23", approved: true }
+  - { platform: instagram, id: "DbLP_lGhdvv", title: "Psychosis is not always schizophrenia", durationSec: 39, uploadDate: "2026-07-24", approved: true }
 ---
 
 ## Answer
