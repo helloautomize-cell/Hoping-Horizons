@@ -28,7 +28,7 @@ related: [quit-smoking, depression, anxiety, medication-review]
 ctaTitle: "Change starts with *one honest talk.*"
 videos:
   - { platform: instagram, id: "DbYE8C0BOi8", title: "Can addiction be treated? Yes, recovery is possible", durationSec: 43, uploadDate: "2026-07-29", approved: true }
-  - { platform: instagram, id: "DbN3hYLB3eM", title: "When does substance use become an addiction?", durationSec: 37, uploadDate: "2026-07-25", approved: false, note: "Alcohol imagery pending doctor review" }
+  - { platform: instagram, id: "DbN3hYLB3eM", title: "When does substance use become an addiction?", durationSec: 37, uploadDate: "2026-07-25", approved: true }
 ---
 
 ## Answer

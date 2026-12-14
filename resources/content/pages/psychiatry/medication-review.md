@@ -25,9 +25,9 @@ sources:
 related: [psychiatric-assessment, depression, anxiety, insomnia]
 ctaTitle: "Questions about your medicine? *Ask them here.*"
 videos:
-  - { platform: instagram, id: "DZ7cFifhOoK", title: "Will anxiety medicine cause side effects?", durationSec: 58, uploadDate: "2026-06-23", approved: false, note: "Doctor must approve the medication wording" }
-  - { platform: instagram, id: "DZpcqKJoTlu", title: "Will anxiety medicine become a lifelong dependency?", durationSec: 55, uploadDate: "2026-06-16", approved: false, note: "Doctor must approve the medication wording" }
-  - { platform: instagram, id: "DZhsfaVB9dt", title: "Why medicine can help when anxiety feels all in the mind", durationSec: 46, uploadDate: "2026-06-13", approved: false, note: "Doctor must approve the medication wording" }
+  - { platform: instagram, id: "DZ7cFifhOoK", title: "Will anxiety medicine cause side effects?", durationSec: 58, uploadDate: "2026-06-23", approved: true }
+  - { platform: instagram, id: "DZpcqKJoTlu", title: "Will anxiety medicine become a lifelong dependency?", durationSec: 55, uploadDate: "2026-06-16", approved: true, display: link }
+  - { platform: instagram, id: "DZhsfaVB9dt", title: "Why medicine can help when anxiety feels all in the mind", durationSec: 46, uploadDate: "2026-06-13", approved: true }
 ---
 
 ## Answer
