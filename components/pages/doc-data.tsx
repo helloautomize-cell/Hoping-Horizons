@@ -761,34 +761,35 @@ export const PALLAVI: DocData = {
     </section>
   ),
   trainingAside: (
-    <div className="pf-edu rv">
-      <span className="eyebrow">Education</span>
-      <ul>
-        <li>
-          <b>Class X</b>
-          <em>86%</em>
-          <span>Notre Dame Academy, Jamalpur · 2001</span>
+    <div className="pf-edu">
+      <span className="eyebrow rv">Education</span>
+      <ol className="edu-tl" aria-label="Education">
+        <li className="edu-n rv">
+          <span className="edu-dot" aria-hidden="true" />
+          <div className="edu-c">
+            <small>2006 to 2011</small>
+            <b>MBBS</b>
+            <span>Patna Medical College and Hospital, Patna</span>
+          </div>
         </li>
-        <li>
-          <b>Class XII</b>
-          <em>80%</em>
-          <span>Notre Dame Academy, Jamalpur · 2003</span>
+        <li className="edu-n rv d1">
+          <span className="edu-dot" aria-hidden="true" />
+          <div className="edu-c">
+            <small>2011 to 2012</small>
+            <b>Internship</b>
+          </div>
         </li>
-        <li>
-          <b>MBBS</b>
-          <em>61%</em>
-          <span>Patna Medical College and Hospital · 2006 to 2011</span>
+        <li className="edu-n edu-hero rv d2">
+          <span className="edu-dot" aria-hidden="true" />
+          <div className="edu-c">
+            <small>Jul 2015 to Jun 2018</small>
+            <b>MD Psychiatry</b>
+            <strong className="edu-inst">AIIMS, New Delhi</strong>
+            <span>All India Institute of Medical Sciences</span>
+            <em className="edu-badge">Batch topper</em>
+          </div>
         </li>
-        <li>
-          <b>Internship</b>
-          <span>2011 to 2012</span>
-        </li>
-        <li>
-          <b>MD Psychiatry</b>
-          <em>69%, batch topper</em>
-          <span>AIIMS, New Delhi · Jul 2015 to Jun 2018</span>
-        </li>
-      </ul>
+      </ol>
     </div>
   ),
   postTraining: (
