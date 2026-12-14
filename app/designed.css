@@ -10544,40 +10544,153 @@ html.js .dp-home .rv.pre {
     margin-top: 8px;
   }
 
+  /* Education: compact vertical timeline. Solid rail and dots; the MD node
+     is the hero card (night panel, AIIMS large, solid amber badge). */
   .pf-edu {
     margin-top: 38px;
+    background: var(--sand);
+    border-radius: 30px;
+    padding: 30px 30px 32px;
   }
-  .pf-edu ul {
+  .edu-tl {
     list-style: none;
-    margin: 18px 0 0;
+    margin: 22px 0 0;
     padding: 0;
-    border-top: 1px solid var(--line);
-  }
-  .pf-edu li {
     position: relative;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 15.5px;
-    line-height: 22px;
-    padding-right: 110px;
   }
-  .pf-edu li b {
-    font-weight: 600;
+  .edu-n {
+    position: relative;
+    padding: 0 0 18px 42px;
   }
-  .pf-edu li em {
+  .edu-n:last-child {
+    padding-bottom: 0;
+  }
+  .edu-n:not(:last-child)::after {
+    content: "";
     position: absolute;
-    right: 0;
-    top: 13px;
-    font-style: normal;
-    font-weight: 600;
-    font-size: 13.5px;
-    text-align: right;
+    left: 9px;
+    top: 14px;
+    bottom: -32px;
+    width: 2px;
+    background: var(--amber);
   }
-  .pf-edu li span {
+  .edu-dot {
+    position: absolute;
+    left: 2px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 5px var(--sand);
+    z-index: 1;
+  }
+  .edu-c small {
     display: block;
-    font-size: 13.5px;
+    font: 600 12px/16px var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--grey);
-    margin-top: 2px;
+  }
+  .edu-c b {
+    display: block;
+    font: 600 19px/1.25 var(--sans);
+    letter-spacing: -0.015em;
+    margin-top: 4px;
+  }
+  .edu-c span {
+    display: block;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--stone);
+    margin-top: 3px;
+  }
+  .edu-hero {
+    padding-top: 6px;
+  }
+  .edu-hero .edu-dot {
+    left: -3px;
+    top: 30px;
+    width: 26px;
+    height: 26px;
+    background: var(--night);
+    box-shadow:
+      inset 0 0 0 7px var(--amber),
+      0 0 0 5px var(--sand);
+  }
+  .edu-hero .edu-c {
+    background: var(--night);
+    color: var(--cream-on-dark, #f6eee3);
+    border-radius: 24px;
+    padding: 24px 26px 26px;
+  }
+  .edu-hero .edu-c small {
+    color: var(--muted-d);
+  }
+  .edu-hero .edu-c b {
+    font-size: 17px;
+    color: var(--amber);
+  }
+  .edu-inst {
+    display: block;
+    font: 400 clamp(32px, 3.2vw, 44px) / 1.02 var(--serif);
+    letter-spacing: -0.01em;
+    color: var(--paper);
+    margin-top: 8px;
+  }
+  .edu-hero .edu-c span {
+    color: var(--muted-d);
+    margin-top: 6px;
+  }
+  .edu-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 7px 14px 7px 10px;
+    border-radius: 999px;
+    background: var(--amber);
+    color: var(--night);
+    font: 700 13px/18px var(--sans);
+    font-style: normal;
+    letter-spacing: 0.02em;
+  }
+  .edu-badge::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: var(--night);
+    clip-path: polygon(
+      50% 0%,
+      61% 35%,
+      98% 35%,
+      68% 57%,
+      79% 91%,
+      50% 70%,
+      21% 91%,
+      32% 57%,
+      2% 35%,
+      39% 35%
+    );
+  }
+  @media (max-width: 600px) {
+    .pf-edu {
+      padding: 24px 20px 24px;
+      border-radius: 24px;
+    }
+    .edu-n {
+      padding-left: 36px;
+    }
+    .edu-hero .edu-c {
+      padding: 20px 20px 22px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-edu .rv {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
   @media (min-width: 1101px) {
     .pf-tr:has(> .pf-edu) {
@@ -10592,6 +10705,12 @@ html.js .dp-home .rv.pre {
       grid-row: 2;
       align-self: start;
       margin-top: 26px;
+    }
+    /* The sticky photo column runs beside the education card too, so the
+       left side never leaves an empty gap next to it. */
+    .pf-tr:has(> .pf-edu) > .pf-tr-l {
+      grid-column: 1;
+      grid-row: 1 / 3;
     }
     .rg > .rgph {
       grid-column: 3;
