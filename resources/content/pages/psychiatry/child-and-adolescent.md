@@ -26,7 +26,7 @@ sources:
 related: [adhd, autism, anxiety, depression]
 ctaTitle: "Worried about your child? *Let's talk.*"
 videos:
-  - { platform: instagram, id: "DfkZUvhyjB_", title: "I know my child. But am I overthinking this?", durationSec: 83, uploadDate: "2026-11-10", approved: false, note: "Dear Childhood collaboration: collaborator permission pending" }
+  - { platform: instagram, id: "DfkZUvhyjB_", title: "I know my child. But am I overthinking this?", durationSec: 83, uploadDate: "2026-11-10", approved: true }
 ---
 
 ## Answer

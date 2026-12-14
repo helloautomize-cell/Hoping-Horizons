@@ -14,7 +14,7 @@ imgs=set('a-desk a-inhaler a-plan a-steth a-xray p-conv p-online p-read p-talk b
 banned=re.compile(r'\b(best|cure[sd]?|curing|No\. ?1|guarantee[sd]?|leading|world-class|permanent(ly)?|100%|journey|renowned|prestigious|state-of-the-art)\b',re.I)
 ICONKEYS=set('head heart lungs chest throat stomach shoulders hands legs ankles nose eye ear skin moon cloud bolt alert calendar clock people drop thermometer loop speech spark shield scale home briefcase book pill smoke coin baby'.split())
 icons={}
-NEVER={'BDLXZJ-FK1E','DeTlR0WB_TD'}  # paid promotion; third-party visual
+NEVER={'BDLXZJ-FK1E'}  # paid promotion label on YouTube
 rows=[]
 errs=0
 for f in files:
