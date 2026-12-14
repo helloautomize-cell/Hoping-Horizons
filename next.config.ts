@@ -23,8 +23,8 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async headers() {
-    // Third parties are allowlisted by purpose, not blanket: YouTube-nocookie
-    // and Maps only inside frames after a click, GA and Speed Insights only
+    // Third parties are allowlisted by purpose, not blanket: YouTube-nocookie,
+    // Instagram and Maps only inside frames after a click, GA and Speed Insights only
     // after consent scripts load them. wa.me is a link target, never a script.
     const csp = [
       "default-src 'self'",
@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
         process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""
       } https://www.googletagmanager.com https://va.vercel-scripts.com`,
       "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://va.vercel-scripts.com",
-      "frame-src https://www.youtube-nocookie.com https://www.google.com",
+      "frame-src https://www.youtube-nocookie.com https://www.instagram.com https://www.google.com",
       "upgrade-insecure-requests",
     ].join("; ");
     const security = [

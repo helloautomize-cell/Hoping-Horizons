@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { useEffect, useRef } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { GmapEmbed } from "@/components/ui/GmapEmbed";
@@ -830,6 +831,16 @@ export function ContactPage() {
               <b>Same clinic day</b>
               <p>Messages after hours are answered on the next clinic day.</p>
             </div>
+          </div>
+          <div className="soc-row rv">
+            <div>
+              <b>Follow along</b>
+              <p>
+                Short explainers from Dr. Pallavi and clinic news. Please do not
+                send medical questions or reports by social media messages.
+              </p>
+            </div>
+            <SocialLinks className="soc-labels" labels />
           </div>
         </div>
       </section>

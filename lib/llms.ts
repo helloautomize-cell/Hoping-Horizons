@@ -5,6 +5,8 @@
 import { CONTENT, type Doc } from "./content/load";
 import { DESIGNED_FAQS } from "./designed-faqs";
 import { siteConfig } from "./site-config";
+import { approvedVideos, clock, PLATFORM_LABEL, watchUrl } from "./social";
+import type { PageFrontmatter } from "./content/schema";
 
 const U = siteConfig.url;
 const A = siteConfig.address;
@@ -84,8 +86,29 @@ function questionsSection(): string {
 // External profiles (Google Business, Practo, socials) once confirmed.
 function profilesSection(): string {
   const profiles = [...siteConfig.googleProfiles, ...siteConfig.social];
-  if (!profiles.length) return "";
-  return `## Profiles\n\n${profiles.map((p) => `- ${p}`).join("\n")}\n`;
+  const sp = siteConfig.socialProfiles;
+  const socials = [
+    `- Instagram (Dr. Pallavi Rajhans): ${sp.instagram.url}`,
+    `- YouTube (${siteConfig.name}): ${sp.youtube.url}`,
+    `- Facebook (${siteConfig.name}): ${sp.facebook.url}`,
+  ];
+  return `## Profiles\n\n${[...profiles.map((p) => `- ${p}`), ...socials].join("\n")}\n`;
+}
+
+// Approved short videos embedded on condition and service pages.
+function videosSection(): string {
+  const lines: string[] = [];
+  for (const d of CONTENT) {
+    if (d.kind !== "page") continue;
+    const fm = d.data as PageFrontmatter;
+    for (const v of approvedVideos(fm.videos).embeds) {
+      lines.push(
+        `- ${v.title} (${PLATFORM_LABEL[v.platform]}, ${clock(v.durationSec)}), on ${U}${fm.url}: ${watchUrl(v)}`,
+      );
+    }
+  }
+  if (!lines.length) return "";
+  return `## Short videos by Dr. Pallavi Rajhans\n\nEducational explainers; they do not replace a consultation.\n\n${lines.join("\n")}\n`;
 }
 
 function section(title: string, docs: Doc[]): string {
@@ -122,6 +145,7 @@ export function llmsIndex(): string {
       section("Health library", byKind("library-post")),
       section("Legal", byKind("legal")),
       profilesSection(),
+      videosSection(),
     ]
       .filter(Boolean)
       .join("\n") +

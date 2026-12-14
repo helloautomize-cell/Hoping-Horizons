@@ -26,6 +26,10 @@ sources:
   - { org: "National Institute of Mental Health and Neurosciences (NIMHANS)", title: "National Mental Health Survey of India 2015 to 2016", year: 2016 }
 related: [anxiety, stress-and-burnout, therapy-and-counselling, insomnia]
 ctaTitle: "Depression is *treatable.* Start here."
+videos:
+  - { platform: instagram, id: "DXeWiPgDflP", title: "Depression can feel like emptiness, not only sadness", durationSec: 51, uploadDate: "2026-04-23", approved: true }
+  - { platform: instagram, id: "DafgePPBARM", title: "Feeling low every day? It may be more than stress", durationSec: 30, uploadDate: "2026-07-07", approved: true }
+  - { platform: instagram, id: "De1hoW5h1ox", title: "Recovery comes in small, achievable steps", durationSec: 64, uploadDate: "2026-10-23", approved: false, note: "Stored for later; not placed yet" }
 ---
 
 ## Answer

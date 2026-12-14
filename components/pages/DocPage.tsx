@@ -1,5 +1,6 @@
 "use client";
 
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 
@@ -70,6 +71,7 @@ export type DocData = {
   navLinks?: { href: string; label: string }[];
   howWorks?: ReactNode;
   trainingAside?: ReactNode;
+  follow?: boolean; // "Follow Dr. Pallavi" social row under the quote
   postTraining?: ReactNode;
   exBento?: boolean;
   publications?: ReactNode;
@@ -389,6 +391,18 @@ export function DocPage({ d }: { d: DocData }) {
               {d.full}
             </figcaption>
           </figure>
+          {d.follow ? (
+            <div className="soc-row rv">
+              <div>
+                <b>Follow {d.short}</b>
+                <p>
+                  Short, plain-language explainers on mental health. They do not
+                  replace a consultation.
+                </p>
+              </div>
+              <SocialLinks className="soc-labels" labels />
+            </div>
+          ) : null}
         </div>
       </section>
 

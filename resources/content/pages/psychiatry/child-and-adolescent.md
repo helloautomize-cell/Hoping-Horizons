@@ -25,6 +25,8 @@ sources:
   - { org: "NICE", title: "Depression in children and young people: identification and management (NG134)", year: 2019, url: "https://www.nice.org.uk/guidance/ng134" }
 related: [adhd, autism, anxiety, depression]
 ctaTitle: "Worried about your child? *Let's talk.*"
+videos:
+  - { platform: instagram, id: "DfkZUvhyjB_", title: "I know my child. But am I overthinking this?", durationSec: 83, uploadDate: "2026-11-10", approved: false, note: "Dear Childhood collaboration: collaborator permission pending" }
 ---
 
 ## Answer
