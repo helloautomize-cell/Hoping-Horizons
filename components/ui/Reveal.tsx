@@ -25,7 +25,9 @@ export function Reveal({
     <El
       id={id}
       ref={ref}
-      className={`rv${delay ? ` d${delay}` : ""}${inView ? "in" : ""}${className ? ` ${className}` : ""}`}
+      className={["rv", delay ? `d${delay}` : "", inView ? "in" : "", className]
+        .filter(Boolean)
+        .join(" ")}
     >
       {children}
     </El>
