@@ -34,7 +34,6 @@ Open http://localhost:3000.
 | `npm run typecheck`    | `tsc --noEmit`             |
 | `npm run format`       | Prettier write             |
 | `npm run format:check` | Prettier check             |
-| `npm run launch-check` | Pre-launch checklist       |
 
 ## Project layout
 
@@ -59,7 +58,6 @@ videos:
 - The player (`components/ui/SocialVideo.tsx`) is click to load: nothing is requested from Instagram or YouTube until the visitor taps Watch. YouTube plays from youtube-nocookie.com.
 - `poster` is optional, a doctor-approved image under `/public`. Never copy platform thumbnails or video files.
 - Approved players also emit VideoObject JSON-LD and appear in llms.txt.
-- Run `python3 tools/check-content.py` after editing page content.
 
 ## Indexing
 
