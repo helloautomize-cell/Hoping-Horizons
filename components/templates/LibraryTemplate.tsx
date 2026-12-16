@@ -139,7 +139,7 @@ export function LibraryIndexTemplate({ doc }: { doc: Doc }) {
 export function LibraryPostTemplate({ doc }: { doc: Doc }) {
   if (doc.kind !== "library-post") return null;
   const d = doc.data;
-  const blocks = parseTextBlocks(doc.body, { h3: Boolean(d.section) });
+  const blocks = parseTextBlocks(doc.body, { h3: true });
   const h1 = blocks.find((b) => b.t === "h1");
   const authorKey = doctorKey(d.author) ?? "pallavi";
   const author = siteConfig.doctors[authorKey];

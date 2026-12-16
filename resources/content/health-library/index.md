@@ -10,4 +10,5 @@ description: "Plain-language articles on mental health and lung health, written 
 Clear, careful articles about the mind and the lungs, written or reviewed by our doctors. They help you understand, and they do not replace a consultation.
 
 ## Articles
-- **Stress or anxiety? How to tell the difference** · Mind · By Dr. Pallavi Rajhans · 13 May 2025, updated November 2026 · 7 min read · /health-library/stress-vs-anxiety/
+
+Browse plain-language articles on anxiety, panic, depression, stress and lung health from the clinic's doctors.
