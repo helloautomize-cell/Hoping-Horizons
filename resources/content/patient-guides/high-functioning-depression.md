@@ -1,6 +1,7 @@
 ---
 title: "High-Functioning Depression: Signs in Working Adults"
-url: /health-library/high-functioning-depression/
+url: /patient-guides/high-functioning-depression/
+section: guides
 category: Mind
 topic: "Depression"
 icon: briefcase
@@ -140,7 +141,7 @@ Depression usually develops from a combination of factors.
 - Loneliness, including after moving cities for work
 - Financial strain
 - Lack of sleep and exercise
-- Seasonal change, with some people noticing a dip every winter (see [Seasonal Mood Changes: Does Delhi's Winter Affect Your Mood?](/health-library/seasonal-mood-changes-delhi-winter/))
+- Seasonal change, with some people noticing a dip every winter (see [Seasonal Mood Changes: Does Delhi's Winter Affect Your Mood?](/patient-guides/seasonal-mood-changes-delhi-winter/))
 
 ### Physical causes that can mimic depression
 
@@ -156,10 +157,10 @@ Anyone can develop depression. Patterns seen often include:
 - Doctors, lawyers, engineers and others in demanding careers
 - Students and young adults under exam or career pressure
 - Mothers balancing work and home, and new mothers
-- Men, who may express depression as anger, overwork or drinking rather than sadness (see [Depression in Men: Why It Often Looks Like Anger or Overwork](/health-library/depression-in-men/))
+- Men, who may express depression as anger, overwork or drinking rather than sadness (see [Depression in Men: Why It Often Looks Like Anger or Overwork](/patient-guides/depression-in-men/))
 - People caring for a sick family member
 - People with chronic illness
-- Older adults, whose low mood is often mistaken for ageing (see [Depression in the Elderly: Signs Families in India Often Miss](/health-library/depression-in-elderly/))
+- Older adults, whose low mood is often mistaken for ageing (see [Depression in the Elderly: Signs Families in India Often Miss](/patient-guides/depression-in-elderly/))
 
 ## Why It Matters to Get Help
 
@@ -248,7 +249,7 @@ After recovery, depression can return, especially during stressful periods. Rela
 - Keeping healthy routines
 - Returning for a review early if symptoms come back
 
-Read more: [Can Depression Come Back? Relapse and How to Prevent It](/health-library/depression-relapse-prevention/).
+Read more: [Can Depression Come Back? Relapse and How to Prevent It](/patient-guides/depression-relapse-prevention/).
 
 ## How Family and Colleagues Can Help
 
@@ -261,7 +262,7 @@ People with high-functioning depression often hide it well. If you notice someon
 - Be patient, because recovery takes time
 - Take any mention of hopelessness or self-harm seriously
 
-Read more: [Supporting a Family Member With Depression Without Burning Out](/health-library/supporting-family-member-with-depression/).
+Read more: [Supporting a Family Member With Depression Without Burning Out](/patient-guides/supporting-family-member-with-depression/).
 
 ## When to See a Psychiatrist
 
@@ -345,5 +346,5 @@ It can. Without support, long-term depression may deepen, especially after a maj
 - [Stress and burnout](/psychiatry/stress-and-burnout/)
 - [Psychiatric assessment](/psychiatry/psychiatric-assessment/)
 - [Therapy and counselling](/psychiatry/therapy-and-counselling/)
-- [Can Depression Come Back? Relapse and How to Prevent It](/health-library/depression-relapse-prevention/)
-- [Supporting a Family Member With Depression Without Burning Out](/health-library/supporting-family-member-with-depression/)
+- [Can Depression Come Back? Relapse and How to Prevent It](/patient-guides/depression-relapse-prevention/)
+- [Supporting a Family Member With Depression Without Burning Out](/patient-guides/supporting-family-member-with-depression/)

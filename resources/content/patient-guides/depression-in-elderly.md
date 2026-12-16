@@ -1,6 +1,7 @@
 ---
 title: "Depression in the Elderly: Signs Families Often Miss"
-url: /health-library/depression-in-elderly/
+url: /patient-guides/depression-in-elderly/
+section: guides
 category: Mind
 topic: "Depression"
 icon: clock
@@ -14,7 +15,7 @@ description: "Depression in the elderly is often mistaken for ageing. Learn the 
 
 # Depression in the Elderly: Signs Families in India Often Miss
 
-When an older parent becomes quiet, tired or uninterested in things, families often assume it is just age. But depression is not a normal part of ageing. It is common in older adults, often missed, and very treatable. Knowing how it can look in later life helps families seek the right assessment. The broader guide is [High-Functioning Depression: Hidden Depression in Working Adults](/health-library/high-functioning-depression/).
+When an older parent becomes quiet, tired or uninterested in things, families often assume it is just age. But depression is not a normal part of ageing. It is common in older adults, often missed, and very treatable. Knowing how it can look in later life helps families seek the right assessment. The broader guide is [High-Functioning Depression: Hidden Depression in Working Adults](/patient-guides/high-functioning-depression/).
 
 ## Quick answer
 
@@ -121,6 +122,6 @@ Loneliness is a major risk factor for depression in older adults. Regular social
 
 - [Depression](/psychiatry/depression/)
 - [Psychiatric assessment](/psychiatry/psychiatric-assessment/)
-- [High-Functioning Depression: Hidden Depression in Working Adults](/health-library/high-functioning-depression/)
-- [Supporting a Family Member With Depression Without Burning Out](/health-library/supporting-family-member-with-depression/)
+- [High-Functioning Depression: Hidden Depression in Working Adults](/patient-guides/high-functioning-depression/)
+- [Supporting a Family Member With Depression Without Burning Out](/patient-guides/supporting-family-member-with-depression/)
 - [Dr. Pallavi Rajhans](/doctors/dr-pallavi-rajhans/)

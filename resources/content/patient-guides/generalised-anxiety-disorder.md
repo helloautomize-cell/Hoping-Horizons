@@ -1,6 +1,7 @@
 ---
 title: "Generalised Anxiety Disorder: When Worry Never Switches Off"
-url: /health-library/generalised-anxiety-disorder/
+url: /patient-guides/generalised-anxiety-disorder/
+section: guides
 category: Mind
 topic: "Anxiety and panic"
 icon: loop
@@ -14,7 +15,7 @@ description: "Generalised anxiety disorder (GAD) means constant, hard-to-control
 
 # Generalised Anxiety Disorder: When Worry Never Switches Off
 
-Some people seem to worry about everything: health, money, family, work, the future. When the worry is constant, hard to control and starts to affect sleep, work and health, it may be generalised anxiety disorder (GAD). Recognising the pattern matters because GAD is treatable. The broader guide is [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/health-library/types-of-anxiety-disorders/).
+Some people seem to worry about everything: health, money, family, work, the future. When the worry is constant, hard to control and starts to affect sleep, work and health, it may be generalised anxiety disorder (GAD). Recognising the pattern matters because GAD is treatable. The broader guide is [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/patient-guides/types-of-anxiety-disorders/).
 
 ## Quick answer
 
@@ -139,6 +140,6 @@ Worry time is a CBT technique where you set aside a short, fixed period each day
 
 - [Anxiety and panic](/psychiatry/anxiety/)
 - [Therapy and counselling](/psychiatry/therapy-and-counselling/)
-- [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/health-library/types-of-anxiety-disorders/)
-- [Health Anxiety: When Worry About Illness Takes Over](/health-library/health-anxiety/)
+- [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/patient-guides/types-of-anxiety-disorders/)
+- [Health Anxiety: When Worry About Illness Takes Over](/patient-guides/health-anxiety/)
 - [How Long Do Antidepressants Take to Work?](/patient-guides/how-long-antidepressants-take-to-work/)

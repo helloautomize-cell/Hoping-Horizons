@@ -1,6 +1,7 @@
 ---
 title: "Types of Anxiety Disorders: GAD, Panic, Social, Health"
-url: /health-library/types-of-anxiety-disorders/
+url: /patient-guides/types-of-anxiety-disorders/
+section: guides
 category: Mind
 topic: "Anxiety and panic"
 icon: head
@@ -61,7 +62,7 @@ People with GAD often describe themselves as "born worriers". The worry jumps fr
 
 GAD tends to fluctuate, often getting worse during stressful periods. It responds well to CBT and, where needed, medicine.
 
-Read more: [Generalised Anxiety Disorder: When Worry Never Switches Off](/health-library/generalised-anxiety-disorder/).
+Read more: [Generalised Anxiety Disorder: When Worry Never Switches Off](/patient-guides/generalised-anxiety-disorder/).
 
 ## Panic Disorder
 
@@ -83,7 +84,7 @@ Panic disorder responds very well to CBT, which teaches people to understand bod
 
 Chest pain and breathlessness always deserve medical attention, especially in older adults or people with heart risk factors. Panic attacks can feel exactly like a heart attack. If you are unsure, call 112 or go to an emergency department. Once heart and lung causes are ruled out, panic can be treated with confidence.
 
-Read more: [Panic Attack or Heart Attack? How to Tell the Difference](/health-library/panic-attack-or-heart-attack/).
+Read more: [Panic Attack or Heart Attack? How to Tell the Difference](/patient-guides/panic-attack-or-heart-attack/).
 
 ## Social Anxiety Disorder
 
@@ -104,7 +105,7 @@ Physical signs include blushing, sweating, trembling, a shaky voice and a racing
 
 CBT for social anxiety is effective. It works on fearful predictions, self-focused attention and avoidance. Medicine may help too.
 
-Read more: [Social Anxiety vs Shyness: Signs You May Need Help](/health-library/social-anxiety-vs-shyness/).
+Read more: [Social Anxiety vs Shyness: Signs You May Need Help](/patient-guides/social-anxiety-vs-shyness/).
 
 ## Health Anxiety (Illness Anxiety)
 
@@ -114,7 +115,7 @@ A person with health anxiety may check their body often, search symptoms online 
 
 Health anxiety can follow a frightening illness in the family, a past health scare or a period of stress. It is treatable with CBT, which helps break the cycle of checking and reassurance-seeking.
 
-Read more: [Health Anxiety: When Worry About Illness Takes Over](/health-library/health-anxiety/).
+Read more: [Health Anxiety: When Worry About Illness Takes Over](/patient-guides/health-anxiety/).
 
 ## Specific Phobias
 
@@ -222,7 +223,7 @@ These do not replace treatment for an anxiety disorder, but they help:
 - Staying connected with supportive people
 - Gradually returning to activities you have been avoiding
 
-For step-by-step help during an attack, read [5-4-3-2-1 Grounding and Other Ways to Calm a Panic Attack](/health-library/grounding-techniques-panic-attack/).
+For step-by-step help during an attack, read [5-4-3-2-1 Grounding and Other Ways to Calm a Panic Attack](/patient-guides/grounding-techniques-panic-attack/).
 
 ## Anxiety in Different Groups
 
@@ -339,6 +340,6 @@ Yes. Children and teenagers can have separation anxiety, social anxiety, phobias
 - [Anxiety and panic](/psychiatry/anxiety/)
 - [Therapy and counselling](/psychiatry/therapy-and-counselling/)
 - [Dr. Pallavi Rajhans](/doctors/dr-pallavi-rajhans/)
-- [Panic Attack or Heart Attack? How to Tell the Difference](/health-library/panic-attack-or-heart-attack/)
-- [Generalised Anxiety Disorder: When Worry Never Switches Off](/health-library/generalised-anxiety-disorder/)
+- [Panic Attack or Heart Attack? How to Tell the Difference](/patient-guides/panic-attack-or-heart-attack/)
+- [Generalised Anxiety Disorder: When Worry Never Switches Off](/patient-guides/generalised-anxiety-disorder/)
 - [Stress or anxiety? How to tell the difference](/health-library/stress-vs-anxiety/)

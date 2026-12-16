@@ -1,6 +1,7 @@
 ---
 title: "Social Anxiety vs Shyness: Signs You May Need Help"
-url: /health-library/social-anxiety-vs-shyness/
+url: /patient-guides/social-anxiety-vs-shyness/
+section: guides
 category: Mind
 topic: "Anxiety and panic"
 icon: people
@@ -14,7 +15,7 @@ description: "Social anxiety vs shyness: how to tell normal shyness from social 
 
 # Social Anxiety vs Shyness: Signs You May Need Help
 
-Many people describe themselves as shy. Shyness is a normal personality trait. Social anxiety disorder is something more: an intense fear of being judged that can make ordinary situations feel unbearable. Knowing where shyness ends and social anxiety begins can help you decide whether support would be useful. It is part of the wider guide [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/health-library/types-of-anxiety-disorders/).
+Many people describe themselves as shy. Shyness is a normal personality trait. Social anxiety disorder is something more: an intense fear of being judged that can make ordinary situations feel unbearable. Knowing where shyness ends and social anxiety begins can help you decide whether support would be useful. It is part of the wider guide [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/patient-guides/types-of-anxiety-disorders/).
 
 ## Quick answer
 
@@ -120,5 +121,5 @@ Not always. Many people improve with CBT alone. Medicine may help those with mor
 - [Anxiety and panic](/psychiatry/anxiety/)
 - [Therapy and counselling](/psychiatry/therapy-and-counselling/)
 - [Psychiatric assessment](/psychiatry/psychiatric-assessment/)
-- [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/health-library/types-of-anxiety-disorders/)
-- [Generalised Anxiety Disorder: When Worry Never Switches Off](/health-library/generalised-anxiety-disorder/)
+- [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/patient-guides/types-of-anxiety-disorders/)
+- [Generalised Anxiety Disorder: When Worry Never Switches Off](/patient-guides/generalised-anxiety-disorder/)

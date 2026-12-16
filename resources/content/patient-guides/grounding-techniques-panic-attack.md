@@ -1,6 +1,7 @@
 ---
 title: "5-4-3-2-1 Grounding and Other Ways to Calm a Panic Attack"
-url: /health-library/grounding-techniques-panic-attack/
+url: /patient-guides/grounding-techniques-panic-attack/
+section: guides
 category: Mind
 topic: "Anxiety and panic"
 icon: hands
@@ -14,7 +15,7 @@ description: "How to calm a panic attack using the 5-4-3-2-1 grounding technique
 
 # 5-4-3-2-1 Grounding and Other Ways to Calm a Panic Attack
 
-During a panic attack, the mind races and the body feels out of control. Simple techniques can help you ride out the attack and feel more in charge. Below are the 5-4-3-2-1 method, slow breathing and a few other practical tools, along with signs that it is time to seek professional help. For the wider picture, see [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/health-library/types-of-anxiety-disorders/).
+During a panic attack, the mind races and the body feels out of control. Simple techniques can help you ride out the attack and feel more in charge. Below are the 5-4-3-2-1 method, slow breathing and a few other practical tools, along with signs that it is time to seek professional help. For the wider picture, see [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/patient-guides/types-of-anxiety-disorders/).
 
 ## Quick answer
 
@@ -22,7 +23,7 @@ The 5-4-3-2-1 technique uses your senses to bring attention back to the present:
 
 ## First, a Safety Note
 
-If you have never had a panic attack before, have heart risk factors, or have chest pain that spreads or does not settle, call 112. Once a doctor has ruled out a heart or lung cause, the techniques below can be used with confidence. [Panic Attack or Heart Attack? How to Tell the Difference](/health-library/panic-attack-or-heart-attack/) explains the usual differences.
+If you have never had a panic attack before, have heart risk factors, or have chest pain that spreads or does not settle, call 112. Once a doctor has ruled out a heart or lung cause, the techniques below can be used with confidence. [Panic Attack or Heart Attack? How to Tell the Difference](/patient-guides/panic-attack-or-heart-attack/) explains the usual differences.
 
 ## The 5-4-3-2-1 Grounding Technique
 
@@ -125,6 +126,6 @@ For most people, yes, once heart problems are ruled out. Exercise can reduce anx
 
 - [Anxiety and panic](/psychiatry/anxiety/)
 - [Are these panic attack symptoms?](/answers/panic-attack-symptoms/)
-- [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/health-library/types-of-anxiety-disorders/)
-- [Panic Attack or Heart Attack? How to Tell the Difference](/health-library/panic-attack-or-heart-attack/)
-- [Health Anxiety: When Worry About Illness Takes Over](/health-library/health-anxiety/)
+- [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/patient-guides/types-of-anxiety-disorders/)
+- [Panic Attack or Heart Attack? How to Tell the Difference](/patient-guides/panic-attack-or-heart-attack/)
+- [Health Anxiety: When Worry About Illness Takes Over](/patient-guides/health-anxiety/)

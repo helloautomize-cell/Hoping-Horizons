@@ -1,6 +1,7 @@
 ---
 title: "How to Support a Family Member With Depression"
-url: /health-library/supporting-family-member-with-depression/
+url: /patient-guides/supporting-family-member-with-depression/
+section: guides
 category: Mind
 topic: "Depression"
 icon: speech
@@ -14,7 +15,7 @@ description: "How to support a family member with depression: what to say, what 
 
 # Supporting a Family Member With Depression Without Burning Out
 
-When someone you love has depression, you may feel worried, helpless, frustrated or exhausted, sometimes all in one day. Your support can make a real difference, but you cannot carry everything alone. The aim is not to become their therapist; it is to support treatment, notice warning signs and protect your own health. This sits alongside [High-Functioning Depression: Hidden Depression in Working Adults](/health-library/high-functioning-depression/).
+When someone you love has depression, you may feel worried, helpless, frustrated or exhausted, sometimes all in one day. Your support can make a real difference, but you cannot carry everything alone. The aim is not to become their therapist; it is to support treatment, notice warning signs and protect your own health. This sits alongside [High-Functioning Depression: Hidden Depression in Working Adults](/patient-guides/high-functioning-depression/).
 
 ## Quick answer
 
@@ -67,7 +68,7 @@ It is natural to want to manage everything for someone you love. But depression 
 - Saying they are a burden
 - Giving away belongings or saying goodbye
 - Sudden calm after a period of deep depression
-- In men, a sharp rise in drinking, anger or reckless behaviour (see [Depression in Men: Why It Often Looks Like Anger or Overwork](/health-library/depression-in-men/))
+- In men, a sharp rise in drinking, anger or reckless behaviour (see [Depression in Men: Why It Often Looks Like Anger or Overwork](/patient-guides/depression-in-men/))
 - Stopping eating or drinking
 
 If you notice these, do not leave them alone if you think they are at immediate risk. Call Tele-MANAS on 14416 (free, 24x7) or 112, or go to the nearest emergency department. Asking someone directly whether they are thinking of suicide does not put the idea in their head and can open a conversation.
@@ -121,6 +122,6 @@ With the patient's consent, family members can often join part of the appointmen
 
 - [Depression](/psychiatry/depression/)
 - [Therapy and counselling](/psychiatry/therapy-and-counselling/)
-- [High-Functioning Depression: Hidden Depression in Working Adults](/health-library/high-functioning-depression/)
-- [Depression in Men: Why It Often Looks Like Anger or Overwork](/health-library/depression-in-men/)
-- [Depression in the Elderly: Signs Families Often Miss](/health-library/depression-in-elderly/)
+- [High-Functioning Depression: Hidden Depression in Working Adults](/patient-guides/high-functioning-depression/)
+- [Depression in Men: Why It Often Looks Like Anger or Overwork](/patient-guides/depression-in-men/)
+- [Depression in the Elderly: Signs Families Often Miss](/patient-guides/depression-in-elderly/)

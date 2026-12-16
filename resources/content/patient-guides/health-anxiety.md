@@ -1,6 +1,7 @@
 ---
 title: "Health Anxiety: When Worry About Illness Takes Over"
-url: /health-library/health-anxiety/
+url: /patient-guides/health-anxiety/
+section: guides
 category: Mind
 topic: "Anxiety and panic"
 icon: shield
@@ -14,7 +15,7 @@ description: "Health anxiety means persistent fear of serious illness despite re
 
 # Health Anxiety: When Worry About Illness Takes Over
 
-Most people worry about their health sometimes, especially after a scare or a family illness. Health anxiety is different. The worry becomes constant, reassurance never lasts, and checking or searching symptoms can take over the day. Understanding how this cycle works is the first step towards breaking it. The broader guide is [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/health-library/types-of-anxiety-disorders/).
+Most people worry about their health sometimes, especially after a scare or a family illness. Health anxiety is different. The worry becomes constant, reassurance never lasts, and checking or searching symptoms can take over the day. Understanding how this cycle works is the first step towards breaking it. The broader guide is [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/patient-guides/types-of-anxiety-disorders/).
 
 ## Quick answer
 
@@ -46,7 +47,7 @@ Online searches often make things worse because rare, serious causes appear alon
 - Stressful life periods
 - Health news or social media coverage of illness
 
-Health anxiety can occur alongside panic disorder, generalised anxiety, OCD or depression. When frightening body sensations come in sudden surges, panic may be part of the picture (see [Panic Attack or Heart Attack? How to Tell the Difference](/health-library/panic-attack-or-heart-attack/)).
+Health anxiety can occur alongside panic disorder, generalised anxiety, OCD or depression. When frightening body sensations come in sudden surges, panic may be part of the picture (see [Panic Attack or Heart Attack? How to Tell the Difference](/patient-guides/panic-attack-or-heart-attack/)).
 
 ## Is It Health Anxiety or a Real Illness?
 
@@ -115,6 +116,6 @@ Many people improve with CBT alone. Medicine may be suggested for more severe he
 
 - [Anxiety and panic](/psychiatry/anxiety/)
 - [Therapy and counselling](/psychiatry/therapy-and-counselling/)
-- [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/health-library/types-of-anxiety-disorders/)
-- [Panic Attack or Heart Attack? How to Tell the Difference](/health-library/panic-attack-or-heart-attack/)
-- [Generalised Anxiety Disorder: When Worry Never Switches Off](/health-library/generalised-anxiety-disorder/)
+- [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/patient-guides/types-of-anxiety-disorders/)
+- [Panic Attack or Heart Attack? How to Tell the Difference](/patient-guides/panic-attack-or-heart-attack/)
+- [Generalised Anxiety Disorder: When Worry Never Switches Off](/patient-guides/generalised-anxiety-disorder/)

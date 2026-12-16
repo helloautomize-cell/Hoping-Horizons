@@ -1,6 +1,7 @@
 ---
 title: "Seasonal Mood Changes: Does Delhi's Winter Affect Your Mood?"
-url: /health-library/seasonal-mood-changes-delhi-winter/
+url: /patient-guides/seasonal-mood-changes-delhi-winter/
+section: guides
 category: Mind
 topic: "Depression"
 icon: cloud
@@ -14,7 +15,7 @@ description: "Seasonal mood changes in Delhi's winter: how shorter days, smog an
 
 # Seasonal Mood Changes: Does Delhi's Winter Affect Your Mood?
 
-Many people in Delhi notice they feel heavier, sleepier and less motivated in winter. Shorter days, foggy mornings, smog that keeps people indoors and colder weather all change daily routines. For some, these changes go beyond the winter blues and become seasonal depression. Understanding the pattern makes it easier to act early, especially in Delhi, where smog can keep people indoors. It is part of [High-Functioning Depression: Hidden Depression in Working Adults](/health-library/high-functioning-depression/).
+Many people in Delhi notice they feel heavier, sleepier and less motivated in winter. Shorter days, foggy mornings, smog that keeps people indoors and colder weather all change daily routines. For some, these changes go beyond the winter blues and become seasonal depression. Understanding the pattern makes it easier to act early, especially in Delhi, where smog can keep people indoors. It is part of [High-Functioning Depression: Hidden Depression in Working Adults](/patient-guides/high-functioning-depression/).
 
 ## Quick answer
 
@@ -123,6 +124,6 @@ People with a clear yearly pattern may benefit from starting preventive steps or
 
 - [Depression](/psychiatry/depression/)
 - [Mind and lungs](/mind-and-lungs/)
-- [High-Functioning Depression: Hidden Depression in Working Adults](/health-library/high-functioning-depression/)
+- [High-Functioning Depression: Hidden Depression in Working Adults](/patient-guides/high-functioning-depression/)
 - [Delhi Air Pollution and Your Lungs: A Practical Protection Guide](/patient-guides/delhi-air-pollution-and-lungs/)
 - [AQI Explained: What Each Level Means for Your Lungs](/patient-guides/aqi-explained-lungs/)

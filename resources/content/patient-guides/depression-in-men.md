@@ -1,6 +1,7 @@
 ---
 title: "Depression in Men: Why It Often Looks Like Anger or Overwork"
-url: /health-library/depression-in-men/
+url: /patient-guides/depression-in-men/
+section: guides
 category: Mind
 topic: "Depression"
 icon: shoulders
@@ -14,7 +15,7 @@ description: "Depression in men often shows as anger, irritability, overwork or 
 
 # Depression in Men: Why It Often Looks Like Anger or Overwork
 
-Depression affects men and women, but it often looks different in men. Many men do not say they feel sad. Instead, they become irritable, work longer hours, drink more or withdraw. Because these signs do not match the usual picture, depression in men is often missed. Recognising this pattern matters, because treatment works and many men delay help for years. It is part of the wider guide [High-Functioning Depression: Hidden Depression in Working Adults](/health-library/high-functioning-depression/).
+Depression affects men and women, but it often looks different in men. Many men do not say they feel sad. Instead, they become irritable, work longer hours, drink more or withdraw. Because these signs do not match the usual picture, depression in men is often missed. Recognising this pattern matters, because treatment works and many men delay help for years. It is part of the wider guide [High-Functioning Depression: Hidden Depression in Working Adults](/patient-guides/high-functioning-depression/).
 
 ## Quick answer
 
@@ -88,7 +89,7 @@ A first psychiatry visit is a private conversation, not an interrogation. The ps
 - Avoid labels like "weak" or "lazy"
 - Offer practical help to book an appointment
 
-Read more: [Supporting a Family Member With Depression Without Burning Out](/health-library/supporting-family-member-with-depression/).
+Read more: [Supporting a Family Member With Depression Without Burning Out](/patient-guides/supporting-family-member-with-depression/).
 
 ## Key Takeaways
 
@@ -128,5 +129,5 @@ Consultations are confidential. Your employer will not be informed unless you ch
 - [Depression](/psychiatry/depression/)
 - [Addiction and de-addiction](/psychiatry/addiction/)
 - [Dr. Pallavi Rajhans](/doctors/dr-pallavi-rajhans/)
-- [High-Functioning Depression: Hidden Depression in Working Adults](/health-library/high-functioning-depression/)
-- [Supporting a Family Member With Depression Without Burning Out](/health-library/supporting-family-member-with-depression/)
+- [High-Functioning Depression: Hidden Depression in Working Adults](/patient-guides/high-functioning-depression/)
+- [Supporting a Family Member With Depression Without Burning Out](/patient-guides/supporting-family-member-with-depression/)

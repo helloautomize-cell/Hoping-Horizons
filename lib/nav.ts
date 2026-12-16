@@ -274,6 +274,28 @@ export const REDIRECTS: Record<string, string> = {
   "/2025/05/13/": "/health-library/",
   "/what-is-the-difference-between-stress-and-anxiety/":
     "/health-library/stress-vs-anxiety/",
+  "/health-library/types-of-anxiety-disorders/":
+    "/patient-guides/types-of-anxiety-disorders/",
+  "/health-library/panic-attack-or-heart-attack/":
+    "/patient-guides/panic-attack-or-heart-attack/",
+  "/health-library/health-anxiety/": "/patient-guides/health-anxiety/",
+  "/health-library/grounding-techniques-panic-attack/":
+    "/patient-guides/grounding-techniques-panic-attack/",
+  "/health-library/social-anxiety-vs-shyness/":
+    "/patient-guides/social-anxiety-vs-shyness/",
+  "/health-library/generalised-anxiety-disorder/":
+    "/patient-guides/generalised-anxiety-disorder/",
+  "/health-library/high-functioning-depression/":
+    "/patient-guides/high-functioning-depression/",
+  "/health-library/depression-relapse-prevention/":
+    "/patient-guides/depression-relapse-prevention/",
+  "/health-library/depression-in-men/": "/patient-guides/depression-in-men/",
+  "/health-library/depression-in-elderly/":
+    "/patient-guides/depression-in-elderly/",
+  "/health-library/supporting-family-member-with-depression/":
+    "/patient-guides/supporting-family-member-with-depression/",
+  "/health-library/seasonal-mood-changes-delhi-winter/":
+    "/patient-guides/seasonal-mood-changes-delhi-winter/",
 };
 
 // Old demo URLs that answer 410 Gone (author, category, demo pages).

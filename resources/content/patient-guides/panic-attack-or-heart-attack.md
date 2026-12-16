@@ -1,6 +1,7 @@
 ---
 title: "Panic Attack or Heart Attack? How to Tell the Difference"
-url: /health-library/panic-attack-or-heart-attack/
+url: /patient-guides/panic-attack-or-heart-attack/
+section: guides
 category: Mind
 topic: "Anxiety and panic"
 icon: heart
@@ -14,7 +15,7 @@ description: "Panic attack or heart attack? Key differences in chest pain, timin
 
 # Panic Attack or Heart Attack? How to Tell the Difference
 
-A panic attack can feel so physical that many people are sure they are having a heart attack. Chest pain, a pounding heart, breathlessness, sweating and a sense of doom are common to both. Because the overlap is real, chest pain should never be dismissed as "just anxiety". Once the heart has been checked, understanding the usual patterns can make the next episode less frightening. The wider picture is covered in [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/health-library/types-of-anxiety-disorders/).
+A panic attack can feel so physical that many people are sure they are having a heart attack. Chest pain, a pounding heart, breathlessness, sweating and a sense of doom are common to both. Because the overlap is real, chest pain should never be dismissed as "just anxiety". Once the heart has been checked, understanding the usual patterns can make the next episode less frightening. The wider picture is covered in [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/patient-guides/types-of-anxiety-disorders/).
 
 ## Quick answer
 
@@ -88,7 +89,7 @@ Once a heart problem has been ruled out:
 - Ground yourself using your senses, such as naming things you can see
 - Stay where you are if safe, rather than running away
 
-Read more: [5-4-3-2-1 Grounding and Other Ways to Calm a Panic Attack](/health-library/grounding-techniques-panic-attack/).
+Read more: [5-4-3-2-1 Grounding and Other Ways to Calm a Panic Attack](/patient-guides/grounding-techniques-panic-attack/).
 
 ## Key Takeaways
 
@@ -128,6 +129,6 @@ After heart and lung causes are ruled out, a psychiatrist can assess panic attac
 - [Anxiety and panic](/psychiatry/anxiety/)
 - [Dr. Pallavi Rajhans](/doctors/dr-pallavi-rajhans/)
 - [Are these panic attack symptoms?](/answers/panic-attack-symptoms/)
-- [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/health-library/types-of-anxiety-disorders/)
-- [5-4-3-2-1 Grounding and Other Ways to Calm a Panic Attack](/health-library/grounding-techniques-panic-attack/)
-- [Health Anxiety: When Worry About Illness Takes Over](/health-library/health-anxiety/)
+- [Types of Anxiety Disorders: GAD, Panic, Social and Health Anxiety](/patient-guides/types-of-anxiety-disorders/)
+- [5-4-3-2-1 Grounding and Other Ways to Calm a Panic Attack](/patient-guides/grounding-techniques-panic-attack/)
+- [Health Anxiety: When Worry About Illness Takes Over](/patient-guides/health-anxiety/)

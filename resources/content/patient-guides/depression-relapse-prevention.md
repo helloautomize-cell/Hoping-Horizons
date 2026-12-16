@@ -1,6 +1,7 @@
 ---
 title: "Can Depression Come Back? Relapse and How to Prevent It"
-url: /health-library/depression-relapse-prevention/
+url: /patient-guides/depression-relapse-prevention/
+section: guides
 category: Mind
 topic: "Depression"
 icon: calendar
@@ -14,7 +15,7 @@ description: "Can depression come back after treatment? Learn why relapse happen
 
 # Can Depression Come Back? Relapse and How to Prevent It
 
-Recovering from depression is a real relief, and it is natural to worry that it might return. Depression can come back, but there is a lot you can do to lower the risk and catch it early. Knowing why relapse happens, which warning signs matter and how to build a prevention plan can make recovery feel less fragile. [High-Functioning Depression: Hidden Depression in Working Adults](/health-library/high-functioning-depression/) is the main guide in this series.
+Recovering from depression is a real relief, and it is natural to worry that it might return. Depression can come back, but there is a lot you can do to lower the risk and catch it early. Knowing why relapse happens, which warning signs matter and how to build a prevention plan can make recovery feel less fragile. [High-Functioning Depression: Hidden Depression in Working Adults](/patient-guides/high-functioning-depression/) is the main guide in this series.
 
 ## Quick answer
 
@@ -121,6 +122,6 @@ Contact your psychiatrist early and use your relapse prevention plan. Acting qui
 
 - [Depression](/psychiatry/depression/)
 - [Medicine review](/psychiatry/medication-review/)
-- [High-Functioning Depression: Hidden Depression in Working Adults](/health-library/high-functioning-depression/)
-- [Supporting a Family Member With Depression Without Burning Out](/health-library/supporting-family-member-with-depression/)
+- [High-Functioning Depression: Hidden Depression in Working Adults](/patient-guides/high-functioning-depression/)
+- [Supporting a Family Member With Depression Without Burning Out](/patient-guides/supporting-family-member-with-depression/)
 - [Can I Stop Psychiatric Medicine Suddenly? What to Know](/patient-guides/stopping-psychiatric-medicine-suddenly/)
