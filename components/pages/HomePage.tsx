@@ -2628,19 +2628,19 @@ export default function HomePage() {
         <div className="w">
           <div className="sec-head rv">
             <div>
-              <span className="kicker">Health library</span>
+              <span className="kicker">Patient guides</span>
               <h2 className="h2" id="lb-h">
                 Plain explanations, written by our{" "}
                 <span className="it">doctors</span>
               </h2>
             </div>
             <p className="lede">
-              Short, reviewed articles to help you understand what you are
+              Practical, reviewed guides to help you understand what you are
               feeling.
             </p>
           </div>
           <div className="lgrid">
-            <Link className="post rv" href="/health-library/stress-vs-anxiety/">
+            <Link className="post rv" href="/patient-guides/stress-vs-anxiety/">
               <div className="cov k1">
                 <img
                   src="/images/scenes/b-journal.jpg"
@@ -2654,7 +2654,7 @@ export default function HomePage() {
                 Dr. Pallavi Rajhans · 13 May 2025 · 6 min read
               </span>
             </Link>
-            <Link className="post rv" href="/health-library/">
+            <Link className="post rv" href="/patient-guides/">
               <div className="cov k2">
                 <img
                   src="/images/scenes/b-spacer.jpg"
@@ -2666,7 +2666,7 @@ export default function HomePage() {
               <h3>Using your inhaler the right way</h3>
               <span className="meta">Dr. Anish Kumar · draft for review</span>
             </Link>
-            <Link className="post rv" href="/health-library/">
+            <Link className="post rv" href="/patient-guides/">
               <div className="cov k3">
                 <img
                   src="/images/scenes/b-sleep.jpg"

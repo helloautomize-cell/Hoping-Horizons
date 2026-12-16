@@ -1,6 +1,7 @@
 ---
 title: "Stress or anxiety? How to tell the difference"
-url: /health-library/stress-vs-anxiety/
+url: /patient-guides/stress-vs-anxiety/
+section: guides
 category: Mind
 author: dr-pallavi-rajhans
 reviewer: dr-pallavi-rajhans

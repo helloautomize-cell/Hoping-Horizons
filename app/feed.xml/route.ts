@@ -32,8 +32,8 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>${esc(siteConfig.name)} health library</title>
-<link>${siteConfig.url}/health-library/</link>
+<title>${esc(siteConfig.name)} patient guides</title>
+<link>${siteConfig.url}/patient-guides/</link>
 <atom:link href="${siteConfig.url}/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Patient-friendly health articles from ${esc(siteConfig.name)}, ${siteConfig.address.area}, ${siteConfig.address.city}.</description>
 <language>en-in</language>

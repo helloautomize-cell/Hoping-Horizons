@@ -85,7 +85,7 @@ Yes. Feeling comfortable matters. Tell us, and we will change the approach or he
 Yes. Dr. Pallavi has pursued additional professional coursework in Cognitive Behavioural Therapy (CBT) through the Beck Institute, Philadelphia. Our clinical psychologists offer therapy too. Sessions usually last 45 to 50 minutes.
 
 ### What if I am not ready to see someone yet?
-That is okay. You can start with smaller steps: reading about what you feel, regular sleep and activity, or talking to someone you trust. Our Health library may help. If things get harder, or you have thoughts of harming yourself, please seek help straight away.
+That is okay. You can start with smaller steps: reading about what you feel, regular sleep and activity, or talking to someone you trust. Our patient guides may help. If things get harder, or you have thoughts of harming yourself, please seek help straight away.
 
 ## Lung care
 

@@ -53,7 +53,7 @@ Burnout centres on work, while depression and anxiety affect the whole of life. 
 | Sleep | Poor, unrefreshing | Early waking or oversleeping | Trouble falling asleep |
 | Needs medicine | Rarely on its own | Often, if moderate or severe | Sometimes |
 
-If interest in everything has faded, read [signs that low mood is depression](/answers/lost-interest-feel-low-depression/). Our [stress versus anxiety guide](/health-library/stress-vs-anxiety/) explains the line between pressure and an anxiety disorder.
+If interest in everything has faded, read [signs that low mood is depression](/answers/lost-interest-feel-low-depression/). Our [stress versus anxiety guide](/patient-guides/stress-vs-anxiety/) explains the line between pressure and an anxiety disorder.
 
 ## When does burnout need a psychiatrist rather than a holiday?
 

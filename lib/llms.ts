@@ -120,6 +120,9 @@ function section(title: string, docs: Doc[]): string {
 }
 
 const byKind = (k: Doc["kind"]) => CONTENT.filter((d) => d.kind === k);
+const libraryPosts = CONTENT.filter(
+  (d): d is Extract<Doc, { kind: "library-post" }> => d.kind === "library-post",
+);
 const pagesIn = (hub: string, type: "service" | "condition") =>
   CONTENT.filter(
     (d) => d.kind === "page" && d.data.hub === hub && d.data.type === type,
@@ -142,7 +145,14 @@ export function llmsIndex(): string {
       section("Pulmonology conditions", pagesIn("pulmonology", "condition")),
       section("Hubs", byKind("hub")),
       section("Visit and clinic", byKind("standard")),
-      section("Health library", byKind("library-post")),
+      section(
+        "Patient guides",
+        libraryPosts.filter((d) => d.data.section === "guides"),
+      ),
+      section(
+        "Patient answers",
+        libraryPosts.filter((d) => d.data.section === "answers"),
+      ),
       section("Legal", byKind("legal")),
       profilesSection(),
       videosSection(),
@@ -191,7 +201,7 @@ const KIND_LABEL: Record<Doc["kind"], string> = {
   standard: "Clinic information",
   legal: "Policy",
   "library-index": "Library index",
-  "library-post": "Health library article",
+  "library-post": "Patient education article",
 };
 
 function pageHeader(d: Doc): string {

@@ -17,7 +17,7 @@ description: "Types of anxiety disorders explained: GAD, panic disorder, social 
 
 Anxiety disorders are a group of mental health conditions in which fear or worry is stronger, lasts longer or appears more often than the situation calls for, and starts to affect daily life. They are among the most common mental health conditions worldwide. Many people in India describe them as "tension", "nervousness" or "overthinking" and live with them for years before getting help.
 
-The sections below look at the main types of anxiety disorder, how they differ, what causes them, how they are assessed and which treatments help. Linked articles go deeper into each type. For the line between ordinary pressure and anxiety, [the clinic's health library article on stress vs anxiety](/health-library/stress-vs-anxiety/) covers that separately.
+The sections below look at the main types of anxiety disorder, how they differ, what causes them, how they are assessed and which treatments help. Linked articles go deeper into each type. For the line between ordinary pressure and anxiety, [the clinic's patient guide on stress vs anxiety](/patient-guides/stress-vs-anxiety/) covers that separately.
 
 ## Quick answer
 
@@ -342,4 +342,4 @@ Yes. Children and teenagers can have separation anxiety, social anxiety, phobias
 - [Dr. Pallavi Rajhans](/doctors/dr-pallavi-rajhans/)
 - [Panic Attack or Heart Attack? How to Tell the Difference](/patient-guides/panic-attack-or-heart-attack/)
 - [Generalised Anxiety Disorder: When Worry Never Switches Off](/patient-guides/generalised-anxiety-disorder/)
-- [Stress or anxiety? How to tell the difference](/health-library/stress-vs-anxiety/)
+- [Stress or anxiety? How to tell the difference](/patient-guides/stress-vs-anxiety/)

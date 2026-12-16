@@ -58,7 +58,7 @@ Early side effects such as nausea, restlessness or poor sleep usually settle wit
 
 Yes. If anxiety is mild to moderate and you are safe and functioning, starting with CBT and lifestyle changes is a sound choice. Many patients in East of Kailash ask for this, especially students, new mothers and people worried about side effects.
 
-A reasonable plan is 6 to 8 weeks of CBT with daily practice, regular sleep, physical activity and reduced caffeine and alcohol. If anxiety has not improved by then, adding medicine is discussed. Our article on [stress versus anxiety](/health-library/stress-vs-anxiety/) helps you judge severity before your first visit.
+A reasonable plan is 6 to 8 weeks of CBT with daily practice, regular sleep, physical activity and reduced caffeine and alcohol. If anxiety has not improved by then, adding medicine is discussed. Our article on [stress versus anxiety](/patient-guides/stress-vs-anxiety/) helps you judge severity before your first visit.
 
 ## From the clinic: a case example
 

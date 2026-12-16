@@ -58,7 +58,7 @@ Our page on [what a proper psychiatric evaluation involves](/answers/psychiatric
 
 ## When is a psychologist or counsellor enough?
 
-A psychologist alone is often enough for mild anxiety, exam or work stress, relationship difficulties, grief that is slowly easing, and building skills such as assertiveness. Our article on [the difference between stress and anxiety](/health-library/stress-vs-anxiety/) helps you judge where you stand.
+A psychologist alone is often enough for mild anxiety, exam or work stress, relationship difficulties, grief that is slowly easing, and building skills such as assertiveness. Our article on [the difference between stress and anxiety](/patient-guides/stress-vs-anxiety/) helps you judge where you stand.
 
 Therapy is also first-line for many conditions, even when a psychiatrist is involved. For obsessive checking, for example, exposure and response prevention is the core treatment, as explained in [can OCD be treated without lifelong medicine](/answers/ocd-checking-locks-treatment/). The question is not either one or the other. It is who leads the plan.
 
@@ -115,7 +115,7 @@ Dr. Pallavi Rajhans, MBBS, MD (Psychiatry), AIIMS New Delhi, offers psychiatric 
 
 - [What happens in a psychiatric evaluation in East of Kailash](/answers/psychiatric-evaluation-east-of-kailash/)
 - [Is CBT alone enough for anxiety?](/answers/cbt-or-medication-for-anxiety/)
-- [Stress or anxiety? How to tell the difference](/health-library/stress-vs-anxiety/)
+- [Stress or anxiety? How to tell the difference](/patient-guides/stress-vs-anxiety/)
 
 ## References
 

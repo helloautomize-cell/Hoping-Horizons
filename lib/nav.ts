@@ -225,7 +225,6 @@ export const FOOTER_COLS: { title: string; links: NavLink[] }[] = [
         href: "/visiting-from-outside-delhi/",
         label: "Visiting from outside Delhi",
       },
-      { href: "/health-library/", label: "Health library" },
       { href: "/answers/", label: "Patient answers" },
       { href: "/patient-guides/", label: "Patient guides" },
     ],
@@ -270,10 +269,12 @@ export const REDIRECTS: Record<string, string> = {
     "/pulmonology/inhaler-and-medicine-review/",
   "/all-services/diagnostic-and-therapeutic-interventions/":
     "/pulmonology/procedures/",
-  "/blog/": "/health-library/",
-  "/2025/05/13/": "/health-library/",
+  "/blog/": "/patient-guides/",
+  "/2025/05/13/": "/patient-guides/",
   "/what-is-the-difference-between-stress-and-anxiety/":
-    "/health-library/stress-vs-anxiety/",
+    "/patient-guides/stress-vs-anxiety/",
+  "/health-library/": "/patient-guides/",
+  "/health-library/stress-vs-anxiety/": "/patient-guides/stress-vs-anxiety/",
   "/health-library/types-of-anxiety-disorders/":
     "/patient-guides/types-of-anxiety-disorders/",
   "/health-library/panic-attack-or-heart-attack/":

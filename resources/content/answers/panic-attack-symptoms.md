@@ -60,7 +60,7 @@ Our page on [whether anxiety can cause chest tightness and a racing heart](/answ
 
 Panic attacks come from a sensitive alarm system rather than a single cause. Common contributors include family history, long periods of stress, poor sleep, heavy caffeine or energy drinks, cannabis, alcohol withdrawal and major life changes. Some people have their first attack after an illness or a frightening event.
 
-When attacks repeat and fear of the next attack takes over, this is panic disorder. People often start avoiding metros, lifts, driving or crowded markets. Long work hours can feed this, which our page on [seeing a psychiatrist for burnout](/answers/psychiatrist-for-burnout/) describes. Night-time attacks also disturb sleep, discussed in [whether to see a psychiatrist for insomnia](/answers/psychiatrist-for-insomnia/). To understand where ordinary stress ends, read [stress or anxiety](/health-library/stress-vs-anxiety/).
+When attacks repeat and fear of the next attack takes over, this is panic disorder. People often start avoiding metros, lifts, driving or crowded markets. Long work hours can feed this, which our page on [seeing a psychiatrist for burnout](/answers/psychiatrist-for-burnout/) describes. Night-time attacks also disturb sleep, discussed in [whether to see a psychiatrist for insomnia](/answers/psychiatrist-for-insomnia/). To understand where ordinary stress ends, read [stress or anxiety](/patient-guides/stress-vs-anxiety/).
 
 ## How are panic attacks treated?
 
