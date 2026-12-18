@@ -14961,3 +14961,12 @@ html.js .wlv-tag > span.it.wlv-on {
   line-height: 22px;
   color: var(--ink);
 }
+
+/* Arrow launch standard + ember glow (Dec 2026) */
+@keyframes hh-launch{0%{transform:translateX(0)}45%{transform:translateX(20px)}45.1%{transform:translateX(-20px)}100%{transform:translateX(0)}}
+body .btn .ar{overflow:hidden}
+body .btn:hover .ar{transform:rotate(-45deg) scale(1.08)}
+body .btn:hover .ar svg{animation:hh-launch .6s cubic-bezier(.65,0,.35,1)}
+body .b-ember:hover{box-shadow:0 0 0 6px color-mix(in srgb,var(--ember) 16%,transparent),0 18px 36px -14px color-mix(in srgb,var(--ember) 80%,transparent)}
+body .b-amber:hover{box-shadow:0 0 0 6px color-mix(in srgb,var(--amber) 22%,transparent),0 16px 32px -14px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){body .btn:hover .ar svg{animation:none}}
