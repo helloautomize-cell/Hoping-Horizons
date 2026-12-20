@@ -45,10 +45,10 @@ export default function robots(): MetadataRoute.Robots {
   }
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: "/api/" },
+      { userAgent: "*", allow: ["/", "/api/og/"], disallow: "/api/" },
       ...AI_CRAWLERS.map((userAgent) => ({
         userAgent,
-        allow: "/",
+        allow: ["/", "/api/og/"], // OG images are listed as sitemap image:loc
         disallow: "/api/",
       })),
     ],
