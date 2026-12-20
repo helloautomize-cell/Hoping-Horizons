@@ -9,6 +9,7 @@ import { TopStrip } from "@/components/chrome/TopStrip";
 import { Header } from "@/components/chrome/Header";
 import { Footer } from "@/components/chrome/Footer";
 import { CookieBanner } from "@/components/chrome/CookieBanner";
+import { GaLoader } from "@/components/chrome/GaLoader";
 import { ActionBar } from "@/components/ui/ActionBar";
 import { WaFloat } from "@/components/chrome/WaFloat";
 import { siteConfig } from "@/lib/site-config";
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ActionBar fixed />
         <WaFloat />
         <CookieBanner />
+        <GaLoader />
       </body>
     </html>
   );
