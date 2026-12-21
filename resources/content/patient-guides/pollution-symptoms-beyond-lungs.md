@@ -8,8 +8,8 @@ icon: eye
 author: dr-anish-kumar
 reviewer: dr-anish-kumar
 datePublished: 2026-12-11
-readingTime: 5 min read
-seoTitle: "Pollution Symptoms Beyond the Lungs: Eyes, Throat, Headaches"
+readingTime: 4 min read
+seoTitle: "Pollution Symptoms: Burning Eyes, Sore Throat, Headache"
 description: "Air pollution symptoms beyond the lungs: burning eyes, sore throat, blocked nose, headaches, fatigue and skin irritation, what helps and when to see a doctor."
 ---
 
@@ -73,14 +73,6 @@ Symptoms may also be caused by viral infections, allergies or other conditions. 
 - Use an air purifier in the bedroom
 - Avoid indoor smoke sources
 
-## Caring for yourself on bad air days
-
-A few habits ease many of these symptoms. Drink plenty of water to keep the throat and nose moist. Wash your face and rinse your eyes after coming indoors. Change out of outdoor clothes if you have been out for long. Use a humidifier carefully if indoor air is very dry, keeping it clean to prevent mould. Avoid smoking and smoky environments, which add to irritation. Try to keep regular sleep, as poor sleep worsens headaches and tiredness. If symptoms are worse indoors than outdoors, look for indoor sources such as incense, cooking smoke or damp.
-
-## Children and older adults
-
-Children may rub their eyes or complain of headaches without linking them to the air. Older adults may feel more tired and breathless. Watch both groups closely on bad days.
-
 ## When to see a doctor
 
 See a doctor if you have:
@@ -92,6 +84,14 @@ See a doctor if you have:
 - Cough with wheeze or breathlessness
 
 Call 112 if you have chest pain, severe breathlessness or blue lips.
+
+## Caring for yourself on bad air days
+
+A few habits ease many of these symptoms. Drink plenty of water to keep the throat and nose moist. Wash your face and rinse your eyes after coming indoors. Change out of outdoor clothes if you have been out for long. Use a humidifier carefully if indoor air is very dry, keeping it clean to prevent mould. Avoid smoking and smoky environments, which add to irritation. Try to keep regular sleep, as poor sleep worsens headaches and tiredness. If symptoms are worse indoors than outdoors, look for indoor sources such as incense, cooking smoke or damp.
+
+## Children and older adults
+
+Children may rub their eyes or complain of headaches without linking them to the air. Older adults may feel more tired and breathless. Watch both groups closely on bad days.
 
 ## Key takeaways
 
@@ -134,3 +134,4 @@ Saline sprays or rinses may help soothe and clear the nose. Ask a doctor if you 
 - [Delhi Air Pollution and Your Lungs: A Practical Protection Guide](/patient-guides/delhi-air-pollution-and-lungs/)
 - [AQI Explained: What Each Level Means for Your Lungs](/patient-guides/aqi-explained-lungs/)
 - [N95 vs Cloth vs Surgical Masks: Which Protects Against Pollution?](/patient-guides/n95-vs-cloth-vs-surgical-mask-pollution/)
+- [Sleeping Pills and Benzodiazepines: Safe Use and Alternatives](/patient-guides/sleeping-pills-benzodiazepines-safe-use/)

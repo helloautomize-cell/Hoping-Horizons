@@ -8,9 +8,9 @@ icon: people
 author: dr-anish-kumar
 reviewer: dr-anish-kumar
 datePublished: 2026-12-12
-readingTime: 5 min read
-seoTitle: "Protecting Children and Elderly During Delhi Pollution"
-description: "How to protect children and elderly family members during Delhi's pollution season: vulnerability, warning signs, indoor air, schools and outdoor activity."
+readingTime: 4 min read
+seoTitle: "Protecting Children and Elderly in Delhi Pollution"
+description: "How to protect children and elderly family members in Delhi's pollution season: why they are vulnerable, warning signs, indoor air and outdoor activity."
 ---
 
 # Protecting Children and the Elderly During Delhi's Pollution Season

@@ -9,17 +9,17 @@ author: dr-anish-kumar
 reviewer: dr-anish-kumar
 datePublished: 2026-12-09
 readingTime: 5 min read
-seoTitle: "N95, Cloth or Surgical Masks: Best for Pollution?"
-description: "N95 vs cloth vs surgical masks for pollution: how well each filters PM2.5, why fit matters, how to wear and reuse an N95, and who should be careful."
+seoTitle: "N95 vs Cloth vs Surgical Masks for Pollution"
+description: "N95 vs cloth vs surgical masks for pollution: how well each filters PM2.5, why fit matters, how to wear and reuse an N95, and who should be careful with masks."
 ---
 
 # N95 vs Cloth vs Surgical Masks: Which Protects Against Pollution?
 
-During Delhi's smog season, masks are everywhere. But many people wear masks that offer little protection against fine pollution particles. This article compares N95, surgical and cloth masks, explains why fit matters and shows how to wear one properly.
+During Delhi's smog season, masks are everywhere. But many people wear masks that offer little protection against fine pollution particles. This article compares N95, surgical and cloth masks, explains why fit matters and how to wear one properly.
 
 ## Quick answer
 
-For protection against fine pollution particles (PM2.5), a well-fitted N95 or equivalent respirator is far more effective than surgical or cloth masks. Surgical masks are designed to block droplets, not fine particles, and leave gaps at the sides. Cloth masks offer limited filtration. Fit matters just as much as the mask itself. Even a good N95 works poorly if air leaks around the edges.
+For protection against fine pollution particles (PM2.5), a well-fitted N95 or equivalent respirator is far more effective than surgical or cloth masks. Surgical masks are designed to block droplets, not fine particles, and leave gaps at the sides. Cloth masks offer limited filtration. Fit matters just as much. Even a good N95 works poorly if air leaks around the edges.
 
 ## How masks work against pollution
 
@@ -29,15 +29,15 @@ PM2.5 particles are tiny enough to pass through loosely woven fabric and around 
 
 An N95 respirator is designed to filter at least 95 percent of airborne particles of a certain test size when properly fitted. Equivalent standards exist, such as FFP2.
 
-**Advantages:** high filtration and a design meant to seal around the nose and mouth.
+**Advantages:** high filtration, designed to seal around the nose and mouth.
 
-**Limitations:** it needs a good fit, can feel harder to breathe through, and is not designed for long-term continuous wear for everyone.
+**Limitations:** needs a good fit, can feel harder to breathe through, and is not designed for long-term continuous wear for everyone.
 
 ## Surgical masks
 
 Surgical masks are designed to protect others from the wearer's droplets and to block splashes.
 
-**Advantages:** comfortable and widely available.
+**Advantages:** comfortable, widely available.
 
 **Limitations:** loose fit with gaps at the sides, so they offer much less protection against fine particles.
 
@@ -45,7 +45,7 @@ Surgical masks are designed to protect others from the wearer's droplets and to 
 
 **Advantages:** reusable and comfortable.
 
-**Limitations:** limited filtration of fine particles, which varies with fabric and layers, and a poor seal.
+**Limitations:** limited filtration of fine particles, which varies with fabric and layers, and poor seal.
 
 ## Why fit matters
 
@@ -71,7 +71,7 @@ Disposable N95 masks are designed for limited use. Replace yours when it becomes
 ## Who should be careful
 
 - People with severe COPD, heart disease or significant breathlessness should ask their doctor before wearing tight-fitting masks for long periods.
-- Young children may not be able to wear N95 masks properly. Child-sized masks with a good fit exist, but reducing exposure indoors is often more practical. Tight-fitting masks are generally not advised for very young children. Ask your child's doctor.
+- Young children may not be able to wear N95 masks properly. Child-sized masks with good fit exist, but reducing exposure indoors is often more practical. Tight-fitting masks are generally not advised for very young children. Ask your child's doctor.
 - Anyone who feels dizzy or very breathless in a mask should remove it in a safer place.
 
 ## Masks are one part of protection

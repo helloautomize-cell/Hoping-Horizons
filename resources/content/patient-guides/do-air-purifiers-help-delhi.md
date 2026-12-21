@@ -8,14 +8,14 @@ icon: home
 author: dr-anish-kumar
 reviewer: dr-anish-kumar
 datePublished: 2026-12-10
-readingTime: 5 min read
+readingTime: 4 min read
 seoTitle: "Do Air Purifiers Really Help? A Guide for Delhi Homes"
 description: "Do air purifiers really help with Delhi pollution? How HEPA purifiers work, choosing the right size, where to place them, limitations and who benefits most."
 ---
 
 # Do Air Purifiers Really Help? A Guide for Delhi Homes
 
-Many Delhi families buy air purifiers before winter. They can help, but only if chosen, placed and used correctly. This article explains how purifiers work, what to look for and their limitations.
+Many Delhi families buy air purifiers before winter. They can help, but only if chosen, placed and used correctly. This article explains how purifiers work, what to look for, and their limitations.
 
 ## Quick answer
 
@@ -83,6 +83,10 @@ Some ionisers and "ozone generators" can produce ozone, which irritates the lung
 - Ventilate briefly when outdoor air improves
 - Fix damp and mould
 
+## When to see a doctor
+
+If you or your child still have cough, wheeze or breathlessness despite precautions, see a chest physician. Call 112 for severe breathlessness, blue lips or chest pain.
+
 ## Common mistakes with air purifiers
 
 - Running it with windows open, which lets polluted air flow straight back in
@@ -97,10 +101,6 @@ Avoiding these simple mistakes often makes a bigger difference than buying a mor
 ## A low-cost approach
 
 If a purifier is not affordable, focus on the free and low-cost steps: keep windows shut during peak hours, avoid indoor smoke, damp-dust daily and keep one room as clean as possible for sleeping.
-
-## When to see a doctor
-
-If you or your child still have cough, wheeze or breathlessness despite precautions, see a chest physician. Call 112 for severe breathlessness, blue lips or chest pain.
 
 ## Key takeaways
 
