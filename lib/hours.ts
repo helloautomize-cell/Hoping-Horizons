@@ -1,5 +1,5 @@
 // Clinic-hours helpers. All times are decimal hours in IST, Monday first.
-// A day holds a list of sessions (weekdays have a lunch break), or null when
+// A day holds a list of sessions (a lunch break would be two), or null when
 // closed. Every visible hours line, chart, status, slot and schema entry is
 // derived from siteConfig.hours through this file, never typed by hand.
 import { siteConfig, type DayHours } from "./site-config";

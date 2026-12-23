@@ -11,7 +11,7 @@ Patients are welcome from everywhere. Many people travel to see Dr. Pallavi or D
 
 ## Plan your day
 - **Book ahead.** Call or WhatsApp 93106 31121 and mention you are travelling, so we can suggest a suitable slot.
-- **Check the hours.** Monday to Friday, 10:30 am to 12:30 pm and 2 pm to 6 pm. Saturday, 11 am to 5 pm. Closed on Sunday. Dr. Anish is by appointment only, so book ahead.
+- **Check the hours.** Monday to Friday, 10 am to 6 pm. Saturday, 10 am to 5 pm. Closed on Sunday. Dr. Anish is by appointment only, so book ahead.
 - **Allow time.** A first psychiatry visit takes 30 to 40 minutes and a lung visit 15 to 30 minutes. Add time for blood tests or a second doctor.
 - **Seeing both doctors?** Mention it when you book and we will try to arrange it.
 

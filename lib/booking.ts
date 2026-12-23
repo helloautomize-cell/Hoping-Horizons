@@ -1,7 +1,7 @@
 // Booking form: shared pure logic for the browser submit handler and the
 // no-JS /api/book route. Day windows, slots, phone normalisation and
 // validation all derive from siteConfig.hours (via lib/hours) - never
-// hard-coded. Dr. Pallavi works clinic hours (two sessions on weekdays).
+// hard-coded. Dr. Pallavi works clinic hours.
 // Dr. Anish is on appointment basis only: no fixed slots, the person gives a
 // preferred day and time and the clinic confirms.
 import { siteConfig } from "./site-config";

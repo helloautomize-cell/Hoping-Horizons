@@ -34,37 +34,22 @@ export const siteConfig = {
   whatsappNumber: "919310631121",
   email: "info@hopinghorizonsclinic.com",
 
-  // Clinic hours (also Dr. Pallavi's hours), Monday first. Two sessions on
-  // weekdays with a lunch break. Booking slots, open-now status, schedule
-  // charts and schema all derive from this. Dr. Anish has no fixed hours.
+  // Clinic hours (also Dr. Pallavi's hours), Monday first. One session a
+  // day, confirmed by Dr. Pallavi on 23 Dec 2026. Booking slots, open-now
+  // status, schedule charts and schema all derive from this. Dr. Anish has no
+  // fixed hours.
   hours: {
-    mon: [
-      { open: "10:30", close: "12:30" },
-      { open: "14:00", close: "18:00" },
-    ],
-    tue: [
-      { open: "10:30", close: "12:30" },
-      { open: "14:00", close: "18:00" },
-    ],
-    wed: [
-      { open: "10:30", close: "12:30" },
-      { open: "14:00", close: "18:00" },
-    ],
-    thu: [
-      { open: "10:30", close: "12:30" },
-      { open: "14:00", close: "18:00" },
-    ],
-    fri: [
-      { open: "10:30", close: "12:30" },
-      { open: "14:00", close: "18:00" },
-    ],
-    sat: [{ open: "11:00", close: "17:00" }],
+    mon: [{ open: "10:00", close: "18:00" }],
+    tue: [{ open: "10:00", close: "18:00" }],
+    wed: [{ open: "10:00", close: "18:00" }],
+    thu: [{ open: "10:00", close: "18:00" }],
+    fri: [{ open: "10:00", close: "18:00" }],
+    sat: [{ open: "10:00", close: "17:00" }],
     sun: null,
   } satisfies Record<string, DayHours>,
   hoursText:
-    "Monday to Friday, 10:30 am to 12:30 pm and 2 pm to 6 pm. Saturday, 11 am to 5 pm. Closed on Sunday.",
-  hoursShort:
-    "Mon to Fri 10:30 am to 12:30 pm, 2 pm to 6 pm. Sat 11 am to 5 pm.",
+    "Monday to Friday, 10 am to 6 pm. Saturday, 10 am to 5 pm. Closed on Sunday.",
+  hoursShort: "Mon to Fri 10 am to 6 pm. Sat 10 am to 5 pm.",
   visitLengths: {
     psychiatryFirst: "30 to 40 min",
     psychiatryFollowUp: "15 to 20 min",

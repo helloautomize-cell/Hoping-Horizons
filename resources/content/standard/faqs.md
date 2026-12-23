@@ -25,7 +25,7 @@ No. We are an outpatient clinic and do not provide admission or round-the-clock 
 No. The clinic is not equipped for emergencies. In a medical emergency, call 112 or 108, or go to the nearest emergency department. For a mental health crisis, call Tele-MANAS on 14416 (free, 24x7). Do not wait for a reply from us.
 
 ### Where are you, and when are you open?
-Doctors Plaza, F39, East of Kailash, New Delhi 110065. Monday to Friday, 10:30 am to 12:30 pm and 2 pm to 6 pm. Saturday, 11 am to 5 pm. Closed on Sunday. Dr. Anish Kumar sees patients on appointment basis only. Public holidays may change clinic hours, so please check before you visit.
+Doctors Plaza, F39, East of Kailash, New Delhi 110065. Monday to Friday, 10 am to 6 pm. Saturday, 10 am to 5 pm. Closed on Sunday. Dr. Anish Kumar sees patients on appointment basis only. Public holidays may change clinic hours, so please check before you visit.
 
 ## Booking and visits
 
