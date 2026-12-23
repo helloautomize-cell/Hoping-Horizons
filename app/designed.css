@@ -13661,8 +13661,13 @@ html.js .dp-home .rv.pre {
     height: 100%;
     border-radius: 0;
   }
+  /* tabs sit above the live map, not on it, so they never cover Google's
+     place card (name, rating, Open in Maps) */
   .mp .mp-tabs {
-    z-index: 2;
+    position: static;
+    width: fit-content;
+    margin-bottom: 12px;
+    box-shadow: none;
   }
   .wy {
     display: grid;
