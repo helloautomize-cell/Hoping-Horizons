@@ -130,9 +130,10 @@ export function webSiteNode() {
 
 export function clinicNode() {
   const hasGeo = confirmed(A.geo.lat) && confirmed(A.geo.lng);
+  // Only pages about the clinic itself; each doctor's own profiles go on
+  // their Physician node.
   const sameAs = [
-    ...siteConfig.googleProfiles,
-    ...siteConfig.social,
+    siteConfig.googleBusiness.clinic,
     siteConfig.socialProfiles.youtube.url,
     siteConfig.socialProfiles.facebook.url,
   ];
@@ -153,7 +154,7 @@ export function clinicNode() {
       addressCountry: A.country,
     },
     openingHoursSpecification: openingHours(),
-    hasMap: A.mapsUrl,
+    hasMap: siteConfig.googleBusiness.clinic,
     areaServed: [
       { "@type": "City", name: "New Delhi" },
       { "@type": "AdministrativeArea", name: "Delhi NCR" },
@@ -289,9 +290,15 @@ export function physicianNode(key: "pallavi" | "anish") {
     })),
     ...("image" in d ? { image: `${U}${d.image}` } : {}),
     ...(identifier ? { identifier } : {}),
-    ...(key === "pallavi"
-      ? { sameAs: [siteConfig.socialProfiles.instagram.url] }
-      : {}),
+    sameAs:
+      key === "pallavi"
+        ? [
+            siteConfig.googleBusiness.pallavi,
+            siteConfig.practo.pallavi,
+            siteConfig.socialProfiles.instagram.url,
+          ]
+        : [siteConfig.practo.anish],
+    ...(key === "pallavi" ? { hasMap: siteConfig.googleBusiness.pallavi } : {}),
     ...(confirmed(d.languages)
       ? { knowsLanguage: d.languages.split(",").map((s) => s.trim()) }
       : {}),

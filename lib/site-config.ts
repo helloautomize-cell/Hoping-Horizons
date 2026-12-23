@@ -23,10 +23,11 @@ export const siteConfig = {
     country: "IN",
     floor: "F39", // confirmed: floor/unit designation is F39, lift and parking available
     landmark: "Kailash Colony Metro Station",
-    mapsUrl:
-      "https://www.google.com/maps?cid=8189397135872944389&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF",
+    // Map link and embed open Dr. Pallavi's own Google Business Profile (the
+    // one with most reviews), per Automize, 23 Dec 2026. Same F39 address.
+    mapsUrl: "https://www.google.com/maps?cid=14495470208496780945",
     mapsEmbed:
-      "https://www.google.com/maps?cid=8189397135872944389&output=embed",
+      "https://www.google.com/maps?cid=14495470208496780945&output=embed",
     geo: { lat: "28.555191", lng: "77.243154" },
   },
 
@@ -199,9 +200,23 @@ export const siteConfig = {
   insurance: "Not accepted",
   foundingYear: "2022", // per clinic correction, Nov 2026 (update pack said 2018)
   legalLastUpdated: "November 2026",
+  // Google Business Profiles (CIDs checked on Google Maps, 23 Dec 2026).
+  // The clinic's goes on the MedicalClinic node, Dr. Pallavi's on her
+  // Physician node.
+  googleBusiness: {
+    clinic: "https://www.google.com/maps?cid=17203682683571074059",
+    pallavi: "https://www.google.com/maps?cid=14495470208496780945",
+  },
   googleProfiles: [
-    "https://www.google.com/maps?cid=8189397135872944389&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF",
+    "https://www.google.com/maps?cid=14495470208496780945",
+    "https://www.google.com/maps?cid=17203682683571074059",
   ],
+  // Practo pages, one per doctor; each goes in that doctor's own sameAs.
+  practo: {
+    pallavi:
+      "https://www.practo.com/delhi/doctor/dr-pallavi-rajhans-psychiatrist",
+    anish: "https://www.practo.com/delhi/doctor/anish-kumar-1-pulmonologist",
+  },
   social: [
     "https://www.practo.com/delhi/doctor/dr-pallavi-rajhans-psychiatrist",
     "https://www.practo.com/delhi/doctor/anish-kumar-1-pulmonologist",
